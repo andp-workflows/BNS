@@ -1,0 +1,2 @@
+TASK-13 WP-E verification setup (synthetic data)
+bootstrap 0; Test Oil lot 60, bulk TO-V13E; order with invoice; confirmed order with packaging; market day today LOCKED, 10 sent, walk-in pending

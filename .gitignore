@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build
+dist/
+**/dist/
+.next/
+.turbo/
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+
+.agents/
+.claude/
+.windsurf/
+# Database dumps from npm run backup:db (TASK-12)
+backups/
+*.dump
+
+# TASK-13 P17: evidence with real-data aggregates stays local (not committed)
+verification/TASK-03/real-import-counts.md
+verification/TASK-03/REPORT.md
+verification/TASK-04/real-data-reconciliation.md
+verification/TASK-04/REPORT.md

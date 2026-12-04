@@ -1,0 +1,19 @@
+{
+  "name": "bhini-naturals",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.33.2",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "format": "turbo run format",
+    "demo:reset": "node scripts/demo/cli.mjs reset",
+    "demo:start": "node scripts/demo/cli.mjs start",
+    "demo:stop": "node scripts/demo/cli.mjs stop"
+  },
+  "devDependencies": {
+    "turbo": "^2.10.5"
+  }
+}

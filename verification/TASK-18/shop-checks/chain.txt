@@ -1,0 +1,13 @@
+09:55:09 testing a4958d7
+09:55:19 api build 0
+09:55:29 web build (audit) 0
+09:55:32 shop typecheck 0
+09:55:46 shop lint and palette 0
+09:55:47 shop unit 0 ℹ tests 40 ℹ pass 40 ℹ fail 0
+09:55:55 shop build 0
+09:56:14 connections 1 78/79 passed
+09:56:29 stack up 0
+10:02:12 crawl 0 visits 176 clicks 840 links 77 findings 2 placeholders 8
+10:02:17 stack down 0
+10:07:58 shop e2e 0 30/30 passed
+10:20:50 sweep 0 C-SWEEP FAIL 120 page views (20 routes x 390/834/1440 x owner/staff); failing 120

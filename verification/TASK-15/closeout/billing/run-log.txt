@@ -1,0 +1,9 @@
+﻿D-3TAP PASS cash sale of 1 × soap: 3 taps after the item (Charge, Cash, Next customer); stall soap 8 → 7
+D-2BATCH PASS oil has 2 tiles (SYN-OIL-A, SYN-OIL-B); sold 2 + 1: A 4 → 2, B 5 → 4
+D-OVERSELL PASS oil A has 2 at the stall; after 2 taps the tile is disabled (true) and the bill holds 2 (tile: "Synthetic Kumkumadi Oil SYN-OIL-A ₹650 30 ml · none left 2")
+D-LATER PASS pending sale with phone 9000000099 → Dues lists "Walk-in 0099": true; part-paid "Synthetic Part" (amount due 50 of ₹120) in Dues: true (due 50)
+D-S390 PASS pad-390.png — axe serious/critical 0; overflow 0px; buttons < 44 px: 0; smallest tile 118 px
+D-S834 PASS pad-834.png — axe serious/critical 0; overflow 0px; buttons < 44 px: 0; smallest tile 118 px
+D-S1280 PASS pad-1280.png — axe serious/critical 0; overflow 0px; buttons < 44 px: 0; smallest tile 118 px
+D-LOCK PASS DRAFT market day: billing shown 0 time(s) (expected none; sales only on a LOCKED day)
+EXIT 0

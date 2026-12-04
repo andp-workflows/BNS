@@ -1,0 +1,16 @@
+TASK-07 automated checks (each e2e suite on its own fresh disposable database, dropped afterwards)
+
+TASK01_E2E: 9/9 passed
+TASK02_E2E: 8/8 passed   (test helper no longer sends unitPrice — O2)
+TASK03_E2E: 19/19 passed (one order call no longer sends unitPrice — O2)
+TASK04_E2E: 7/7 passed
+TASK05_E2E: 5/5 passed
+TASK06_E2E: 7/7 passed
+TASK07_E2E: 9/9 passed (E1-E9)
+Unit (jest, e2e suites skipped): 218 passed, 0 failed (incl. new order-status.spec: 3)
+API build (nest build): exit 0 (re-run after the CORS expose-header line)
+Web build (next build): exit 0
+Web tsc --noEmit: exit 0; web eslint orders: 0 errors, 1 warning (useEffect deps on the existing load effect)
+API eslint on touched files: clean
+
+UI screenshots (verify07.mjs, synthetic data, disposable DB bhini_task07_verify): S1-S5 PASS

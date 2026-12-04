@@ -1,0 +1,16 @@
+PASS | API health answers | 200 http://localhost:4000/health
+PASS | OPS answers | 200 http://localhost:5000/login
+PASS | Shop answers | 200 http://localhost:5100/
+PASS | Shop billing sign-in answers | 200 http://localhost:5100/staff/login
+PASS | Owner signs in to OPS | owner@demo.local
+PASS | Staff signs in to OPS | staff@demo.local
+PASS | Staff signs in at /staff/login | 200
+PASS | Products in all 6 categories | Bamboo 3, Face & Body 5, Hair Care 8, Hair Dye 6, Lips 4, Soaps 6
+PASS | A few "Only N left" | Henna with herbs 100 g: 3, Lipstick – Nude stick: 5, Coconut Delight 80 g: 6
+PASS | 2 sold out | Lipstick – Rosewood, Minty Salt Bar
+PASS | No ₹0 price | lowest ₹60
+PASS | A market selling today (LOCKED, D72) | 2026-11-29 Aundh Sunday Market DRAFT; 2026-11-28 Koregaon Park Saturday Market DRAFT; 2026-11-25 Aundh Market LOCKED; 2026-11-24 Baner Tuesday Market CLOSED
+PASS | Past orders in different states | PENDING/UNPAID, CONFIRMED/PAID, DISPATCHED/PAID, DELIVERED/PAID
+PASS | Nothing reads as test junk | product, batch, venue, customer names and order notes scanned
+PASS | Synthetic people only | 3 customers, all "Synthetic …" with 90000… numbers
+15/15 on bhini_demo

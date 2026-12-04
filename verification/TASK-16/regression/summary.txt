@@ -1,0 +1,26 @@
+﻿TASK01_E2E: EXIT TASK01_E2E 0 | Tests:       9 passed, 9 total
+TASK02_E2E: EXIT TASK02_E2E 0 | Tests:       8 passed, 8 total
+TASK03_E2E: EXIT TASK03_E2E 0 | Tests:       19 passed, 19 total
+TASK04_E2E: EXIT TASK04_E2E 0 | Tests:       7 passed, 7 total
+TASK05_E2E: EXIT TASK05_E2E 0 | Tests:       5 passed, 5 total
+TASK06_E2E: EXIT TASK06_E2E 0 | Tests:       7 passed, 7 total
+TASK07_E2E: EXIT TASK07_E2E 0 | Tests:       9 passed, 9 total
+TASK08_E2E: EXIT TASK08_E2E 0 | Tests:       12 passed, 12 total
+TASK09_E2E: EXIT TASK09_E2E 0 | Tests:       7 passed, 7 total
+TASK10_E2E: EXIT TASK10_E2E 0 | Tests:       10 passed, 10 total
+TASK11_E2E: EXIT TASK11_E2E 0 | Tests:       5 passed, 5 total
+TASK12_E2E: EXIT TASK12_E2E 0 | Tests:       9 passed, 9 total
+TASK13A_E2E: EXIT TASK13A_E2E 0 | Tests:       12 passed, 12 total
+TASK13B_E2E: EXIT TASK13B_E2E 0 | Tests:       3 passed, 3 total
+TASK13C_E2E: EXIT TASK13C_E2E 0 | Tests:       6 passed, 6 total
+TASK13D_E2E: EXIT TASK13D_E2E 0 | Tests:       5 passed, 5 total
+TASK13E_E2E: EXIT TASK13E_E2E 0 | Tests:       3 passed, 3 total
+API unit exit=0 Tests:       136 skipped, 227 passed, 363 total
+API typecheck exit=0
+API lint exit=0
+API build exit=0
+Web typecheck exit=0
+Web lint (incl. palette) exit=0
+UI typecheck exit=0
+UI lint exit=0
+Web build exit=0

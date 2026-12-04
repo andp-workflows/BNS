@@ -1,0 +1,8 @@
+390 /            JS 166 KB  CSS 11 KB  fonts 122 KB  HTML 16 KB  CLS 0.0000  LCP 268 ms  load 156 ms
+390 /shop        JS 171 KB  CSS 11 KB  fonts 122 KB  HTML 13 KB  CLS 0.0000  LCP 132 ms  load 88 ms
+390 /p/hair-oil  JS 173 KB  CSS 11 KB  fonts 122 KB  HTML 11 KB  CLS 0.0000  LCP 148 ms  load 118 ms
+390 /checkout    JS 181 KB  CSS 11 KB  fonts 105 KB  HTML 5 KB  CLS 0.0000  LCP 96 ms  load 104 ms
+1440 /            JS 166 KB  CSS 11 KB  fonts 122 KB  HTML 18 KB  CLS 0.0000  LCP 116 ms  load 136 ms
+1440 /shop        JS 171 KB  CSS 11 KB  fonts 122 KB  HTML 13 KB  CLS 0.0000  LCP 128 ms  load 116 ms
+1440 /p/hair-oil  JS 173 KB  CSS 11 KB  fonts 122 KB  HTML 10 KB  CLS 0.0000  LCP 116 ms  load 114 ms
+1440 /checkout    JS 181 KB  CSS 11 KB  fonts 105 KB  HTML 5 KB  CLS 0.0000  LCP 92 ms  load 82 ms

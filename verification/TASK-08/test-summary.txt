@@ -1,0 +1,19 @@
+TASK-08 automated checks (each e2e suite on its own fresh disposable database, dropped afterwards)
+
+TASK01_E2E: 9/9 passed
+TASK02_E2E: 8/8 passed   (test 6 updated to the one dues rule: order dues 400 → 800; order-linked pending sale now 400)
+TASK03_E2E: 19/19 passed
+TASK04_E2E: 7/7 passed
+TASK05_E2E: 5/5 passed
+TASK06_E2E: 7/7 passed
+TASK07_E2E: 9/9 passed   (E4: PENDING payment now amount 0 → UNPAID instead of PENDING)
+TASK08_E2E: 12/12 passed (E1-E12)
+Unit (jest, e2e suites skipped): 218 passed, 0 failed
+  (sales.service.spec: "already cleared" is now the same 400 as "too much"; order-status.spec: UNPAID/PARTIAL/PAID)
+API build (nest build): exit 0
+Web build (next build): exit 0 (re-run after the Dues panel layout change)
+Web tsc --noEmit: exit 0; web eslint payments + dashboard: clean
+API eslint on touched files: 2 pre-existing errors on unchanged lines
+  (sales.service.ts String(value) no-base-to-string; sales.service.spec.ts unused batchId)
+
+UI screenshots (verify08.mjs, synthetic data, disposable DB bhini_task08_verify): S1-S6 PASS

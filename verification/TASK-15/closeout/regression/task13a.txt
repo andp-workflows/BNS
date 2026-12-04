@@ -1,0 +1,5 @@
+Test Suites: 1 passed, 1 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        6.428 s, estimated 13 s
+Ran all test suites matching src/packaging/task13a.e2e.spec.ts.

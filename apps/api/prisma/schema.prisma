@@ -1,0 +1,791 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  EMPLOYEE
+}
+
+model User {
+  id String @id @default(uuid())
+
+  fullName String
+
+  email String @unique
+
+  password String
+
+  role UserRole @default(EMPLOYEE)
+
+  isActive Boolean @default(true)
+
+  lastLogin DateTime?
+
+  createdById String?
+
+  updatedById String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  ownedBatches Batch[]
+
+  farmerMarketOrders FarmerMarketOrder[]
+
+  stockMovements StockMovement[]
+
+  refreshSessions RefreshSession[]
+
+  bulkBatchesCreated BulkBatch[]   @relation("BulkBatchCreatedBy")
+  packingRuns        PackingRun[]  @relation("PackingRunPackedBy")
+  bulkWastages       BulkWastage[] @relation("BulkWastageRecordedBy")
+  auditLogs          AuditLog[]    @relation("AuditLogActor")
+  rawMaterialRefs    RawMaterialReference[]
+
+  createdBy    User?  @relation("UserCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  createdUsers User[] @relation("UserCreatedBy")
+
+  updatedBy    User?  @relation("UserUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  updatedUsers User[] @relation("UserUpdatedBy")
+
+  @@index([createdById])
+  @@index([updatedById])
+  @@map("users")
+}
+
+model RefreshSession {
+  id           String    @id @default(uuid())
+  userId       String
+  tokenHash    String
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  replacedById String?   @unique
+  createdAt    DateTime  @default(now())
+  userAgent    String?
+
+  user       User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  replacedBy RefreshSession? @relation("RefreshSessionReplacement", fields: [replacedById], references: [id], onDelete: SetNull)
+  replaces   RefreshSession? @relation("RefreshSessionReplacement")
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_sessions")
+}
+
+enum PackUnit {
+  G
+  ML
+  PCS
+}
+
+enum ProductApproval {
+  PROVISIONAL
+  APPROVED
+}
+
+model Product {
+  id String @id @default(uuid())
+
+  sku           String  @unique
+  normalizedKey String  @unique
+  category      String?
+  description   String?
+
+  packWeightValue Decimal?  @db.Decimal(10, 2)
+  packWeightUnit  PackUnit?
+
+  approvalStatus ProductApproval @default(PROVISIONAL)
+
+  productName String
+
+  variantOrSize String
+
+  sellingPrice Decimal @db.Decimal(10, 2)
+
+  isActive Boolean @default(true)
+
+  isWebsiteAvailable Boolean @default(false)
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  batches    Batch[]
+  orderItems OrderItem[]
+
+  farmerMarketOrderItems FarmerMarketOrderItem[]
+  marketStocks           MarketStock[]
+
+  stockMovements StockMovement[]
+
+  sales Sale[]
+
+  historicalOrderLines HistoricalOrderLine[]
+  packingRunLines      PackingRunLine[]
+
+  @@unique([productName, variantOrSize])
+  @@map("products")
+}
+
+model Customer {
+  id           String   @id @default(uuid())
+  customerName String
+  phone        String?
+  email        String?
+  address      String?
+  notes        String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Normalized 10-digit Indian mobile. NOT unique: families share phones.
+  phoneNormalized String?
+  mergedIntoId    String?
+  createdById     String?
+  updatedById     String?
+
+  mergedInto      Customer?  @relation("CustomerMerge", fields: [mergedIntoId], references: [id], onDelete: SetNull)
+  mergedCustomers Customer[] @relation("CustomerMerge")
+
+  orders             Order[]
+  farmerMarketOrders FarmerMarketOrder[]
+  stockMovements     StockMovement[]
+  historicalOrders   HistoricalOrder[]
+
+  @@index([customerName])
+  @@index([phone])
+  @@index([email])
+  @@index([phoneNormalized])
+  @@index([mergedIntoId])
+  @@map("customers")
+}
+
+enum HistoricalImportStatus {
+  IMPORT_PREVIEW
+  COMMITTED
+}
+
+enum HistoricalPaymentMode {
+  CASH
+  UPI
+  UNKNOWN
+}
+
+enum HistoricalSourceType {
+  MARKET_SHEET
+  RECEIPT_BOOK
+}
+
+enum HistoricalPaymentStatus {
+  PAID
+  PENDING
+  UNKNOWN
+}
+
+// Historical (pre-ERP) sheet data. Kept separate from live orders, sales,
+// stock and payments; never written into them.
+model HistoricalImport {
+  id           String                 @id @default(uuid())
+  sourceFile   String
+  sourceSha256 String                 @unique
+  marketName   String
+  marketDate   DateTime
+  status       HistoricalImportStatus
+  rowCount     Int
+  importedById String?
+  createdAt    DateTime               @default(now())
+
+  orders HistoricalOrder[]
+
+  @@map("historical_imports")
+}
+
+model HistoricalOrder {
+  id              String                  @id @default(uuid())
+  importId        String
+  customerId      String?
+  sourceRef       String                  @unique
+  marketName      String
+  marketDate      DateTime
+  pickUpPoint     String?
+  rawCustomerName String?
+  rawPhone        String?
+  totalAmount     Decimal                 @db.Decimal(10, 2)
+  paymentRaw      String?
+  paymentMode     HistoricalPaymentMode
+  paymentStatus   HistoricalPaymentStatus
+  totalMismatch   Boolean
+  sourceType      HistoricalSourceType    @default(MARKET_SHEET)
+  receiptNo       String?
+  channel         String?
+  giftNote        String?
+  // Review flags, e.g. highlighted-in-sheet, suspicious-date, large-amount, no-name,
+  // linked-by-name, receipt-no-reused, also-in:<tab>.
+  flags           String[]                @default([])
+  createdAt       DateTime                @default(now())
+
+  import   HistoricalImport      @relation(fields: [importId], references: [id], onDelete: Cascade)
+  customer Customer?             @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  lines    HistoricalOrderLine[]
+
+  @@index([importId])
+  @@index([customerId])
+  @@index([marketDate])
+  // Not unique: the receipt books reuse numbers (see TASK-04 reconciliation report).
+  @@index([sourceType, receiptNo])
+  @@map("historical_orders")
+}
+
+model HistoricalOrderLine {
+  id                String  @id @default(uuid())
+  historicalOrderId String
+  rawProductLabel   String
+  parsedFamily      String
+  parsedSize        String?
+  unitPrice         Decimal @db.Decimal(10, 2)
+  quantity          Decimal @db.Decimal(10, 2)
+  lineTotal         Decimal @db.Decimal(10, 2)
+  productId         String?
+
+  historicalOrder HistoricalOrder @relation(fields: [historicalOrderId], references: [id], onDelete: Cascade)
+  product         Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([historicalOrderId])
+  @@index([productId])
+  @@map("historical_order_lines")
+}
+
+model Batch {
+  id String @id @default(uuid())
+
+  productId String
+
+  batchNumber String @unique
+
+  expiryDate DateTime
+
+  plannedQuantity Decimal @db.Decimal(10, 2)
+
+  currentQuantity Decimal @db.Decimal(10, 2)
+
+  batchOwnerId String
+
+  bulkBatchId String?
+
+  createdAt DateTime @default(now())
+
+  updatedAt DateTime @updatedAt
+
+  product Product @relation(fields: [productId], references: [id])
+
+  batchOwner User @relation(fields: [batchOwnerId], references: [id])
+
+  stockMovements StockMovement[]
+
+  marketStocks MarketStock[]
+
+  sales Sale[]
+
+  productions BatchProduction[]
+
+  bulkBatch       BulkBatch?       @relation(fields: [bulkBatchId], references: [id])
+  packingRunLines PackingRunLine[]
+  rawMaterialRefs RawMaterialReference[]
+
+  @@unique([bulkBatchId, productId])
+  @@index([productId])
+  @@index([batchOwnerId])
+  @@index([bulkBatchId])
+  @@map("batches")
+}
+
+model BatchProduction {
+  id                   String   @id @default(uuid())
+  batchId              String
+  manufacturedQuantity Decimal  @db.Decimal(10, 2)
+  packedQuantity       Decimal  @default(0) @db.Decimal(10, 2)
+  notes                String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  batch Batch @relation(fields: [batchId], references: [id])
+
+  @@index([batchId])
+  @@map("batch_productions")
+}
+
+enum StockMovementType {
+  IN
+  OUT
+  RETURN
+  DAMAGE
+  GIFT
+  SAMPLE
+  ADJUSTMENT
+}
+
+enum MarketDayStatus {
+  DRAFT
+  LOCKED
+  CLOSED
+}
+
+enum FarmerMarketOrderType {
+  PRE_ORDER
+  WALK_IN
+}
+
+enum FarmerMarketMovementType {
+  SOLD
+  PENDING_PAYMENT
+  GIFT
+  SAMPLE
+  DAMAGED
+  RETURNED
+}
+
+enum FarmerMarketOrderStatus {
+  OPEN
+  COMPLETED
+  CANCELLED
+}
+
+enum SaleSource {
+  WEBSITE
+  DIRECT
+  FARMER_MARKET
+}
+
+enum SalePaymentStatus {
+  PAID
+  PENDING
+}
+
+model StockMovement {
+  id           String            @id @default(uuid())
+  batchId      String
+  productId    String
+  userId       String
+  marketDayId  String?
+  movementType StockMovementType
+  quantity     Decimal           @db.Decimal(10, 2)
+  note         String?
+  createdAt    DateTime          @default(now())
+  customerId   String?
+
+  batch          Batch           @relation(fields: [batchId], references: [id])
+  product        Product         @relation(fields: [productId], references: [id])
+  user           User            @relation(fields: [userId], references: [id])
+  marketDay      MarketDay?      @relation(fields: [marketDayId], references: [id])
+  sale           Sale?
+  packingRunLine PackingRunLine?
+  customer       Customer?       @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  @@index([batchId])
+  @@index([productId])
+  @@index([userId])
+  @@index([movementType])
+  @@index([marketDayId])
+  @@index([customerId])
+  @@map("stock_movements")
+}
+
+model MarketDay {
+  id         String          @id @default(uuid())
+  marketDate DateTime
+  venue      String
+  status     MarketDayStatus @default(DRAFT)
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  orders         FarmerMarketOrder[]
+  marketStocks   MarketStock[]
+  stockMovements StockMovement[]
+
+  @@unique([marketDate, venue])
+  @@map("market_days")
+}
+
+model FarmerMarketOrder {
+  id            String                  @id @default(uuid())
+  marketDayId   String
+  userId        String
+  orderType     FarmerMarketOrderType
+  customerName  String?
+  customerPhone String?
+  customerId    String?
+  status        FarmerMarketOrderStatus @default(OPEN)
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
+
+  marketDay MarketDay               @relation(fields: [marketDayId], references: [id])
+  user      User                    @relation(fields: [userId], references: [id])
+  items     FarmerMarketOrderItem[]
+  customer  Customer?               @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  sales     Sale[]
+
+  @@index([marketDayId])
+  @@index([userId])
+  @@index([customerId])
+  @@map("farmer_market_orders")
+}
+
+model FarmerMarketOrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  productId String
+  quantity  Decimal  @db.Decimal(10, 2)
+  /// TASK-21 WP-C: the unit price when the line was taken (null only on rows from before the backfill).
+  unitPrice Decimal? @db.Decimal(10, 2)
+  createdAt DateTime @default(now())
+
+  order   FarmerMarketOrder @relation(fields: [orderId], references: [id])
+  product Product           @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("farmer_market_order_items")
+}
+
+model MarketStock {
+  id           String   @id @default(uuid())
+  marketDayId  String
+  productId    String
+  batchId      String
+  quantitySent Decimal  @db.Decimal(10, 2)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  marketDay MarketDay @relation(fields: [marketDayId], references: [id])
+  product   Product   @relation(fields: [productId], references: [id])
+  batch     Batch     @relation(fields: [batchId], references: [id])
+
+  @@index([marketDayId])
+  @@index([productId])
+  @@index([batchId])
+  @@map("market_stocks")
+}
+
+enum OrderType {
+  DIRECT
+  WEBSITE
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  DISPATCHED
+  DELIVERED
+  CANCELLED
+}
+
+enum DispatchStatus {
+  PENDING
+  READY
+  DISPATCHED
+  DELIVERED
+}
+
+model Order {
+  id         String      @id @default(uuid())
+  customerId String
+  orderType  OrderType
+  status     OrderStatus @default(PENDING)
+  notes      String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  customer  Customer    @relation(fields: [customerId], references: [id])
+  items     OrderItem[]
+  payment   Payment?
+  invoice   Invoice?
+  dispatch  Dispatch?
+  packaging Packaging?
+  sales     Sale[]
+
+  @@index([customerId])
+  @@index([status])
+  @@index([orderType])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  productId String
+  quantity  Decimal  @db.Decimal(10, 2)
+  unitPrice Decimal  @db.Decimal(10, 2)
+  createdAt DateTime @default(now())
+
+  order   Order   @relation(fields: [orderId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+enum PaymentMode {
+  CASH
+  UPI
+  HDFC
+  PENDING
+}
+
+model Payment {
+  id          String      @id @default(uuid())
+  orderId     String      @unique
+  mode        PaymentMode
+  amount      Decimal     @db.Decimal(10, 2)
+  paymentDate DateTime    @default(now())
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+  @@index([mode])
+  @@map("payments")
+}
+
+model Invoice {
+  id            String   @id @default(uuid())
+  invoiceNumber String   @unique
+  orderId       String   @unique
+  invoiceDate   DateTime @default(now())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([invoiceDate])
+  @@map("invoices")
+}
+
+model Dispatch {
+  id           String         @id @default(uuid())
+  orderId      String         @unique
+  status       DispatchStatus @default(PENDING)
+  dispatchDate DateTime?
+  notes        String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([status])
+  @@index([dispatchDate])
+  @@map("dispatches")
+}
+
+enum PackagingStatus {
+  PENDING
+  PACKED
+}
+
+model Packaging {
+  id            String          @id @default(uuid())
+  orderId       String          @unique
+  status        PackagingStatus @default(PENDING)
+  packagingDate DateTime?
+  notes         String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([status])
+  @@index([packagingDate])
+  @@map("packagings")
+}
+
+model Sale {
+  id                  String            @id @default(uuid())
+  source              SaleSource
+  orderId             String?
+  farmerMarketOrderId String?
+  productId           String
+  batchId             String?
+  quantity            Decimal           @db.Decimal(10, 2)
+  /// TASK-21 WP-C: the unit price at the time of the sale. Reports value sales with it, never today's price.
+  unitPrice           Decimal?          @db.Decimal(10, 2)
+  paymentStatus       SalePaymentStatus @default(PAID)
+  pendingAmount       Decimal           @default(0) @db.Decimal(10, 2)
+  stockMovementId     String?           @unique
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  order               Order?                   @relation(fields: [orderId], references: [id])
+  farmerMarketOrder   FarmerMarketOrder?       @relation(fields: [farmerMarketOrderId], references: [id])
+  product             Product                  @relation(fields: [productId], references: [id])
+  batch               Batch?                   @relation(fields: [batchId], references: [id])
+  stockMovement       StockMovement?           @relation(fields: [stockMovementId], references: [id])
+  paymentTransactions SalePaymentTransaction[]
+
+  @@index([source])
+  @@index([orderId])
+  @@index([farmerMarketOrderId])
+  @@index([productId])
+  @@index([batchId])
+  @@index([paymentStatus])
+  @@map("sales")
+}
+
+model SalePaymentTransaction {
+  id          String      @id @default(uuid())
+  saleId      String
+  amount      Decimal     @db.Decimal(10, 2)
+  mode        PaymentMode
+  paymentDate DateTime    @default(now())
+  reference   String?
+  createdAt   DateTime    @default(now())
+
+  sale Sale @relation(fields: [saleId], references: [id], onDelete: Restrict)
+
+  @@index([saleId])
+  @@index([paymentDate])
+  @@index([mode])
+  @@map("sale_payment_transactions")
+}
+
+// Manufactured lot of finished-but-unpacked product. NEVER sellable stock:
+// only child Batch.currentQuantity (packs) is stock.
+// unpacked = manufacturedQuantity - packedQuantity - wastedQuantity (derived, never stored).
+model BulkBatch {
+  id                   String   @id @default(uuid())
+  code                 String   @unique
+  formulationName      String
+  unit                 PackUnit
+  manufacturedQuantity Decimal  @db.Decimal(12, 2)
+  packedQuantity       Decimal  @default(0) @db.Decimal(12, 2)
+  wastedQuantity       Decimal  @default(0) @db.Decimal(12, 2)
+  manufacturedAt       DateTime
+  expiryDate           DateTime
+  notes                String?
+  createdById          String
+  updatedById          String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  createdBy   User          @relation("BulkBatchCreatedBy", fields: [createdById], references: [id])
+  packingRuns PackingRun[]
+  wastages    BulkWastage[]
+  skuBatches  Batch[]
+  rawMaterialRefs RawMaterialReference[]
+
+  @@index([createdById])
+  @@map("bulk_batches")
+}
+
+model PackingRun {
+  id          String   @id @default(uuid())
+  bulkBatchId String
+  packedById  String
+  packedAt    DateTime @default(now())
+  notes       String?
+  createdAt   DateTime @default(now())
+
+  bulkBatch BulkBatch        @relation(fields: [bulkBatchId], references: [id])
+  packedBy  User             @relation("PackingRunPackedBy", fields: [packedById], references: [id])
+  lines     PackingRunLine[]
+
+  @@index([bulkBatchId])
+  @@index([packedById])
+  @@map("packing_runs")
+}
+
+model PackingRunLine {
+  id              String  @id @default(uuid())
+  packingRunId    String
+  productId       String
+  batchId         String
+  units           Decimal @db.Decimal(10, 2)
+  packWeightValue Decimal @db.Decimal(10, 2)
+  bulkConsumed    Decimal @db.Decimal(12, 2)
+  stockMovementId String  @unique
+
+  packingRun    PackingRun    @relation(fields: [packingRunId], references: [id])
+  product       Product       @relation(fields: [productId], references: [id])
+  batch         Batch         @relation(fields: [batchId], references: [id])
+  stockMovement StockMovement @relation(fields: [stockMovementId], references: [id])
+
+  @@index([packingRunId])
+  @@index([productId])
+  @@index([batchId])
+  @@map("packing_run_lines")
+}
+
+model BulkWastage {
+  id           String   @id @default(uuid())
+  bulkBatchId  String
+  quantity     Decimal  @db.Decimal(12, 2)
+  reason       String
+  recordedById String
+  createdAt    DateTime @default(now())
+
+  bulkBatch  BulkBatch @relation(fields: [bulkBatchId], references: [id])
+  recordedBy User      @relation("BulkWastageRecordedBy", fields: [recordedById], references: [id])
+
+  @@index([bulkBatchId])
+  @@map("bulk_wastages")
+}
+
+// BRD 10.13: critical actions keep user + timestamp history. Only changed fields
+// are stored; secrets (passwords, token hashes) are never written here.
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String
+  action     String
+  entityType String
+  entityId   String
+  before     Json?
+  after      Json?
+  createdAt  DateTime @default(now())
+
+  actor User @relation("AuditLogActor", fields: [actorId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@index([actorId])
+  @@map("audit_logs")
+}
+
+/// BRD 10.17: which raw materials went into a batch — a reference only, never stock.
+/// Exactly one of batchId / bulkBatchId is set (checked in the API).
+model RawMaterialReference {
+  id           String   @id @default(uuid())
+  batchId      String?
+  bulkBatchId  String?
+  materialName String
+  quantity     Decimal? @db.Decimal(12, 2)
+  unit         String?
+  note         String?
+  createdById  String
+  createdAt    DateTime @default(now())
+
+  batch     Batch?     @relation(fields: [batchId], references: [id], onDelete: Restrict)
+  bulkBatch BulkBatch? @relation(fields: [bulkBatchId], references: [id], onDelete: Restrict)
+  createdBy User       @relation(fields: [createdById], references: [id])
+
+  @@index([batchId])
+  @@index([bulkBatchId])
+  @@index([createdById])
+  @@map("raw_material_references")
+}
+
+/// TASK-13 WP-D (BRD 10.15): Owner-editable settings, one row per key.
+model AppSetting {
+  key         String   @id
+  value       Json
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+
+  @@map("app_settings")
+}

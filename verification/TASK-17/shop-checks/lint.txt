@@ -1,0 +1,3 @@
+$ eslint && node ../../packages/ui/scripts/check-palette.mjs src content && node scripts/check-hex.mjs src content public
+Palette check passed: only Bhini palette colours are used.
+Palette lock passed: 63 files use only the 16 Bhini colours.

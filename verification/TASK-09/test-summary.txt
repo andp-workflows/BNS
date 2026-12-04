@@ -1,0 +1,21 @@
+TASK-09 automated checks (each e2e suite on its own fresh disposable database, dropped afterwards)
+
+STEP 0 (read-only SELECT on bhini_naturals): order-linked PENDING sales with pendingAmount > 0 = 0 rows, Rs. 0
+
+TASK01_E2E: 9/9 passed
+TASK02_E2E: 8/8 passed
+TASK03_E2E: 19/19 passed
+TASK04_E2E: 7/7 passed
+TASK05_E2E: 5/5 passed
+TASK06_E2E: 7/7 passed
+TASK07_E2E: 9/9 passed
+TASK08_E2E: 12/12 passed (one type annotation added; tsc --noEmit was failing on this spec)
+TASK09_E2E: 7/7 passed (E1-E7)
+Unit (jest, e2e suites skipped): 218 passed, 0 failed
+API build (nest build): exit 0
+Web build (next build): exit 0
+API tsc --noEmit: exit 0; API eslint on touched modules: clean
+Web tsc --noEmit: exit 0; web eslint invoices/dispatch/csv-export: clean
+
+UI screenshots (verify09.mjs, synthetic data, disposable DB bhini_task09_verify): S1-S4 PASS
+  S1 renders the real API PDF in Edge's built-in viewer (headless Chromium only downloads PDFs).

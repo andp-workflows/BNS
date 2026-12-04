@@ -1,0 +1,2 @@
+TASK-13 WP-D verification setup (synthetic data)
+bootstrap 0; products TEST-T13D-A, TEST-T13D-C; opening file of 5 rows (2 OK, 1 past expiry, 2 errors)

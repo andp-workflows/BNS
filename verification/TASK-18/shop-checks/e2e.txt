@@ -1,0 +1,32 @@
+PASS E01 Home shows live products, categories and market days
+PASS E02 Filters, sort, search, wishlist and the empty state work (desktop)
+PASS E03 Phone: Filter and Sort open bottom sheets that really filter
+PASS E04 Product page: the size changes the price; the stepper stops at what is available
+PASS E05 Sold out cannot be added; "Only N left" shows; the bag stops at what is available
+PASS E06 Checkout errors use the no-red pattern, stay on the form and take focus
+PASS E07 Happy path (phone width, demo payment) → OPS order WEBSITE + PAID at Product Master prices — order 2F69FBDE
+PASS E08 A price from the browser is ignored (tampered request)
+PASS E09 A failed payment leaves the order UNPAID; retrying pays the same order
+PASS E10 Two bags race for the last units: one wins, the other gets a friendly message and an updated bag
+PASS E11 A known phone reuses the customer, a new phone creates one, a double tap places one order
+PASS E12 Track order: the right pair shows the status; any wrong pair shows nothing
+PASS E13 Packing in OPS takes the stock out, and the shop shows it
+PASS E14 Staff login turns / and /shop into billing; customers never see it
+PASS E15 3 taps: tile → Charge → Cash; the stall line goes down in OPS, under the salesperson — recorded under the salesperson id
+PASS E16 UPI confirm, Card and Pay later are recorded like OPS does (Pay later shows in Dues)
+PASS E17 Selling more than the stall has is refused (screen and bridge)
+PASS E18 Signed-in pages and answers hold no OPS token
+PASS E30 axe: billing (every step), payment and order pages at 390, 834 and 1440 — 33 screens
+PASS E19 Signing out returns to the customer shop, and the old cookie no longer bills
+PASS E20 Market day rules: several selling days → picker; not locked or closed → no sales
+PASS E21 Bridge guards: other sites, bad bodies, limits and headers
+PASS E22 Responsive: no sideways scroll at 320–1440; tiers switch at 600/601 and 1024/1025; bars sit right
+PASS E23 Installed app: no promo strip, no footer, tab bar always; safe areas respected
+PASS E24 axe: no serious or critical issue on any page, at 390, 834 and 1440 — 39 pages
+PASS E25 Keyboard only: search, add to bag, check out and pay
+PASS E26 Reduced motion switches the animations off; touch screens get no hover lift; 44 px targets
+PASS E27 Phone keyboard open: the field and the main button stay visible
+PASS E28 Payment provider "none": the order is placed UNPAID and the page says so
+PASS E29 OPS unreachable: a friendly page, never a raw error; it recovers by itself
+
+30/30 passed

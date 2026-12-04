@@ -1,0 +1,4 @@
+﻿total advisories: {"info":0,"low":0,"moderate":1,"high":2,"critical":0}
+deepmerge-ts | high 1 | patched >=8.0.0 | via apps__api>@prisma/client>prisma
+effect | high 1 | patched >=3.20.0 | via apps__api>@prisma/client>prisma
+uuid | moderate 1 | patched >=11.1.1 | via apps__api>exceljs>uuid

@@ -1,0 +1,13 @@
+# Bhini Naturals shop — Caddy sample (TASK-17). Add to the Caddyfile next to the OPS blocks.
+# Replace the host name with the real shop domain (Parth, D41 / D65). The app listens on 127.0.0.1 only.
+# Security headers and the CSP come from the app (apps/shop/next.config.ts); only HSTS is added here.
+# Caddy sets X-Forwarded-For itself, so the shop's limits count each real visitor.
+
+shop.example.com {
+	encode gzip
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	request_body {
+		max_size 256KB
+	}
+	reverse_proxy 127.0.0.1:5100
+}

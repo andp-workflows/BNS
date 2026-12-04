@@ -1,0 +1,68 @@
+{
+  "results": {
+    "B-UPI": {
+      "status": "PASS",
+      "evidence": "Staff UPI sale of 1 soap → walk-in PAID by UPI (Owner's Daily Business Summary, UPI market 0 → 120, price 120): true; stall soap 8 → 7; Owner and Staff see 7 / 7"
+    },
+    "B-REFUSE": {
+      "status": "PASS",
+      "evidence": "tile disabled at 4 of 4: true; API walk-in of 5 → 400 \"Only 4 left at this market for Synthetic Kumkumadi Oil 30 ml batch SYN-OIL-A\"; stock 4 → 4"
+    },
+    "B-3TAP-834": {
+      "status": "PASS",
+      "evidence": "cash sale at 834: 3 taps after the item; soap 7 → 6"
+    },
+    "P-TOTALS": {
+      "status": "PASS",
+      "evidence": "Totals by product (pre 0 / sent 19 / extra 19 / short 0) in: market-day true, packing true, day-close true; Daily Business Summary collected 1520 / 2190 = print true; invoice PDF \"Total Rs. 1,420.00\" = order on screen true"
+    }
+  },
+  "evidence": {
+    "upi": {
+      "stock": {
+        "before": 8,
+        "after": 7,
+        "staffView": 7
+      },
+      "dailySummaryUpiMarket": {
+        "before": 0,
+        "after": 120,
+        "soapPrice": 120
+      }
+    },
+    "refuse": {
+      "remainingBefore": 4,
+      "request": {
+        "quantity": 5
+      },
+      "response": {
+        "status": 400,
+        "message": "Only 4 left at this market for Synthetic Kumkumadi Oil 30 ml batch SYN-OIL-A"
+      },
+      "remainingAfter": 4
+    },
+    "prints": {
+      "productTotals": {
+        "preOrdered": 0,
+        "sent": 19,
+        "extra": 19,
+        "short": 0
+      },
+      "sheets": [
+        "market-day true",
+        "packing true",
+        "day-close true"
+      ],
+      "dailySummary": {
+        "ordersTotal": 1520,
+        "marketTotal": 2190,
+        "printMatches": true
+      },
+      "invoice": {
+        "orderTotal": 1420,
+        "pdfLine": "Total Rs. 1,420.00",
+        "matches": true
+      }
+    }
+  }
+}

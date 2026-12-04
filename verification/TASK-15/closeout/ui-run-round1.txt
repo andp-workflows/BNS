@@ -1,0 +1,61 @@
+﻿
+=== sweep15c.mjs
+
+seed 44 calls; non-2xx: payment 2 pending: 409
+C-SWEEP PASS 120 page views (20 routes x 390/834/1440 x owner/staff); failing 0
+EXIT 0
+
+
+=== kb15c.mjs
+
+C-KB-orders PASS 5 fields focused at 390x460; hidden or Save off-screen: none; tab bar hidden while typing: true
+C-KB-payments PASS 3 fields focused at 390x460; hidden or Save off-screen: none; tab bar hidden while typing: true
+C-KB-stock-movements PASS 4 fields focused at 390x460; hidden or Save off-screen: none; tab bar hidden while typing: 
+true
+C-KB-packaging PASS 2 fields focused at 390x460; hidden or Save off-screen: none; tab bar hidden while typing: true
+C-KB-customers PASS 5 fields focused at 390x460; hidden or Save off-screen: none; tab bar hidden while typing: true
+C-MARKET-390 FAIL open LOCKED market day at 390 (coarse true): 24 controls; under 44 px: none; past right edge: Soaps 
+(synthetic); page overflow 0px
+EXIT 0
+
+
+=== verify15d.mjs
+
+D-3TAP PASS cash sale of 1 × soap: 3 taps after the item (Charge, Cash, Next customer); stall soap 8 → 7
+D-2BATCH PASS oil has 2 tiles (SYN-OIL-A, SYN-OIL-B); sold 2 + 1: A 4 → 2, B 5 → 4
+D-OVERSELL PASS oil A has 2 at the stall; after 2 taps the tile is disabled (true) and the bill holds 2 (tile: 
+"Synthetic Kumkumadi Oil SYN-OIL-A ₹650 30 ml · none left 2")
+D-LATER PASS pending sale with phone 9000000099 → Dues lists "Walk-in 0099": true; part-paid "Synthetic Part" (amount 
+due 50 of ₹120) in Dues: true (due 50)
+D-S390 PASS pad-390.png — axe serious/critical 0; overflow 0px; buttons < 44 px: 0; smallest tile 118 px
+D-S834 PASS pad-834.png — axe serious/critical 0; overflow 0px; buttons < 44 px: 0; smallest tile 118 px
+D-S1280 PASS pad-1280.png — axe serious/critical 0; overflow 0px; buttons < 44 px: 0; smallest tile 118 px
+D-LOCK PASS DRAFT market day: billing shown 0 time(s) (expected none; sales only on a LOCKED day)
+EXIT 0
+
+
+=== verify15e.mjs
+
+settings 200
+invoice 2 201
+E-PRINT-market-day PASS market-day 200: mark true, h3 rule 2px sand-500 true, thead sand-100 true, other fills 0, all 
+text ink true
+E-PRINT-packing PASS packing 200: mark true, h3 rule 2px sand-500 true, thead sand-100 true, other fills 0, all text 
+ink true
+E-PRINT-day-close PASS day-close 200: mark true, h3 rule 2px sand-500 true, thead sand-100 true, other fills 0, all 
+text ink true
+E-PRINT-daily-summary PASS daily-summary 200: mark true, h3 rule 2px sand-500 true, thead sand-100 true, other fills 
+0, all text ink true
+E-PDF-1 PASS invoice-1.pdf 200, 1 page(s), 4367 bytes; text has 10/10 expected lines; no ₹ glyph: true
+E-PDF-2 PASS invoice-2.pdf 200, 1 page(s), 4439 bytes; text has 10/10 expected lines; no ₹ glyph: true
+E-BW ink text on white PASS #1f1d1a on #ffffff in grey: 16.81:1 (need ≥ 7)
+E-BW ink text on sand-100 table header PASS #1f1d1a on #f3e8d3 in grey: 13.83:1 (need ≥ 7)
+E-BW leaf-700 mark on white PASS #4e5e3e on #ffffff in grey: 7.39:1 (need ≥ 3)
+E-BW sand-500 heading rule on white PASS #b88a4a on #ffffff in grey: 3.17:1 (need ≥ 2)
+E-BW grey-300 cell lines on white PASS #b5b5b5 on #ffffff in grey: 2.05:1 (need ≥ 1.5)
+E-BW sand-100 header fill vs white (visible band) PASS #f3e8d3 on #ffffff in grey: 1.22:1 (need ≥ 1.1)
+E-MARK PASS API mark path = packages/ui mark path: true (4933 chars)
+E-PALETTE PASS colours in the two services: #1f1d1a, #b88a4a, #f3e8d3, #4e5e3e, #b5b5b5, #ffffff; off-palette: none
+EXIT 0
+
+

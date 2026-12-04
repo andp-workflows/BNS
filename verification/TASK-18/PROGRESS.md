@@ -1,0 +1,12 @@
+# TASK-18 progress (25 Nov 2026, started 09:44 IST)
+- [x] Git state: `git diff 10cec87 in-progress` empty, `git diff 2061196 origin/main` empty; GitHub `in-progress` = `2166bb8`, `main` = `27b6291`; branch `task/18-audit`
+- [x] Separate test copy at `C:\temp\bhini-demo` (worktree of this commit) with its own builds, ports and databases `bhini_t17_*` / `bhini_t18r_*`; the client demo stays untouched until §6. Decision: the §1.3 rehearsal runs on the demo in §6 after the reset (running it earlier would use up the "Only 6 left" data before the client meeting).
+- [x] Connection audit first run: 77/79 (logout is 204 by design; OPS API log holds looked-up mobile numbers = S4)
+- [x] Click crawler
+- [x] Fixes committed: efa552e, e68ebb9, 75752cf, 79fb063, a4958d7
+- [x] Connections 264/264 · CONNECTIONS.md
+- [x] BRD_AUDIT.md: 81 built + tested, 7 gaps (no OPS screen for market stock, market gift/sample/damage/return, pre-orders), 5 blocked
+- [x] Chain finished
+- [x] Crawl after fixes: 176 views, 840 clicks, 2 findings (Dues filter, fixed in 04e5f3b) · shop e2e 30/30 · sweep 0 differences · OPS 17/17 suites 136/136 · API unit 228 · task18.e2e 5/5
+- [x] Merge 095602b, demo rebuilt, reset, rehearsed 10/10, reset again, data 15/15, AUDIT.md
+- [ ] Push `in-progress` (needs the GitHub account choice), then compare the three hashes

@@ -1,0 +1,32 @@
+{
+  "name": "shop",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev --port 5100",
+    "build": "next build",
+    "start": "next start -p 5100",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint && node ../../packages/ui/scripts/check-palette.mjs src content && node scripts/check-hex.mjs src content public",
+    "test": "node --test --experimental-strip-types \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@bhini/ui": "workspace:*",
+    "next": "16.4.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

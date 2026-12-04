@@ -1,0 +1,129 @@
+﻿seed 44 calls; non-2xx: payment 2 pending: 409
+ok   owner 390 / overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /orders overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /customers overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /customers/475ee767-e865-46fa-aa63-f6e916fe3043 overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /market-events overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /payments overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /products overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /batches overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /batches/bulk/e4e84536-8e12-4c91-9da5-c90d73a0b7ff overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /stock overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /stock-movements overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /stock/import overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /packaging overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /dispatch overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /invoices overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /reports overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /activity overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /activity/summary overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /users overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 390 /settings overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   owner 834 / overflow 0px axe 0
+ok   owner 834 /orders overflow 0px axe 0
+ok   owner 834 /customers overflow 0px axe 0
+ok   owner 834 /customers/475ee767-e865-46fa-aa63-f6e916fe3043 overflow 0px axe 0
+ok   owner 834 /market-events overflow 0px axe 0
+ok   owner 834 /payments overflow 0px axe 0
+ok   owner 834 /products overflow 0px axe 0
+ok   owner 834 /batches overflow 0px axe 0
+ok   owner 834 /batches/bulk/e4e84536-8e12-4c91-9da5-c90d73a0b7ff overflow 0px axe 0
+ok   owner 834 /stock overflow 0px axe 0
+ok   owner 834 /stock-movements overflow 0px axe 0
+ok   owner 834 /stock/import overflow 0px axe 0
+ok   owner 834 /packaging overflow 0px axe 0
+ok   owner 834 /dispatch overflow 0px axe 0
+ok   owner 834 /invoices overflow 0px axe 0
+ok   owner 834 /reports overflow 0px axe 0
+ok   owner 834 /activity overflow 0px axe 0
+ok   owner 834 /activity/summary overflow 0px axe 0
+ok   owner 834 /users overflow 0px axe 0
+ok   owner 834 /settings overflow 0px axe 0
+ok   owner 1440 / overflow 0px axe 0
+ok   owner 1440 /orders overflow 0px axe 0
+ok   owner 1440 /customers overflow 0px axe 0
+ok   owner 1440 /customers/475ee767-e865-46fa-aa63-f6e916fe3043 overflow 0px axe 0
+ok   owner 1440 /market-events overflow 0px axe 0
+ok   owner 1440 /payments overflow 0px axe 0
+ok   owner 1440 /products overflow 0px axe 0
+ok   owner 1440 /batches overflow 0px axe 0
+ok   owner 1440 /batches/bulk/e4e84536-8e12-4c91-9da5-c90d73a0b7ff overflow 0px axe 0
+ok   owner 1440 /stock overflow 0px axe 0
+ok   owner 1440 /stock-movements overflow 0px axe 0
+ok   owner 1440 /stock/import overflow 0px axe 0
+ok   owner 1440 /packaging overflow 0px axe 0
+ok   owner 1440 /dispatch overflow 0px axe 0
+ok   owner 1440 /invoices overflow 0px axe 0
+ok   owner 1440 /reports overflow 0px axe 0
+ok   owner 1440 /activity overflow 0px axe 0
+ok   owner 1440 /activity/summary overflow 0px axe 0
+ok   owner 1440 /users overflow 0px axe 0
+ok   owner 1440 /settings overflow 0px axe 0
+ok   staff 390 / overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /orders overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /customers overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /customers/475ee767-e865-46fa-aa63-f6e916fe3043 overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /market-events overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /payments overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /products overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /batches overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /batches/bulk/e4e84536-8e12-4c91-9da5-c90d73a0b7ff overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /stock overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /stock-movements overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /stock/import overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /packaging overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /dispatch overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /invoices overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /reports overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /activity overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /activity/summary overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /users overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 390 /settings overflow 0px axe 0 | coarse true <44px 0 spill 0
+ok   staff 834 / overflow 0px axe 0
+ok   staff 834 /orders overflow 0px axe 0
+ok   staff 834 /customers overflow 0px axe 0
+ok   staff 834 /customers/475ee767-e865-46fa-aa63-f6e916fe3043 overflow 0px axe 0
+ok   staff 834 /market-events overflow 0px axe 0
+ok   staff 834 /payments overflow 0px axe 0
+ok   staff 834 /products overflow 0px axe 0
+ok   staff 834 /batches overflow 0px axe 0
+ok   staff 834 /batches/bulk/e4e84536-8e12-4c91-9da5-c90d73a0b7ff overflow 0px axe 0
+ok   staff 834 /stock overflow 0px axe 0
+ok   staff 834 /stock-movements overflow 0px axe 0
+ok   staff 834 /stock/import overflow 0px axe 0
+ok   staff 834 /packaging overflow 0px axe 0
+ok   staff 834 /dispatch overflow 0px axe 0
+ok   staff 834 /invoices overflow 0px axe 0
+ok   staff 834 /reports overflow 0px axe 0
+ok   staff 834 /activity overflow 0px axe 0
+ok   staff 834 /activity/summary overflow 0px axe 0
+ok   staff 834 /users overflow 0px axe 0
+ok   staff 834 /settings overflow 0px axe 0
+ok   staff 1440 / overflow 0px axe 0
+ok   staff 1440 /orders overflow 0px axe 0
+ok   staff 1440 /customers overflow 0px axe 0
+ok   staff 1440 /customers/475ee767-e865-46fa-aa63-f6e916fe3043 overflow 0px axe 0
+ok   staff 1440 /market-events overflow 0px axe 0
+ok   staff 1440 /payments overflow 0px axe 0
+ok   staff 1440 /products overflow 0px axe 0
+ok   staff 1440 /batches overflow 0px axe 0
+ok   staff 1440 /batches/bulk/e4e84536-8e12-4c91-9da5-c90d73a0b7ff overflow 0px axe 0
+ok   staff 1440 /stock overflow 0px axe 0
+ok   staff 1440 /stock-movements overflow 0px axe 0
+ok   staff 1440 /stock/import overflow 0px axe 0
+ok   staff 1440 /packaging overflow 0px axe 0
+ok   staff 1440 /dispatch overflow 0px axe 0
+ok   staff 1440 /invoices overflow 0px axe 0
+ok   staff 1440 /reports overflow 0px axe 0
+ok   staff 1440 /activity overflow 0px axe 0
+ok   staff 1440 /activity/summary overflow 0px axe 0
+ok   staff 1440 /users overflow 0px axe 0
+ok   staff 1440 /settings overflow 0px axe 0
+C-SWEEP PASS 120 page views (20 routes x 390/834/1440 x owner/staff); failing 0
+C-KB-orders PASS 5 fields focused at 390x460; hidden or Save off-screen: none; tab bar hidden while typing: true
+C-KB-payments PASS 3 fields focused at 390x460; hidden or Save off-screen: none; tab bar hidden while typing: true
+C-KB-stock-movements PASS 4 fields focused at 390x460; hidden or Save off-screen: none; tab bar hidden while typing: true
+C-KB-packaging PASS 2 fields focused at 390x460; hidden or Save off-screen: none; tab bar hidden while typing: true
+C-KB-customers PASS 5 fields focused at 390x460; hidden or Save off-screen: none; tab bar hidden while typing: true
+C-MARKET-390 PASS open LOCKED market day at 390 (coarse true): 23 controls; under 44 px: none; past right edge: none; page overflow 0px
+EXIT 0

@@ -1,0 +1,9 @@
+TASK-08 verification setup (synthetic data)
+bootstrap 0, staff 201
+product TEST-OIL-50G price 500 201; lot T08-OIL-A 201; IN 40 201
+customer Test Asha 201
+customer Test Ravi 201
+customer Test Meera 201
+orders (2 x 500 each): Asha unpaid; Ravi UPI 400 (PARTIAL); Meera CASH 1000 (PAID)
+market walk-in (Test Asha) pending 500 201; collected 200 200
+dues total 1900 (3 rows)

@@ -1,0 +1,2 @@
+TASK-12 mobile verification setup (synthetic data)
+bootstrap 0; 3 sizes of Test Oil; bulk TO-V12 10000 g packed 40/10/10 (201); market day today Test Venue LOCKED, 10 sent, walk-in 2 PENDING ₹200; DIRECT order 2 × 50g part paid ₹100

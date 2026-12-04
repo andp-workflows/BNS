@@ -1,0 +1,47 @@
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 32ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 813ms
+  Running TypeScript ...
+  Finished TypeScript in 1877ms ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/10) ...
+  Generating static pages using 15 workers (2/10) 
+  Generating static pages using 15 workers (4/10) 
+  Generating static pages using 15 workers (7/10) 
+✓ Generating static pages using 15 workers (10/10) in 237ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /account
+├ ƒ /api/bag
+├ ƒ /api/checkout
+├ ƒ /api/pay/[id]
+├ ƒ /api/staff/login
+├ ƒ /api/staff/logout
+├ ƒ /api/staff/market
+├ ƒ /api/staff/market/[id]/lines
+├ ƒ /api/staff/market/[id]/walk-in
+├ ƒ /api/track
+├ ƒ /checkout
+├ ƒ /order/[id]
+├ ƒ /p/[slug]
+├ ƒ /pay/[id]
+├   /policies/[slug]
+│ ├ ● /policies/shipping
+│ ├ ● /policies/returns
+│ └ ● /policies/privacy
+├ ƒ /robots.txt
+├ ƒ /shop
+├ ƒ /sitemap.xml
+└ ƒ /staff/login
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

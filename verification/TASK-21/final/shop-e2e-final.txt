@@ -1,0 +1,33 @@
+PASS E01 Home shows live products, categories and the story tile (no market information, TASK-21)
+PASS E02 Filters, sort, search, wishlist and the empty state work (desktop)
+PASS E03 Phone: Filter and Sort open bottom sheets that really filter
+PASS E04 Product page: the size changes the price; the stepper stops at what is available
+PASS E05 Sold out cannot be added; "Only N left" shows; the bag stops at what is available
+PASS E06 Checkout errors use the no-red pattern, stay on the form and take focus
+PASS E07 Happy path (phone width, demo payment) → OPS order WEBSITE + PAID at Product Master prices (order 8AA887CE)
+PASS E08 A price from the browser is ignored (tampered request)
+PASS E09 A failed payment leaves the order UNPAID; retrying pays the same order
+PASS E10 Two bags race for the last units: one wins, the other gets a friendly message and an updated bag
+PASS E11 A known phone reuses the customer, a new phone creates one, a double tap places one order
+PASS E12 Track order: the right pair shows the status; any wrong pair shows nothing
+PASS E13 Packing in OPS takes the stock out, and the shop shows it
+PASS E18 Pages and bridge answers hold no OPS token; the order cookie is sealed
+PASS E30 axe: checkout errors, payment, order, account and the contact dialog at 390, 834 and 1440 (18 screens)
+PASS E21 Bridge guards: other sites, bad bodies, limits and headers
+PASS E22 Responsive: no sideways scroll at 320–1440; tiers switch at 600/601 and 1024/1025; bars sit right
+PASS E23 Installed app: no promo strip, no footer, tab bar always; safe areas respected
+PASS E24 axe: no serious or critical issue on any page, at 390, 834 and 1440 (51 pages)
+PASS E25 Keyboard only: search, add to bag, check out and pay
+PASS E26 Reduced motion switches the animations off; touch screens get no hover lift; 44 px targets
+PASS E27 Phone keyboard open: the field and the main button stay visible
+PASS E28 Payment provider "none": the order is placed UNPAID and the page says so
+PASS E29 OPS unreachable: a friendly page, never a raw error; it recovers by itself
+PASS E31 Header: logo centred, search left, Login and bag right, menu Home · Shop · Our Story · Contact
+PASS E32 Fixed dock: Reviews, Instagram, Facebook and Chat stay put, never overlap, and are not on checkout (42 page views without overlap)
+PASS E33 Our Story, Contact, FAQs, Testimonials, Terms and Refund pages; footer quick links in the sketch order
+PASS E34 No market words anywhere on the website: visible text and page source of every route (18 routes clean)
+PASS E35 Our Story: one page with the founder section; Home and footer link to it
+PASS E36 Contact dialog: opens from the footer, copies, Map link, Esc and backdrop close, bottom sheet on phones
+PASS E37 Billing is gone from the website: /staff goes to the OPS sign-in, the staff API is 404
+
+31/31 passed

@@ -1,0 +1,32 @@
+[
+  {
+    "route": "/orders",
+    "fields": 5,
+    "bad": [],
+    "tabsHidden": true
+  },
+  {
+    "route": "/payments",
+    "fields": 3,
+    "bad": [],
+    "tabsHidden": true
+  },
+  {
+    "route": "/stock-movements",
+    "fields": 4,
+    "bad": [],
+    "tabsHidden": true
+  },
+  {
+    "route": "/packaging",
+    "fields": 2,
+    "bad": [],
+    "tabsHidden": true
+  },
+  {
+    "route": "/customers",
+    "fields": 5,
+    "bad": [],
+    "tabsHidden": true
+  }
+]

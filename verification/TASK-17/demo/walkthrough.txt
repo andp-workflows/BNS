@@ -1,0 +1,12 @@
+PASS 1 Shop on a phone width (3.5 s)
+PASS 2 Browse and filter (3.1 s)
+PASS 3 Product page (2.8 s)
+PASS 4 Add to bag, stopped at what is in stock (5.7 s)
+PASS 5 Checkout and demo payment (3.0 s)
+PASS 6 OPS shows the order as WEBSITE, PAID (4.7 s)
+PASS 7 Pack it: the stock leaves the batch and the shop shows Only 4 left (8.1 s)
+PASS 8 Staff sign-in → 3-tap cash sale → stall stock goes down in OPS (6.0 s)
+PASS 9 Owner dashboard (2.8 s)
+PASS 10 The same screens on tablet and desktop (7.1 s)
+
+All 10 steps passed on bhini_demo; order 4BE76793

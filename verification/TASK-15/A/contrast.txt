@@ -1,0 +1,29 @@
+﻿PASS ink on paper: 14.94 (min 4.5)
+PASS ink on white: 16.81 (min 4.5)
+PASS grey-600 on paper: 4.73 (min 4.5)
+PASS grey-600 on white: 5.33 (min 4.5)
+PASS grey-700 on sand-100: 5.34 (min 4.5)
+PASS grey-700 on leaf-100: 5.62 (min 4.5)
+PASS sand-700 on paper: 5.55 (min 4.5)
+PASS sand-700 on white: 6.24 (min 4.5)
+PASS sand-700 on sand-100: 5.14 (min 4.5)
+PASS leaf-700 on paper: 6.23 (min 4.5)
+PASS leaf-700 on white: 7.01 (min 4.5)
+PASS leaf-700 on leaf-200: 5.37 (min 4.5)
+PASS ink on sand-500: 5.42 (min 4.5)
+PASS ink on leaf-500: 7.44 (min 4.5)
+PASS ink on sand-100: 13.85 (min 4.5)
+PASS ink on sand-200: 12.14 (min 4.5)
+PASS ink on leaf-100: 14.56 (min 4.5)
+PASS ink on leaf-200: 12.87 (min 4.5)
+PASS white on leaf-700: 7.01 (min 4.5)
+PASS white on sand-700: 6.24 (min 4.5)
+PASS white on ink: 16.81 (min 4.5)
+PASS grey-300 on ink: 8.20 (min 4.5)
+PASS leaf-200 on leaf-700: 5.37 (min 4.5)
+PASS forbidden white on sand-500 (3.10) not used
+PASS forbidden white on leaf-500 (2.26) not used
+PASS forbidden sand-500 on paper (2.75) not used
+PASS forbidden grey-600 on sand-100 (4.39) not used
+
+All 23 pairs pass; 4 forbidden pairs unused.

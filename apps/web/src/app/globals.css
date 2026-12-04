@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "@bhini/ui/theme.css";
+/* TASK-15 WP-15C: only the Bhini palette exists from here on. */
+@import "@bhini/ui/palette-lock.css";
+
+/* Scan the shared components for class names. */
+@source "../../../../packages/ui/src";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}

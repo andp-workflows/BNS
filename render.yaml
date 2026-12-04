@@ -1,0 +1,44 @@
+# TASK-22 staging on Render (free): PostgreSQL + the OPS API. Synthetic demo data only; see docs/STAGING.md.
+# Render → New → Blueprint → this repo, branch in-progress → Apply.
+databases:
+  - name: bhini-staging-db
+    plan: free
+    region: singapore
+    databaseName: bhini_staging
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: bhini-staging-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: in-progress
+    # rootDir is the repo root (pnpm workspace). --prod=false: the Nest CLI and Prisma CLI are devDependencies.
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter api exec prisma generate && pnpm --filter api build
+    # The free plan has no pre-deploy command, so migrations run at start (additive only).
+    startCommand: pnpm --filter api exec prisma migrate deploy && node apps/api/dist/main.js
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bhini-staging-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SWAGGER_ENABLED
+        value: "false"
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_EXPIRES_IN
+        value: 15m
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 7d
+      # Filled after Vercel: <ops url>,<shop url>
+      - key: CORS_ORIGINS
+        sync: false

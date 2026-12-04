@@ -1,0 +1,4 @@
+TASK-09 verification setup (synthetic data)
+bootstrap 0, staff 201
+product TEST-OIL-50G price 500 201; customers Test Asha/Ravi/Meera
+A Asha 2x500 paid 400, invoice INV-2026-0001; B Ravi paid 1000, packed, dispatched, invoice INV-2026-0002; M Meera paid 1000, packed, READY

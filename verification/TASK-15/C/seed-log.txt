@@ -1,0 +1,44 @@
+product SYN-OIL-30: 201
+product SYN-SOAP-100: 201
+product SYN-BALM-10: 201
+batch SYN-OIL-A: 201
+stock IN SYN-OIL-A: 201
+batch SYN-OIL-B: 201
+stock IN SYN-OIL-B: 201
+batch SYN-SOAP-A: 201
+stock IN SYN-SOAP-A: 201
+batch SYN-BALM-A: 201
+stock IN SYN-BALM-A: 201
+bulk batch: 201
+customer Synthetic Asha: 201
+customer Synthetic Ravi: 201
+market day -1: 201
+pre-order: 201
+pre-order item: 201
+market stock -1: 201
+lock -1: 200
+walk-in -1: 201
+return -1: 201
+close -1: 200
+market day 0: 201
+market stock 0: 201
+market stock 0: 201
+market stock 0: 201
+lock 0: 200
+walk-in pending 0: 201
+market day +7: 201
+order 1: 201
+order 1 confirm: 200
+packaging 1: 201
+pack 1: 200
+dispatch 1: 201
+dispatch 1 ready: 200
+dispatch 1 out: 200
+payment 1: 201
+invoice 1: 201
+order 2: 201
+order 2 confirm: 200
+payment 2 part: 201
+payment 2 pending: 409
+order 3 pending: 201
+packaging 2 (pending): 201

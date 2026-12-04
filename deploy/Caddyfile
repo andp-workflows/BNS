@@ -1,0 +1,23 @@
+# Bhini Naturals OPS — Caddy sample (TASK-16 Phase 4). Automatic HTTPS (Let's Encrypt).
+# Replace the two host names with the real ones (Parth, D41). Apps listen on 127.0.0.1 only.
+# With Caddy on the same machine, set TRUST_PROXY=loopback in apps/api/.env (RUNBOOK §10).
+# Security headers: the web app (next.config.ts) and the API (helmet) already set them; only HSTS is added here.
+
+ops.example.com {
+	encode gzip
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	request_body {
+		max_size 2MB
+	}
+	reverse_proxy 127.0.0.1:5000
+}
+
+api.ops.example.com {
+	encode gzip
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	# Opening-stock and pre-order CSV uploads go as JSON; the API itself accepts up to 100 KB per request.
+	request_body {
+		max_size 2MB
+	}
+	reverse_proxy 127.0.0.1:4000
+}

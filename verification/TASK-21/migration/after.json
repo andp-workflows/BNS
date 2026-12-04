@@ -1,0 +1,20 @@
+﻿{
+  "database": "bhini_t21c_prev",
+  "same": {
+    "sales": 2,
+    "salesQty": 5,
+    "pending": 600,
+    "marketSales": 1,
+    "marketQty": 3,
+    "marketOrderItems": 2,
+    "marketOrderItemsQty": 5,
+    "marketCollected": 0,
+    "orderValue": 300
+  },
+  "after": {
+    "salesNoPrice": 0,
+    "itemsNoPrice": 0,
+    "orderSalesOff": 0,
+    "marketValue": 600
+  }
+}

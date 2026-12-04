@@ -1,0 +1,4 @@
+OPS screen sweep after TASK-19: 120 views (TASK-18 baseline 120)
+Differences in the measured checks (layout, axe, touch targets, errors): 0
+Views with a problem: 0 (console messages are only the expected 401s, K1: 384)
+Visual changes, expected: the official logo (login, sidebar, rail, phone bar), "View website" in the sidebar and More sheet, the Farmers Market title, the new Farmers Market panels (state guide, send stock, pre-order, gift/sample/damage/return), the Staff dashboard, the customer page labels without the doubled rupee sign.

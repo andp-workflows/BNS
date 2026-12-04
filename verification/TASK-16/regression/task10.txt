@@ -1,0 +1,5 @@
+Test Suites: 1 passed, 1 total
+Tests:       10 passed, 10 total
+Snapshots:   0 total
+Time:        12.588 s
+Ran all test suites matching src/raw-materials/task10.e2e.spec.ts.

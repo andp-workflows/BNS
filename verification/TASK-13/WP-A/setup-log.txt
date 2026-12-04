@@ -1,0 +1,2 @@
+TASK-13 WP-A verification setup (synthetic data)
+bootstrap 0; Test Oil 25g lots T13-OIL-A (2, exp 2027-06-07) and T13-OIL-B (20, exp 2027-12-24); 2 confirmed DIRECT orders (3 and 1) with packaging records

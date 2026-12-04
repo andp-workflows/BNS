@@ -1,0 +1,3 @@
+OPS screen sweep after TASK-18: 120 views (TASK-17 baseline 120)
+Differences from TASK-17: 0
+Views with a problem: 0 (console messages are only the expected 401s, K1: 384)

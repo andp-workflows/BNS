@@ -1,0 +1,2 @@
+$ eslint && node ../../packages/ui/scripts/check-palette.mjs src ../../packages/ui/src
+Palette check passed: only Bhini palette colours are used.

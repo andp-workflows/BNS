@@ -1,0 +1,22 @@
+TASK-12 automated checks (each e2e suite on its own fresh disposable database, dropped afterwards)
+
+TASK01_E2E: 9/9 passed (first run 8/9: 429 from the new login limit; login helper now waits out the window)
+TASK02_E2E: 8/8 passed
+TASK03_E2E: 19/19 passed
+TASK04_E2E: 7/7 passed
+TASK05_E2E: 5/5 passed
+TASK06_E2E: 7/7 passed
+TASK07_E2E: 9/9 passed
+TASK08_E2E: 12/12 passed
+TASK09_E2E: 7/7 passed
+TASK10_E2E: 10/10 passed
+TASK11_E2E: 5/5 passed
+TASK12_E2E: 9/9 passed (E1, E2, E6a-e golden path, E5 backup/restore, E3 throttle)
+E7: fresh DB migrate deploy (23 migrations) + migrate status "Database schema is up to date!"
+Unit (jest, e2e suites skipped): 221 passed, 0 failed (incl. E4 filter spec 3/3)
+API tsc --noEmit (full, incl. specs): exit 0; API eslint src scripts: 0 problems
+API build (nest build): exit 0
+Web tsc --noEmit: exit 0; web eslint src: 0 errors, 1 old warning (orders/page.tsx react-hooks/exhaustive-deps)
+Web build (next build): exit 0
+
+Mobile (verify12.mjs, synthetic data, disposable DB bhini_task12_verify, 390x844): M1-M6 PASS, 0 px overflow

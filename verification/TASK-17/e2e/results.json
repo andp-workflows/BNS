@@ -1,0 +1,212 @@
+[
+ {
+  "id": "E01",
+  "title": "Home shows live products, categories and market days",
+  "ok": true,
+  "ms": 1354,
+  "note": ""
+ },
+ {
+  "id": "E02",
+  "title": "Filters, sort, search, wishlist and the empty state work (desktop)",
+  "ok": true,
+  "ms": 3192,
+  "note": ""
+ },
+ {
+  "id": "E03",
+  "title": "Phone: Filter and Sort open bottom sheets that really filter",
+  "ok": true,
+  "ms": 1658,
+  "note": ""
+ },
+ {
+  "id": "E04",
+  "title": "Product page: the size changes the price; the stepper stops at what is available",
+  "ok": true,
+  "ms": 2449,
+  "note": ""
+ },
+ {
+  "id": "E05",
+  "title": "Sold out cannot be added; \"Only N left\" shows; the bag stops at what is available",
+  "ok": true,
+  "ms": 2654,
+  "note": ""
+ },
+ {
+  "id": "E06",
+  "title": "Checkout errors use the no-red pattern, stay on the form and take focus",
+  "ok": true,
+  "ms": 1732,
+  "note": ""
+ },
+ {
+  "id": "E07",
+  "title": "Happy path (phone width, demo payment) → OPS order WEBSITE + PAID at Product Master prices",
+  "ok": true,
+  "ms": 2012,
+  "note": "order D21CE08D"
+ },
+ {
+  "id": "E08",
+  "title": "A price from the browser is ignored (tampered request)",
+  "ok": true,
+  "ms": 191,
+  "note": ""
+ },
+ {
+  "id": "E09",
+  "title": "A failed payment leaves the order UNPAID; retrying pays the same order",
+  "ok": true,
+  "ms": 2578,
+  "note": ""
+ },
+ {
+  "id": "E10",
+  "title": "Two bags race for the last units: one wins, the other gets a friendly message and an updated bag",
+  "ok": true,
+  "ms": 21294,
+  "note": ""
+ },
+ {
+  "id": "E11",
+  "title": "A known phone reuses the customer, a new phone creates one, a double tap places one order",
+  "ok": true,
+  "ms": 251,
+  "note": ""
+ },
+ {
+  "id": "E12",
+  "title": "Track order: the right pair shows the status; any wrong pair shows nothing",
+  "ok": true,
+  "ms": 2602,
+  "note": ""
+ },
+ {
+  "id": "E13",
+  "title": "Packing in OPS takes the stock out, and the shop shows it",
+  "ok": true,
+  "ms": 1628,
+  "note": ""
+ },
+ {
+  "id": "E14",
+  "title": "Staff login turns / and /shop into billing; customers never see it",
+  "ok": true,
+  "ms": 4452,
+  "note": ""
+ },
+ {
+  "id": "E15",
+  "title": "3 taps: tile → Charge → Cash; the stall line goes down in OPS, under the salesperson",
+  "ok": true,
+  "ms": 962,
+  "note": "recorded under the salesperson id"
+ },
+ {
+  "id": "E16",
+  "title": "UPI confirm, Card and Pay later are recorded like OPS does (Pay later shows in Dues)",
+  "ok": true,
+  "ms": 1437,
+  "note": ""
+ },
+ {
+  "id": "E17",
+  "title": "Selling more than the stall has is refused (screen and bridge)",
+  "ok": true,
+  "ms": 931,
+  "note": ""
+ },
+ {
+  "id": "E18",
+  "title": "Signed-in pages and answers hold no OPS token",
+  "ok": true,
+  "ms": 1574,
+  "note": ""
+ },
+ {
+  "id": "E30",
+  "title": "axe: billing (every step), payment and order pages at 390, 834 and 1440",
+  "ok": true,
+  "ms": 37188,
+  "note": "33 screens"
+ },
+ {
+  "id": "E19",
+  "title": "Signing out returns to the customer shop, and the old cookie no longer bills",
+  "ok": true,
+  "ms": 900,
+  "note": ""
+ },
+ {
+  "id": "E20",
+  "title": "Market day rules: several selling days → picker; not locked or closed → no sales",
+  "ok": true,
+  "ms": 2543,
+  "note": ""
+ },
+ {
+  "id": "E21",
+  "title": "Bridge guards: other sites, bad bodies, limits and headers",
+  "ok": true,
+  "ms": 235,
+  "note": ""
+ },
+ {
+  "id": "E22",
+  "title": "Responsive: no sideways scroll at 320–1440; tiers switch at 600/601 and 1024/1025; bars sit right",
+  "ok": true,
+  "ms": 48648,
+  "note": ""
+ },
+ {
+  "id": "E23",
+  "title": "Installed app: no promo strip, no footer, tab bar always; safe areas respected",
+  "ok": true,
+  "ms": 65132,
+  "note": ""
+ },
+ {
+  "id": "E24",
+  "title": "axe: no serious or critical issue on any page, at 390, 834 and 1440",
+  "ok": true,
+  "ms": 62241,
+  "note": "39 pages"
+ },
+ {
+  "id": "E25",
+  "title": "Keyboard only: search, add to bag, check out and pay",
+  "ok": true,
+  "ms": 2426,
+  "note": ""
+ },
+ {
+  "id": "E26",
+  "title": "Reduced motion switches the animations off; touch screens get no hover lift; 44 px targets",
+  "ok": true,
+  "ms": 7167,
+  "note": ""
+ },
+ {
+  "id": "E27",
+  "title": "Phone keyboard open: the field and the main button stay visible",
+  "ok": true,
+  "ms": 2192,
+  "note": ""
+ },
+ {
+  "id": "E28",
+  "title": "Payment provider \"none\": the order is placed UNPAID and the page says so",
+  "ok": true,
+  "ms": 4330,
+  "note": ""
+ },
+ {
+  "id": "E29",
+  "title": "OPS unreachable: a friendly page, never a raw error; it recovers by itself",
+  "ok": true,
+  "ms": 7731,
+  "note": ""
+ }
+]

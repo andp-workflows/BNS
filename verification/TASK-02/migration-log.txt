@@ -1,0 +1,76 @@
+﻿== M1: prisma migrate deploy (DATABASE_URL=.../bhini_task02_verify) ==
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "bhini_task02_verify", schema "public" at "localhost:5432"
+
+17 migrations found in prisma/migrations
+
+Applying migration `20260724123239_init_auth`
+Applying migration `20260907105648_add_product`
+Applying migration `20260910081633_add_batch`
+Applying migration `20260911172304_add_stock_movement`
+Applying migration `20260915070722_add_farmer_market`
+Applying migration `20260918071550_add_customer`
+Applying migration `20260921090630_add_orders`
+Applying migration `20260922090525_add_payment_management`
+Applying migration `20260922104305_add_invoice_management`
+Applying migration `20260923123537_add_dispatch_management`
+Applying migration `20260925111057_add_packaging_management`
+Applying migration `20260928070920_add_sales_management`
+Applying migration `20261012122638_add_batch_production`
+Applying migration `20261027072602_add_sale_payment_transactions`
+Applying migration `20261030113431_add_market_day_to_stock_movements`
+Applying migration `20261115000000_users_login_hardening`
+Applying migration `2026111600000_customers_phase_a`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260724123239_init_auth/
+    └─ migration.sql
+  └─ 20260907105648_add_product/
+    └─ migration.sql
+  └─ 20260910081633_add_batch/
+    └─ migration.sql
+  └─ 20260911172304_add_stock_movement/
+    └─ migration.sql
+  └─ 20260915070722_add_farmer_market/
+    └─ migration.sql
+  └─ 20260918071550_add_customer/
+    └─ migration.sql
+  └─ 20260921090630_add_orders/
+    └─ migration.sql
+  └─ 20260922090525_add_payment_management/
+    └─ migration.sql
+  └─ 20260922104305_add_invoice_management/
+    └─ migration.sql
+  └─ 20260923123537_add_dispatch_management/
+    └─ migration.sql
+  └─ 20260925111057_add_packaging_management/
+    └─ migration.sql
+  └─ 20260928070920_add_sales_management/
+    └─ migration.sql
+  └─ 20261012122638_add_batch_production/
+    └─ migration.sql
+  └─ 20261027072602_add_sale_payment_transactions/
+    └─ migration.sql
+  └─ 20261030113431_add_market_day_to_stock_movements/
+    └─ migration.sql
+  └─ 20261115000000_users_login_hardening/
+    └─ migration.sql
+  └─ 2026111600000_customers_phase_a/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+exit code: 0
+
+== M2: prisma migrate status ==
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "bhini_task02_verify", schema "public" at "localhost:5432"
+
+17 migrations found in prisma/migrations
+
+Database schema is up to date!
+exit code: 0
+

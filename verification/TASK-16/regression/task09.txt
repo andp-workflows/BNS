@@ -1,0 +1,5 @@
+Test Suites: 1 passed, 1 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        15.282 s
+Ran all test suites matching src/invoice/task09.e2e.spec.ts.

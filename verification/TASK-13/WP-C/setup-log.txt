@@ -1,0 +1,2 @@
+TASK-13 WP-C verification setup (synthetic data)
+bootstrap 0; Test Oil lot 50; market 2026-11-18 pre-order 5, sent 8, walk-in 5 paid, return 3, closed 200; DIRECT order 2 packed by Staff today

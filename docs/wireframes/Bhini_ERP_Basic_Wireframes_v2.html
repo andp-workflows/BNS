@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhini Naturals ERP — Low-Fidelity Wireframes</title>
+<style>
+  :root{
+    --ink:#3a3a3a; --line:#b8b8b8; --line-d:#8a8a8a;
+    --fill:#e6e6e6; --fill-2:#d8d8d8; --fill-3:#f0f0f0;
+    --paper:#fafafa; --white:#fff; --label:#777;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",Arial,sans-serif; background:#d0d0d0; color:var(--ink);
+    font-size:13px; line-height:1.4; padding:26px 0 60px;
+  }
+  .deck{max-width:1120px;margin:0 auto;padding:0 20px}
+  .deck-h{margin-bottom:22px;color:#444}
+  .deck-h h1{font-size:20px;font-weight:700;letter-spacing:.01em}
+  .deck-h p{font-size:12.5px;color:#666;margin-top:3px}
+  .legend{
+    display:flex;gap:20px;flex-wrap:wrap;background:var(--white);border:1px solid var(--line);
+    padding:11px 16px;margin-bottom:26px;font-size:11.5px;color:#555;border-radius:3px;
+  }
+  .legend b{color:#333}
+  .lg{display:flex;align-items:center;gap:7px}
+  .lg .s{width:26px;height:16px;border:1px solid var(--line-d);background:var(--fill);flex-shrink:0}
+  .lg .s.img{background:var(--fill);position:relative}
+  .lg .s.img:after{content:"";position:absolute;inset:2px;
+    background:linear-gradient(45deg,transparent 46%,var(--line-d) 46%,var(--line-d) 54%,transparent 54%),
+    linear-gradient(-45deg,transparent 46%,var(--line-d) 46%,var(--line-d) 54%,transparent 54%)}
+  .lg .s.btn{background:var(--fill-2);border-color:var(--line-d)}
+  .lg .s.txt{background:none;border:none;position:relative}
+  .lg .s.txt:after{content:"";position:absolute;left:0;right:6px;top:4px;height:2px;background:var(--line-d);
+    box-shadow:0 5px 0 var(--line-d),0 10px 0 var(--line-d)}
+
+  /* ---- frame ---- */
+  .frame{background:var(--white);border:1px solid var(--line-d);margin-bottom:34px;
+    box-shadow:2px 2px 0 rgba(0,0,0,.08)}
+  .frame-cap{
+    background:#4a4a4a;color:#fff;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    padding:6px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:600;
+  }
+  .frame-cap span{opacity:.65;font-weight:400;text-transform:none;letter-spacing:0}
+  .screen{padding:0}
+
+  /* ---- app chrome ---- */
+  .topbar{display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line)}
+  .logo-box{width:96px;height:22px;background:var(--fill);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--label)}
+  .grow{flex:1}
+  .searchbar{height:24px;max-width:280px;flex:1;border:1px solid var(--line);background:var(--fill-3);
+    display:flex;align-items:center;padding:0 8px;font-size:11px;color:var(--label)}
+  .icon-c{width:22px;height:22px;border:1px solid var(--line);border-radius:50%;background:var(--fill)}
+  .icon-s{width:22px;height:22px;border:1px solid var(--line);background:var(--fill)}
+  .app{display:flex;min-height:460px}
+  .side{width:150px;border-right:1px solid var(--line);background:var(--paper);padding:10px 0;flex-shrink:0}
+  .side .grp{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#999;padding:9px 12px 4px}
+  .nav-i{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:11.5px;color:#555}
+  .nav-i .b{width:12px;height:12px;border:1px solid var(--line-d);flex-shrink:0}
+  .nav-i.on{background:var(--fill);font-weight:600;color:#333;border-left:3px solid var(--line-d);padding-left:9px}
+  .body{flex:1;padding:16px;min-width:0}
+
+  /* ---- primitives ---- */
+  .h-title{width:180px;height:16px;background:var(--fill-2);margin-bottom:5px}
+  .h-sub{width:240px;height:9px;background:var(--fill);margin-bottom:14px}
+  .row-between{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .btn{height:26px;padding:0 14px;background:var(--fill-2);border:1px solid var(--line-d);
+    display:inline-flex;align-items:center;font-size:11px;color:#555}
+  .btn.primary{background:#c8c8c8;border-color:#999;font-weight:600;color:#333}
+  .btn.sm{height:22px;padding:0 10px;font-size:10px}
+  .btns{display:flex;gap:7px}
+
+  .filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .fbox{height:26px;border:1px solid var(--line);background:var(--white);padding:0 9px;
+    display:flex;align-items:center;gap:16px;font-size:11px;color:var(--label)}
+  .fbox.grow{flex:1;min-width:150px}
+  .fbox .car{margin-left:auto}
+
+  /* table */
+  .tbl{border:1px solid var(--line);width:100%}
+  .thead{display:flex;background:var(--fill);border-bottom:1px solid var(--line-d)}
+  .thead .c{padding:8px 10px;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#666;font-weight:600}
+  .trow{display:flex;border-bottom:1px solid var(--fill)}
+  .trow .c{padding:9px 10px;display:flex;align-items:center}
+  .c.chk{width:30px;flex:none}
+  .cellbar{height:9px;background:var(--fill);width:70%}
+  .cellbar.sh{width:45%}.cellbar.lo{width:90%}
+  .badge-ph{height:15px;width:56px;background:var(--fill-2);border:1px solid var(--line);border-radius:8px}
+  .chk-b{width:13px;height:13px;border:1px solid var(--line-d);background:var(--white)}
+  .dots{color:var(--line-d);font-weight:700;letter-spacing:1px}
+  .pager{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;font-size:11px;color:var(--label)}
+  .pgs{display:flex;gap:4px}
+  .pg{width:22px;height:22px;border:1px solid var(--line);background:var(--white);
+    display:flex;align-items:center;justify-content:center;font-size:11px;color:#666}
+  .pg.on{background:var(--fill-2);border-color:var(--line-d);font-weight:700;color:#333}
+
+  /* KPI */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .kpi{border:1px solid var(--line);padding:11px;background:var(--paper)}
+  .kpi .l{width:60%;height:8px;background:var(--fill);margin-bottom:8px}
+  .kpi .v{width:75%;height:18px;background:var(--fill-2);margin-bottom:6px}
+  .kpi .d{width:50%;height:7px;background:var(--fill)}
+
+  .cols{display:grid;gap:14px}
+  .cols.c2{grid-template-columns:1fr 1fr}
+  .cols.c3{grid-template-columns:repeat(3,1fr)}
+  .cols.split{grid-template-columns:1.6fr 1fr}
+
+  .card{border:1px solid var(--line);background:var(--white)}
+  .card-h{padding:9px 11px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  .card-h .t{width:120px;height:11px;background:var(--fill-2)}
+  .card-h .t.sh{width:80px}
+  .card-b{padding:12px}
+
+  .chart-ph{height:150px;border:1px dashed var(--line-d);display:flex;align-items:flex-end;gap:10px;padding:12px}
+  .chart-ph .bar{flex:1;background:var(--fill-2);border:1px solid var(--line)}
+
+  .img-ph{background:var(--fill);border:1px solid var(--line);position:relative;aspect-ratio:1}
+  .img-ph:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(45deg,transparent 47.5%,var(--line-d) 47.5%,var(--line-d) 52.5%,transparent 52.5%),
+    linear-gradient(-45deg,transparent 47.5%,var(--line-d) 47.5%,var(--line-d) 52.5%,transparent 52.5%)}
+
+  /* form */
+  .fld{margin-bottom:13px}
+  .fld .lb{width:80px;height:9px;background:var(--fill-2);margin-bottom:5px}
+  .fld .in{height:30px;border:1px solid var(--line);background:var(--white)}
+  .fld .in.ta{height:60px}
+  .fld .in.dd{display:flex;align-items:center;padding:0 9px}
+  .fld .in.dd:after{content:"▾";margin-left:auto;color:var(--label)}
+  .sec-t{width:120px;height:10px;background:var(--fill-2);margin:2px 0 12px;
+    padding-bottom:8px;border-bottom:1px solid var(--line)}
+
+  .tl-ph{padding-left:18px;position:relative}
+  .tl-ph:before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:var(--fill-2)}
+  .tl-i{position:relative;padding:5px 0 14px}
+  .tl-i:before{content:"";position:absolute;left:-16px;top:6px;width:9px;height:9px;border-radius:50%;
+    background:var(--white);border:2px solid var(--line-d)}
+  .tl-i .l1{width:70%;height:9px;background:var(--fill-2);margin-bottom:4px}
+  .tl-i .l2{width:45%;height:7px;background:var(--fill)}
+
+  .note-ph{border:1px dashed var(--line-d);background:var(--fill-3);padding:8px 11px;margin-bottom:12px;
+    font-size:11px;color:#777}
+
+  .dl-ph{display:grid;grid-template-columns:90px 1fr;gap:8px 12px}
+  .dl-ph .k{height:8px;background:var(--fill)}
+  .dl-ph .v{height:8px;background:var(--fill-2)}
+
+  .tabs-ph{display:flex;gap:3px;border-bottom:1px solid var(--line);margin-bottom:14px}
+  .tab-ph{padding:7px 13px;font-size:11px;color:var(--label);border-bottom:2px solid transparent}
+  .tab-ph.on{color:#333;border-bottom-color:var(--line-d);font-weight:600}
+
+  .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .prod-c{border:1px solid var(--line)}
+  .prod-c .pb{padding:9px}
+  .prod-c .pl{height:9px;background:var(--fill-2);width:80%;margin-bottom:5px}
+  .prod-c .pp{height:11px;background:var(--fill);width:40%}
+
+  .anno{font-size:11px;color:#888;padding:7px 12px;border-top:1px dashed var(--line);background:var(--paper)}
+  .anno b{color:#666}
+
+  @media(max-width:820px){
+    .kpis,.prod-grid{grid-template-columns:1fr 1fr}
+    .cols.c2,.cols.c3,.cols.split{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <div class="deck-h">
+    <h1>Bhini Naturals ERP — Low-Fidelity Wireframes</h1>
+    <p>Structure &amp; layout only · no colour, no final content · for layout review before design · A&amp;P Works</p>
+  </div>
+
+  <div class="legend">
+    <span><b>Legend:</b></span>
+    <div class="lg"><span class="s txt"></span> Text / label</div>
+    <div class="lg"><span class="s"></span> Content block</div>
+    <div class="lg"><span class="s img"></span> Image / photo</div>
+    <div class="lg"><span class="s btn"></span> Button</div>
+    <div class="lg"><span class="dots">⋮</span> Row menu</div>
+  </div>
+
+  <!-- ============ 1. LOGIN ============ -->
+  <div class="frame">
+    <div class="frame-cap">SCR-01 · Login <span>Entry point</span></div>
+    <div class="screen" style="padding:40px;display:flex;justify-content:center">
+      <div style="width:300px;border:1px solid var(--line);padding:26px;background:var(--paper)">
+        <div class="logo-box" style="margin:0 auto 20px;width:120px;height:36px">LOGO</div>
+        <div class="fld"><div class="lb"></div><div class="in"></div></div>
+        <div class="fld"><div class="lb" style="width:60px"></div><div class="in"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--label);margin-bottom:14px">
+          <span>☐ Remember me</span><span>Forgot password?</span></div>
+        <div class="btn primary" style="width:100%;justify-content:center;height:32px">Sign in</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 2. DASHBOARD ============ -->
+  <div class="frame">
+    <div class="frame-cap">SCR-02 · Dashboard <span>Landing after login</span></div>
+    <div class="screen">
+      <div class="topbar">
+        <div class="logo-box">LOGO</div>
+        <div class="searchbar">Search…</div>
+        <div class="grow"></div>
+        <div class="icon-s"></div><div class="icon-c"></div>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="nav-i on"><span class="b"></span>Dashboard</div>
+          <div class="grp">Inventory</div>
+          <div class="nav-i"><span class="b"></span>Products</div>
+          <div class="nav-i"><span class="b"></span>Stock</div>
+          <div class="grp">Sales</div>
+          <div class="nav-i"><span class="b"></span>Orders</div>
+          <div class="nav-i"><span class="b"></span>Customers</div>
+          <div class="grp">Market</div>
+          <div class="nav-i"><span class="b"></span>Events</div>
+          <div class="grp">Ops</div>
+          <div class="nav-i"><span class="b"></span>Payments</div>
+          <div class="nav-i"><span class="b"></span>Packaging</div>
+          <div class="nav-i"><span class="b"></span>Dispatch</div>
+        </div>
+        <div class="body">
+          <div class="h-title"></div><div class="h-sub"></div>
+          <div class="kpis">
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+          </div>
+          <div class="cols split">
+            <div class="card">
+              <div class="card-h"><div class="t"></div></div>
+              <div class="card-b">
+                <div class="chart-ph">
+                  <div class="bar" style="height:45%"></div><div class="bar" style="height:65%"></div>
+                  <div class="bar" style="height:38%"></div><div class="bar" style="height:80%"></div>
+                  <div class="bar" style="height:55%"></div><div class="bar" style="height:92%"></div>
+                  <div class="bar" style="height:70%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><div class="t sh"></div></div>
+              <div class="card-b">
+                <div class="dl-ph" style="grid-template-columns:1fr auto;gap:11px">
+                  <div class="k"></div><div class="v" style="width:40px"></div>
+                  <div class="k"></div><div class="v" style="width:40px"></div>
+                  <div class="k"></div><div class="v" style="width:40px"></div>
+                  <div class="k"></div><div class="v" style="width:40px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Note:</b> KPI row = Today's Sales, Monthly Sales, Pending Orders, Pending Payments. Right panel = daily pending-payments list (owner checks this daily).</div>
+    </div>
+  </div>
+
+  <!-- ============ 3. LIST PATTERN (Products / Orders / Customers) ============ -->
+  <div class="frame">
+    <div class="frame-cap">SCR-03 · List Pattern <span>Products · Orders · Customers · Payments — same layout</span></div>
+    <div class="screen">
+      <div class="topbar">
+        <div class="logo-box">LOGO</div><div class="searchbar">Search…</div>
+        <div class="grow"></div><div class="icon-s"></div><div class="icon-c"></div>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="nav-i"><span class="b"></span>Dashboard</div>
+          <div class="grp">Inventory</div>
+          <div class="nav-i on"><span class="b"></span>Products</div>
+          <div class="nav-i"><span class="b"></span>Stock</div>
+          <div class="grp">Sales</div>
+          <div class="nav-i"><span class="b"></span>Orders</div>
+          <div class="nav-i"><span class="b"></span>Customers</div>
+        </div>
+        <div class="body">
+          <div class="row-between">
+            <div><div class="h-title"></div><div class="h-sub"></div></div>
+            <div class="btns"><div class="btn">Import</div><div class="btn primary">+ Add New</div></div>
+          </div>
+          <div class="filters">
+            <div class="fbox grow">Search…</div>
+            <div class="fbox">Filter <span class="car">▾</span></div>
+            <div class="fbox">Filter <span class="car">▾</span></div>
+            <div class="fbox">Status <span class="car">▾</span></div>
+          </div>
+          <div class="tbl">
+            <div class="thead">
+              <div class="c chk"><div class="chk-b"></div></div>
+              <div class="c" style="flex:2">Column</div>
+              <div class="c" style="flex:1">Column</div>
+              <div class="c" style="flex:1">Column</div>
+              <div class="c" style="flex:1">Status</div>
+              <div class="c" style="width:40px"></div>
+            </div>
+            <!-- rows -->
+            <div class="trow"><div class="c chk"><div class="chk-b"></div></div>
+              <div class="c" style="flex:2"><div class="cellbar lo"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="badge-ph"></div></div>
+              <div class="c" style="width:40px"><span class="dots">⋮</span></div></div>
+            <div class="trow"><div class="c chk"><div class="chk-b"></div></div>
+              <div class="c" style="flex:2"><div class="cellbar"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="badge-ph"></div></div>
+              <div class="c" style="width:40px"><span class="dots">⋮</span></div></div>
+            <div class="trow"><div class="c chk"><div class="chk-b"></div></div>
+              <div class="c" style="flex:2"><div class="cellbar lo"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="badge-ph"></div></div>
+              <div class="c" style="width:40px"><span class="dots">⋮</span></div></div>
+            <div class="trow"><div class="c chk"><div class="chk-b"></div></div>
+              <div class="c" style="flex:2"><div class="cellbar"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="badge-ph"></div></div>
+              <div class="c" style="width:40px"><span class="dots">⋮</span></div></div>
+            <div class="trow"><div class="c chk"><div class="chk-b"></div></div>
+              <div class="c" style="flex:2"><div class="cellbar lo"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="badge-ph"></div></div>
+              <div class="c" style="width:40px"><span class="dots">⋮</span></div></div>
+          </div>
+          <div class="pager"><span>Showing 1–5 of N</span>
+            <div class="pgs"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">2</div><div class="pg">3</div><div class="pg">›</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Reused for:</b> Products, Orders, Customers, Payments, Stock, Packaging queue, Dispatch. Columns and status badge change per module; layout stays identical.</div>
+    </div>
+  </div>
+
+  <!-- ============ 4. FORM PATTERN (Create Order / Add Product) ============ -->
+  <div class="frame">
+    <div class="frame-cap">SCR-04 · Form Pattern <span>Create Order · Add Product · Add Customer — same layout</span></div>
+    <div class="screen">
+      <div class="topbar">
+        <div class="logo-box">LOGO</div><div class="searchbar">Search…</div>
+        <div class="grow"></div><div class="icon-s"></div><div class="icon-c"></div>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="nav-i"><span class="b"></span>Dashboard</div>
+          <div class="grp">Sales</div>
+          <div class="nav-i on"><span class="b"></span>Orders</div>
+          <div class="nav-i"><span class="b"></span>Customers</div>
+        </div>
+        <div class="body">
+          <div class="row-between">
+            <div><div class="h-title"></div><div class="h-sub"></div></div>
+            <div class="btns"><div class="btn">Cancel</div><div class="btn">Save Draft</div><div class="btn primary">Save</div></div>
+          </div>
+          <div class="cols split">
+            <div>
+              <div class="card"><div class="card-b">
+                <div class="sec-t"></div>
+                <div class="cols c2">
+                  <div class="fld"><div class="lb"></div><div class="in dd"></div></div>
+                  <div class="fld"><div class="lb"></div><div class="in dd"></div></div>
+                </div>
+                <div class="cols c2">
+                  <div class="fld"><div class="lb"></div><div class="in"></div></div>
+                  <div class="fld"><div class="lb"></div><div class="in dd"></div></div>
+                </div>
+              </div></div>
+              <div class="card" style="margin-top:14px">
+                <div class="card-h"><div class="t"></div><div class="btn sm">+ Add row</div></div>
+                <div class="card-b">
+                  <div class="tbl">
+                    <div class="thead"><div class="c" style="flex:2">Item</div><div class="c" style="flex:1">Qty</div><div class="c" style="flex:1">Rate</div><div class="c" style="flex:1">Total</div></div>
+                    <div class="trow"><div class="c" style="flex:2"><div class="in dd" style="height:24px;width:100%"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div></div>
+                    <div class="trow"><div class="c" style="flex:2"><div class="in dd" style="height:24px;width:100%"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><div class="t sh"></div></div>
+              <div class="card-b">
+                <div class="dl-ph" style="grid-template-columns:1fr auto;gap:10px">
+                  <div class="k"></div><div class="v" style="width:44px"></div>
+                  <div class="k"></div><div class="v" style="width:44px"></div>
+                  <div class="k"></div><div class="v" style="width:44px"></div>
+                </div>
+                <div style="height:1px;background:var(--line);margin:12px 0"></div>
+                <div class="dl-ph" style="grid-template-columns:1fr auto"><div class="k" style="height:12px"></div><div class="v" style="width:60px;height:14px"></div></div>
+                <div class="btn primary" style="width:100%;justify-content:center;margin-top:14px">Confirm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Reused for:</b> any create/edit screen. Left = form fields + line-item table; right = sticky summary/action panel.</div>
+    </div>
+  </div>
+
+  <!-- ============ 5. DETAIL PATTERN (Order Detail) ============ -->
+  <div class="frame">
+    <div class="frame-cap">SCR-05 · Order Detail <span>Detail pattern with status timeline</span></div>
+    <div class="screen">
+      <div class="topbar">
+        <div class="logo-box">LOGO</div><div class="searchbar">Search…</div>
+        <div class="grow"></div><div class="icon-s"></div><div class="icon-c"></div>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="nav-i"><span class="b"></span>Dashboard</div>
+          <div class="grp">Sales</div>
+          <div class="nav-i on"><span class="b"></span>Orders</div>
+        </div>
+        <div class="body">
+          <div class="row-between">
+            <div><div class="h-title"></div><div class="h-sub"></div></div>
+            <div class="btns"><div class="btn">Print</div><div class="btn">Edit</div><div class="btn primary">Update</div></div>
+          </div>
+          <div class="cols split">
+            <div>
+              <div class="card">
+                <div class="card-h"><div class="t"></div></div>
+                <div class="tbl" style="border:none">
+                  <div class="thead"><div class="c" style="flex:2">Item</div><div class="c" style="flex:1">Qty</div><div class="c" style="flex:1">Rate</div><div class="c" style="flex:1">Total</div></div>
+                  <div class="trow"><div class="c" style="flex:2"><div class="cellbar"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div></div>
+                  <div class="trow"><div class="c" style="flex:2"><div class="cellbar lo"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div></div>
+                </div>
+              </div>
+              <div class="cols c2" style="margin-top:14px">
+                <div class="card"><div class="card-h"><div class="t sh"></div></div>
+                  <div class="card-b"><div class="dl-ph"><div class="k"></div><div class="v"></div><div class="k"></div><div class="v"></div><div class="k"></div><div class="v"></div></div></div></div>
+                <div class="card"><div class="card-h"><div class="t sh"></div></div>
+                  <div class="card-b"><div class="dl-ph"><div class="k"></div><div class="v"></div><div class="k"></div><div class="v"></div><div class="k"></div><div class="v"></div></div></div></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><div class="t sh"></div></div>
+              <div class="card-b">
+                <div class="tl-ph">
+                  <div class="tl-i"><div class="l1"></div><div class="l2"></div></div>
+                  <div class="tl-i"><div class="l1"></div><div class="l2"></div></div>
+                  <div class="tl-i"><div class="l1"></div><div class="l2"></div></div>
+                  <div class="tl-i"><div class="l1"></div><div class="l2"></div></div>
+                  <div class="tl-i"><div class="l1"></div><div class="l2"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Key element:</b> right-side status timeline (Advance Paid → Packed → Dispatched → Closed) — this replaces the Excel colour-code system. Left cards = Packaging + Dispatch details (weight, tracking).</div>
+    </div>
+  </div>
+
+  <!-- ============ 6. FARMER MARKET EVENT ============ -->
+  <div class="frame">
+    <div class="frame-cap">SCR-06 · Farmer Market Event <span>Allocation with Ordered + Extra columns</span></div>
+    <div class="screen">
+      <div class="topbar">
+        <div class="logo-box">LOGO</div><div class="searchbar">Search…</div>
+        <div class="grow"></div><div class="icon-s"></div><div class="icon-c"></div>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="nav-i"><span class="b"></span>Dashboard</div>
+          <div class="grp">Market</div>
+          <div class="nav-i on"><span class="b"></span>Events</div>
+        </div>
+        <div class="body">
+          <div class="row-between">
+            <div><div class="h-title"></div><div class="h-sub"></div></div>
+            <div class="btns"><div class="btn">Copy form link</div><div class="btn">Close form</div><div class="btn primary">Pack list</div></div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+          </div>
+          <div class="tabs-ph">
+            <div class="tab-ph on">Allocation</div><div class="tab-ph">Orders</div>
+            <div class="tab-ph">Sales</div><div class="tab-ph">Returns</div><div class="tab-ph">Expenses</div>
+          </div>
+          <div class="note-ph">Extra crate quantities suggested from last month / last year</div>
+          <div class="tbl">
+            <div class="thead">
+              <div class="c" style="flex:2">Product</div><div class="c" style="flex:1">Avail</div>
+              <div class="c" style="flex:1">Ordered</div><div class="c" style="flex:1">Extra</div>
+              <div class="c" style="flex:1">To Carry</div><div class="c" style="flex:1">Sold</div><div class="c" style="flex:1">Returned</div>
+            </div>
+            <div class="trow"><div class="c" style="flex:2"><div class="cellbar lo"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="in" style="height:22px;width:48px"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div></div>
+            <div class="trow"><div class="c" style="flex:2"><div class="cellbar"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="in" style="height:22px;width:48px"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div></div>
+            <div class="trow"><div class="c" style="flex:2"><div class="cellbar lo"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="in" style="height:22px;width:48px"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Bhini-specific:</b> Ordered + Extra = To Carry, plus Sold + Returned columns. Models the "extra crate" and post-market reconciliation.</div>
+    </div>
+  </div>
+
+  <!-- ============ 7. E-COM: PRODUCT LISTING (bonus) ============ -->
+  <div class="frame">
+    <div class="frame-cap">SCR-07 · Storefront — Shop <span>Customer-facing (Phase 2)</span></div>
+    <div class="screen">
+      <div class="topbar">
+        <div class="logo-box">LOGO</div>
+        <div class="grow"></div>
+        <div style="display:flex;gap:14px;font-size:11px;color:var(--label)">Shop &nbsp; Markets &nbsp; Story</div>
+        <div class="icon-s"></div><div class="icon-s"></div>
+      </div>
+      <div style="padding:16px">
+        <div class="cols" style="grid-template-columns:150px 1fr;gap:20px">
+          <div>
+            <div class="sec-t" style="width:70px"></div>
+            <div style="margin-bottom:6px"><div class="cellbar" style="height:9px;width:70%"></div></div>
+            <div style="margin-bottom:6px"><div class="cellbar" style="height:9px;width:55%"></div></div>
+            <div style="margin-bottom:6px"><div class="cellbar" style="height:9px;width:65%"></div></div>
+            <div class="sec-t" style="width:70px;margin-top:18px"></div>
+            <div style="margin-bottom:6px"><div class="cellbar" style="height:9px;width:50%"></div></div>
+            <div style="margin-bottom:6px"><div class="cellbar" style="height:9px;width:60%"></div></div>
+          </div>
+          <div>
+            <div class="row-between"><div class="h-title"></div><div class="fbox">Sort ▾</div></div>
+            <div class="prod-grid">
+              <div class="prod-c"><div class="img-ph"></div><div class="pb"><div class="pl"></div><div class="pp"></div></div></div>
+              <div class="prod-c"><div class="img-ph"></div><div class="pb"><div class="pl"></div><div class="pp"></div></div></div>
+              <div class="prod-c"><div class="img-ph"></div><div class="pb"><div class="pl"></div><div class="pp"></div></div></div>
+              <div class="prod-c"><div class="img-ph"></div><div class="pb"><div class="pl"></div><div class="pp"></div></div></div>
+              <div class="prod-c"><div class="img-ph"></div><div class="pb"><div class="pl"></div><div class="pp"></div></div></div>
+              <div class="prod-c"><div class="img-ph"></div><div class="pb"><div class="pl"></div><div class="pp"></div></div></div>
+              <div class="prod-c"><div class="img-ph"></div><div class="pb"><div class="pl"></div><div class="pp"></div></div></div>
+              <div class="prod-c"><div class="img-ph"></div><div class="pb"><div class="pl"></div><div class="pp"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Phase 2 (if in scope):</b> left = category/price filters; right = product grid with image placeholders. Same skeleton as any online store.</div>
+    </div>
+  </div>
+
+  <!-- ============ 8. PRODUCTION ENTRY ============ -->
+  <div class="frame">
+    <div class="frame-cap">SCR-08 · Production Entry <span>Record a batch — raw materials auto-deduct</span></div>
+    <div class="screen">
+      <div class="topbar">
+        <div class="logo-box">LOGO</div><div class="searchbar">Search…</div>
+        <div class="grow"></div><div class="icon-s"></div><div class="icon-c"></div>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="nav-i"><span class="b"></span>Dashboard</div>
+          <div class="grp">Inventory</div>
+          <div class="nav-i"><span class="b"></span>Products</div>
+          <div class="nav-i"><span class="b"></span>Stock</div>
+          <div class="nav-i on"><span class="b"></span>Production</div>
+          <div class="grp">Sales</div>
+          <div class="nav-i"><span class="b"></span>Orders</div>
+        </div>
+        <div class="body">
+          <div class="row-between">
+            <div><div class="h-title"></div><div class="h-sub"></div></div>
+            <div class="btns"><div class="btn">Cancel</div><div class="btn primary">Save Batch</div></div>
+          </div>
+          <div class="cols split">
+            <div>
+              <div class="card"><div class="card-b">
+                <div class="sec-t"></div>
+                <div class="cols c2">
+                  <div class="fld"><div class="lb"></div><div class="in dd"></div></div>
+                  <div class="fld"><div class="lb"></div><div class="in"></div></div>
+                </div>
+                <div class="cols c2">
+                  <div class="fld"><div class="lb"></div><div class="in"></div></div>
+                  <div class="fld"><div class="lb"></div><div class="in"></div></div>
+                </div>
+              </div></div>
+              <div class="card" style="margin-top:14px">
+                <div class="card-h"><div class="t"></div></div>
+                <div class="card-b">
+                  <div class="note-ph">Raw material consumption auto-calculated from recipe (BOM) — read-only</div>
+                  <div class="tbl">
+                    <div class="thead"><div class="c" style="flex:2">Material</div><div class="c" style="flex:1">Required</div><div class="c" style="flex:1">Available</div><div class="c" style="flex:1">After Batch</div></div>
+                    <div class="trow"><div class="c" style="flex:2"><div class="cellbar lo"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div></div>
+                    <div class="trow"><div class="c" style="flex:2"><div class="cellbar"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div></div>
+                    <div class="trow"><div class="c" style="flex:2"><div class="cellbar lo"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="cellbar sh"></div></div><div class="c" style="flex:1"><div class="badge-ph"></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><div class="t sh"></div></div>
+              <div class="card-b">
+                <div class="dl-ph" style="grid-template-columns:1fr auto;gap:10px">
+                  <div class="k"></div><div class="v" style="width:44px"></div>
+                  <div class="k"></div><div class="v" style="width:44px"></div>
+                  <div class="k"></div><div class="v" style="width:44px"></div>
+                </div>
+                <div style="height:1px;background:var(--line);margin:12px 0"></div>
+                <div class="note-ph" style="margin-bottom:0">Batch output goes to Semi-Ready stock; moved to Finished Goods on packing</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Key rule:</b> saving a batch deducts raw materials automatically (form fields = Product, Batch Qty, Batch No, Expiry). Shortfall rows show a warning badge. This replaces the manual raw-material ↔ production linkage.</div>
+    </div>
+  </div>
+
+  <!-- ============ 9. STOCK — FINISHED GOODS ============ -->
+  <div class="frame">
+    <div class="frame-cap">SCR-09 · Stock — Finished Goods <span>Ready · Semi-Ready · Expiry status</span></div>
+    <div class="screen">
+      <div class="topbar">
+        <div class="logo-box">LOGO</div><div class="searchbar">Search…</div>
+        <div class="grow"></div><div class="icon-s"></div><div class="icon-c"></div>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="nav-i"><span class="b"></span>Dashboard</div>
+          <div class="grp">Inventory</div>
+          <div class="nav-i"><span class="b"></span>Products</div>
+          <div class="nav-i on"><span class="b"></span>Stock</div>
+          <div class="nav-i"><span class="b"></span>Production</div>
+        </div>
+        <div class="body">
+          <div class="row-between">
+            <div><div class="h-title"></div><div class="h-sub"></div></div>
+            <div class="btns"><div class="btn">Raw Materials</div><div class="btn primary">Move to Ready</div></div>
+          </div>
+          <div class="filters">
+            <div class="fbox grow">Search…</div>
+            <div class="fbox">Category <span class="car">▾</span></div>
+            <div class="fbox">Expiry <span class="car">▾</span></div>
+            <div class="fbox">Status <span class="car">▾</span></div>
+          </div>
+          <div class="note-ph">Expiry alert: items expiring within 30 / 60 days flagged automatically</div>
+          <div class="tbl">
+            <div class="thead">
+              <div class="c chk"><div class="chk-b"></div></div>
+              <div class="c" style="flex:2">Product</div><div class="c" style="flex:1">Ready</div>
+              <div class="c" style="flex:1">Semi-Ready</div><div class="c" style="flex:1">Expiry</div>
+              <div class="c" style="flex:1">Status</div><div class="c" style="width:40px"></div>
+            </div>
+            <div class="trow"><div class="c chk"><div class="chk-b"></div></div>
+              <div class="c" style="flex:2"><div class="cellbar lo"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="badge-ph"></div></div>
+              <div class="c" style="width:40px"><span class="dots">⋮</span></div></div>
+            <div class="trow"><div class="c chk"><div class="chk-b"></div></div>
+              <div class="c" style="flex:2"><div class="cellbar"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="badge-ph"></div></div>
+              <div class="c" style="width:40px"><span class="dots">⋮</span></div></div>
+            <div class="trow"><div class="c chk"><div class="chk-b"></div></div>
+              <div class="c" style="flex:2"><div class="cellbar lo"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="badge-ph"></div></div>
+              <div class="c" style="width:40px"><span class="dots">⋮</span></div></div>
+            <div class="trow"><div class="c chk"><div class="chk-b"></div></div>
+              <div class="c" style="flex:2"><div class="cellbar"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="cellbar sh"></div></div>
+              <div class="c" style="flex:1"><div class="badge-ph"></div></div>
+              <div class="c" style="width:40px"><span class="dots">⋮</span></div></div>
+          </div>
+          <div class="pager"><span>Showing 1–4 of N</span>
+            <div class="pgs"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">2</div><div class="pg">›</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Bhini-specific:</b> Semi-Ready column = products packed in pouches but not moved to finished goods (today a separate sheet column). Status badge = OK / Low Stock / Expiring. Order confirmation deducts from Ready automatically.</div>
+    </div>
+  </div>
+
+  <!-- ============ 10. REPORTS & ANALYTICS ============ -->
+  <div class="frame">
+    <div class="frame-cap">SCR-10 · Reports &amp; Analytics <span>Monthly summary · YoY growth · Cash vs UPI</span></div>
+    <div class="screen">
+      <div class="topbar">
+        <div class="logo-box">LOGO</div><div class="searchbar">Search…</div>
+        <div class="grow"></div><div class="icon-s"></div><div class="icon-c"></div>
+      </div>
+      <div class="app">
+        <div class="side">
+          <div class="nav-i"><span class="b"></span>Dashboard</div>
+          <div class="grp">Ops</div>
+          <div class="nav-i"><span class="b"></span>Payments</div>
+          <div class="nav-i on"><span class="b"></span>Reports</div>
+        </div>
+        <div class="body">
+          <div class="row-between">
+            <div><div class="h-title"></div><div class="h-sub"></div></div>
+            <div class="btns"><div class="fbox">Month ▾</div><div class="btn">Export</div></div>
+          </div>
+          <div class="tabs-ph">
+            <div class="tab-ph on">Monthly</div><div class="tab-ph">Product-wise</div>
+            <div class="tab-ph">Year-on-Year</div><div class="tab-ph">Expenses</div><div class="tab-ph">Investment</div>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+            <div class="kpi"><div class="l"></div><div class="v"></div><div class="d"></div></div>
+          </div>
+          <div class="cols split">
+            <div class="card">
+              <div class="card-h"><div class="t"></div></div>
+              <div class="card-b">
+                <div class="chart-ph">
+                  <div class="bar" style="height:35%"></div><div class="bar" style="height:48%"></div>
+                  <div class="bar" style="height:42%"></div><div class="bar" style="height:56%"></div>
+                  <div class="bar" style="height:55%"></div><div class="bar" style="height:62%"></div>
+                  <div class="bar" style="height:50%"></div><div class="bar" style="height:74%"></div>
+                  <div class="bar" style="height:60%"></div><div class="bar" style="height:85%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-h"><div class="t sh"></div></div>
+              <div class="card-b">
+                <div class="dl-ph" style="grid-template-columns:1fr auto;gap:11px">
+                  <div class="k"></div><div class="v" style="width:48px"></div>
+                  <div class="k"></div><div class="v" style="width:48px"></div>
+                  <div class="k"></div><div class="v" style="width:48px"></div>
+                </div>
+                <div style="height:1px;background:var(--line);margin:12px 0"></div>
+                <div class="dl-ph" style="grid-template-columns:1fr auto"><div class="k" style="height:12px"></div><div class="v" style="width:60px;height:14px"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="anno"><b>Replaces manual analysis:</b> KPI row = Sales, Expenses, Profit, YoY Growth. Chart = this-year vs last-year paired bars (seasonal trends). Right panel = payment-mode split — Cash vs UPI/POS shown separately in Farmer Market sales reports, per the validation-session query.</div>
+    </div>
+  </div>
+
+  <div class="deck-h" style="margin-top:8px">
+    <p style="color:#555"><b>How to read these:</b> boxes = where things sit, not how they look. Grey bars = text/data that gets filled later. Crossed boxes = images. The three middle patterns (List, Form, Detail) cover most of the ~40 screens — the rest are variations. SCR-08 to SCR-10 cover the automation-specific screens confirmed in the discovery and validation sessions: production auto-consumption, ready/semi-ready stock with expiry alerts, and automated reports with the Cash vs UPI split.</p>
+  </div>
+
+</div>
+</body>
+</html>

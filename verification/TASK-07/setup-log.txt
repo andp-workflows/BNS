@@ -1,0 +1,11 @@
+TASK-07 verification setup (synthetic data)
+bootstrap 0, staff 201
+product TEST-OIL-25G 201
+product TEST-SOAP-100G 201
+lot T07-OIL-A 201, opening IN 30 201
+lot T07-OIL-B 201, opening IN 20 201
+lot T07-SOAP-A 201, opening IN 4 201
+customer Test Asha 201
+customer Test Ravi 201
+customer Test Meera 201
+orders: A DIRECT paid+invoiced+dispatched; B WEBSITE payment PENDING; C WEBSITE unpaid ready; D DIRECT confirmed→cancelled

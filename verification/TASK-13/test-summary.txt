@@ -1,0 +1,33 @@
+TASK-13 automated checks — final run on task/13e-release-hardening (WP-A..D merged, WP-E applied), 20 Nov 2026.
+Each e2e suite on its own fresh disposable database (migrate deploy of 24 migrations), dropped afterwards.
+
+TASK01_E2E: 9/9 passed
+TASK02_E2E: 8/8 passed
+TASK03_E2E: 19/19 passed
+TASK04_E2E: 7/7 passed
+TASK05_E2E: 5/5 passed
+TASK06_E2E: 7/7 passed
+TASK07_E2E: 9/9 passed (E8/E9 updated for WP-A: stock moves only at packing)
+TASK08_E2E: 12/12 passed
+TASK09_E2E: 7/7 passed (E7 updated for WP-A)
+TASK10_E2E: 10/10 passed
+TASK11_E2E: 5/5 passed
+TASK12_E2E: 9/9 passed (E6 updated for WP-A: lots 34 / 8 / 9)
+TASK13A_E2E: 12/12 passed (order fulfilment stock)
+TASK13B_E2E: 3/3 passed (market preparation)
+TASK13C_E2E: 6/6 passed (Owner reports)
+TASK13D_E2E: 5/5 passed (settings, opening stock)
+TASK13E_E2E: 3/3 passed (TRUST_PROXY)
+Total e2e: 136/136
+Unit (jest, e2e suites skipped): 222 passed, 0 failed
+API tsc --noEmit: exit 0; API eslint src scripts: 0 problems
+API build (nest build): exit 0
+Web tsc --noEmit: exit 0; web eslint: 0 problems (0 warnings)
+Web build (next build, Next.js 16.4.6, React 19.2.9): exit 0
+Migrations: 24 on a fresh DB, migrate status "Database schema is up to date!", migrate diff "No difference detected"
+pnpm audit --prod: before 56 (6 critical, 31 high, 15 moderate, 4 low) → after 3 (0 critical, 2 high, 1 moderate)
+
+Screen checks (Playwright, synthetic data, disposable DB bhini_t13_verify, dropped):
+WP-A A-S1..A-S4 PASS; WP-B B-S1..B-S3 PASS; WP-C C-S1..C-S4 PASS; WP-D D-S1..D-S5 PASS;
+WP-E E-S1 PASS (production build: 20 pages + invoice PDF + 3 print views, 0 CSP errors, 5 headers),
+WP-E E-S2 PASS (390x844: login, market walk-in, stock movements, order form, payments collect, batch pack, order packing — 0 px overflow)

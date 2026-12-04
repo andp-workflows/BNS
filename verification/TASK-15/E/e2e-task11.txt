@@ -1,0 +1,5 @@
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+Snapshots:   0 total
+Time:        14.376 s, estimated 15 s
+Ran all test suites matching src/reports/task11.e2e.spec.ts.

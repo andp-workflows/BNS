@@ -1,0 +1,147 @@
+/* Bhini Naturals — one responsive UI (web + phone + installed app), customer and salesperson views.
+   Palette: sandal (earthy brownish yellow), dried-leaf pastel green, paper white. Plus black, white, grey.
+   sandal #B88A4A · deep sandal #7A5B2E (text) · sandal tint #EAD9BD / #F3E8D3
+   leaf #A3B28A · deep leaf #4E5E3E (text, dark bands) · leaf tint #DDE4CF / #EDF0E4
+   paper #F6F1E7 · white #FFFFFF · ink #1F1D1A · grey #6B6B6B · line #DED8CC */
+.bx-page{container-type:inline-size;container-name:bx;font-family:'Geist',system-ui,sans-serif;color:#1F1D1A}
+.bx-display{font-family:'Bricolage Grotesque',sans-serif}
+
+/* paper texture + nature patterns */
+.bx-paper{background-color:#F6F1E7;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .48 0 0 0 0 .4 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bx-leafpat{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' fill='none' stroke='%234E5E3E' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M14 70c0-22 14-38 38-44-4 24-16 40-38 44zM14 70l34-40'/%3E%3Cpath d='M60 92c4-16 16-26 32-28-4 16-14 26-32 28zM60 92l26-24'/%3E%3C/svg%3E")}
+.bx-grain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='48' fill='none' stroke='%237A5B2E' stroke-opacity='.16' stroke-width='1.2'%3E%3Cpath d='M0 8q35-8 70 0t70 0M0 20q35-6 70 2t70-2M0 32q35-9 70-1t70 1M0 44q35-6 70 0t70 0'/%3E%3C/svg%3E")}
+.bx-tri{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48' fill='none' stroke='%237A5B2E' stroke-opacity='.18' stroke-width='1.2'%3E%3Cpath d='M0 48L28 0l28 48z'/%3E%3Cpath d='M28 48l14-24H14z' fill='%23B88A4A' fill-opacity='.08'/%3E%3C/svg%3E")}
+
+@keyframes bxMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.bx-marquee{animation:bxMarquee 30s linear infinite}
+.bx-card{transition:transform .25s ease,box-shadow .25s ease}
+.bx-card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -20px rgba(78,94,62,.45)}
+.bx-tile{transition:transform .25s ease}
+.bx-tile:hover{transform:scale(1.03)}
+@keyframes bxPop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.bx-pop{animation:bxPop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes bxPulse{0%,100%{opacity:1}50%{opacity:.45}}
+.bx-pulse{animation:bxPulse 1.4s ease-in-out infinite}
+@keyframes bxUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.bx-up{animation:bxUp .3s ease-out}
+.bx-press{transition:transform .12s ease}
+.bx-press:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){.bx-marquee,.bx-pop,.bx-pulse,.bx-up{animation:none}.bx-card,.bx-tile,.bx-press{transition:none}}
+
+/* ---------- layout, desktop first ---------- */
+.bx-wrap{max-width:1280px;margin:0 auto;padding-left:24px;padding-right:24px}
+.bx-h1{font-size:68px;line-height:.98}
+.bx-h2{font-size:40px}
+.bx-section{padding-top:56px;padding-bottom:56px}
+.bx-bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px}
+.bx-bento-main{grid-row:span 2}
+.bx-bento-wide{grid-column:span 2}
+.bx-cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.bx-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.bx-pimg{height:220px}
+.bx-pname{font-size:16px}
+.bx-tabbar{display:none}
+.bx-narrow-only{display:none}
+.bx-bagbar{display:none}
+.bx-search{flex:1 1 220px}
+.bx-plp{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+.bx-filters{position:sticky;top:88px}
+.bx-pdp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:52px;align-items:start;padding-top:24px;padding-bottom:56px}
+.bx-gallery{height:540px;border-radius:28px}
+.bx-pdp-h1{font-size:46px}
+.bx-related{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bx-co{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:26px;align-items:start;padding-top:18px;padding-bottom:56px}
+.bx-co-aside{position:sticky;top:20px}
+
+/* ---------- phones and narrow windows ---------- */
+@container bx (max-width: 600px){
+  .bx-wrap{padding-left:16px;padding-right:16px}
+  .bx-wide{display:none !important}
+  .bx-narrow-only{display:flex}
+  .bx-search{flex:1 1 100%;order:5}
+  .bx-h1{font-size:40px}
+  .bx-h2{font-size:26px}
+  .bx-section{padding-top:30px;padding-bottom:30px}
+  .bx-bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:10px}
+  .bx-bento-main{grid-column:span 2;grid-row:auto;min-height:300px}
+  .bx-bento-wide{grid-column:span 2}
+  .bx-bento > *{min-height:150px}
+  .bx-cats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:92px;overflow-x:auto;gap:10px;padding-bottom:6px;scroll-snap-type:x mandatory}
+  .bx-cats > *{scroll-snap-align:start}
+  .bx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .bx-pimg{height:150px}
+  .bx-pname{font-size:14px}
+  .bx-tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;bottom:0;z-index:7}
+  .bx-bagbar{display:flex;position:sticky;bottom:64px;z-index:6}
+  .bx-plp{grid-template-columns:minmax(0,1fr);gap:12px}
+  .bx-filters{display:none}
+  .bx-pdp{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:0;padding-bottom:110px}
+  .bx-gallery{height:350px;border-radius:0;margin-left:-16px;margin-right:-16px}
+  .bx-pdp-h1{font-size:32px}
+  .bx-related{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .bx-co{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:110px}
+  .bx-co-aside{position:static;order:-1}
+  .bx-sticky-bar{display:flex;position:sticky;bottom:0;z-index:7}
+}
+/* ---------- tablet (601–1024 px of space: iPad, Android tablet, small laptop window) ---------- */
+@container bx (min-width: 601px) and (max-width: 1024px){
+  .bx-wrap{padding-left:20px;padding-right:20px}
+  .bx-h1{font-size:50px}
+  .bx-h2{font-size:32px}
+  .bx-page nav.bx-wide[aria-label="Main"]{display:none}
+  .bx-bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:12px}
+  .bx-bento-main{grid-column:span 2;grid-row:auto;min-height:360px}
+  .bx-bento-wide{grid-column:span 2}
+  .bx-bento > *{min-height:190px}
+  .bx-cats{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .bx-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .bx-pimg{height:190px}
+  .bx-plp{grid-template-columns:220px minmax(0,1fr);gap:18px}
+  .bx-pdp{gap:28px;padding-bottom:110px}
+  .bx-gallery{height:440px}
+  .bx-pdp-h1{font-size:38px}
+  .bx-related{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bx-co{grid-template-columns:minmax(0,1fr) 320px;gap:18px}
+  /* touch-first on tablets: thumb bar at the bottom, like the phone */
+  .bx-tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;bottom:0;z-index:7}
+  .bx-bagbar{display:flex;position:sticky;bottom:72px;z-index:6;max-width:560px;margin:0 auto}
+  .bl-panel{width:340px}
+  .bl-tilegrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+
+/* ---------- salesperson billing: phone = one step at a time; tablet/desktop = bill beside products ---------- */
+.bl-body{display:flex;flex:1;min-height:0}
+.bl-tiles{flex:1;min-width:0;display:flex;flex-direction:column}
+.bl-tilegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bl-panel{width:400px;flex:none;border-left:1px solid #DED8CC;background:#FFFFFF;display:flex;flex-direction:column}
+.bl-bottom{display:none}
+.bl-panel-sell{display:flex}
+@container bx (max-width: 600px){
+  .bl-body{flex-direction:column}
+  .bl-tilegrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .bl-panel{width:auto;border-left:0;flex:1;background:#F6F1E7}
+  .bl-hide-narrow{display:none !important}
+  .bl-bottom{display:flex}
+  .bl-panel-sell{display:none}
+}
+
+/* ---------- input type: touch screens get no hover effects, bigger hit areas ---------- */
+@media (hover: none){
+  .bx-card:hover{transform:none;box-shadow:none}
+  .bx-tile:hover{transform:none}
+}
+@media (pointer: coarse){
+  .bx-page input, .bx-page select{font-size:16px}  /* stops iPhone zoom-on-focus */
+}
+
+/* ---------- installed app (PWA / home-screen app on Android & iPhone) ---------- */
+@media (display-mode: standalone){
+  .bx-page > div:has(> .bx-marquee){display:none}          /* no promo strip inside the app */
+  .bx-page header{padding-top:env(safe-area-inset-top)}
+  .bx-page footer{display:none}                               /* app uses the bottom tab bar instead */
+  .bx-tabbar{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));position:sticky;bottom:0;z-index:7}
+}
+/* safe areas (notch, home indicator) on every phone */
+.bx-tabbar{padding-bottom:calc(10px + env(safe-area-inset-bottom)) !important}
+.bx-sticky-bar{padding-bottom:calc(16px + env(safe-area-inset-bottom)) !important}
+.bl-bottom{padding-bottom:calc(16px + env(safe-area-inset-bottom)) !important}

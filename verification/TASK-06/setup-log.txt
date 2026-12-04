@@ -1,0 +1,17 @@
+TASK-06 verification setup (synthetic data)
+bootstrap 0, staff 201
+product TEST-OIL-25G 201
+product TEST-SOAP-100G 201
+lot T06-OIL-A 201, opening IN 201
+lot T06-OIL-B 201, opening IN 201
+lot T06-SOAP-A 201, opening IN 201
+market day 2026-11-19 Test Venue East 201
+market day 2026-11-19 Test Venue West 201
+market day 2026-11-19 Test Venue North 201
+east stock oilA 10 201
+east stock oilB 5 201
+east stock soap 8 201
+north stock soap 6 201
+lock east 200
+lock close 200
+walk-in north paid 201; walk-in east pending 201

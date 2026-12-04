@@ -1,0 +1,8 @@
+TASK-04 verification setup (synthetic data)
+bootstrap:owner exit 0
+POST /users staff.one 201
+product 201, price 100 → 125 200
+customers 201/201, merge 200
+bulk 201, pack 201
+market import exit 0: commit: files=1 alreadyImported=0 skipped=0 errors=0 rows=2 anonymous=0 create=0 match=2 possibleDuplicates=0 sharedPhone=0 mismatches=0 PAID=1 PENDING=1 UNKNOW
+receipt-book import exit 0: receipt-book commit: detected=6 kept=5 dupesAcrossTabs=1 gifts=1 highlighted=1 customersCreated=1 customersLinked=4 ambiguous=0 inserted=5 flags={"also-in-other-tab":1,"linked-by-name":4,"highlighted-in-sheet":1,"new-cus

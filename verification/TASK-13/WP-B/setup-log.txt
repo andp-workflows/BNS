@@ -1,0 +1,2 @@
+TASK-13 WP-B verification setup (synthetic data)
+bootstrap 0; market day 2026-11-21 Test Venue (DRAFT); pre-orders A 3 + B 1, A 2; sent A 8, C 2

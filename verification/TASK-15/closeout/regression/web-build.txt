@@ -1,0 +1,46 @@
+$ next build
+▲ Next.js 16.4.6 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 133ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 990ms
+  Running TypeScript ...
+  Finished TypeScript in 2.7s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/23) ...
+  Generating static pages using 15 workers (5/23) 
+  Generating static pages using 15 workers (11/23) 
+  Generating static pages using 15 workers (17/23) 
+✓ Generating static pages using 15 workers (23/23) in 813ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /_ui
+├ ○ /activity
+├ ○ /activity/summary
+├ ○ /batches
+├ ƒ /batches/bulk/[id]
+├ ○ /customers
+├ ƒ /customers/[id]
+├ ○ /dispatch
+├ ○ /invoices
+├ ○ /login
+├ ○ /market-events
+├ ○ /orders
+├ ○ /packaging
+├ ○ /payments
+├ ○ /products
+├ ○ /reports
+├ ○ /settings
+├ ○ /stock
+├ ○ /stock-movements
+├ ○ /stock/import
+└ ○ /users
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

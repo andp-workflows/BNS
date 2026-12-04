@@ -1,0 +1,9 @@
+== Bootstrap owner (DATABASE_URL=.../bhini_task01_verify, BOOTSTRAP_OWNER_PASSWORD=***) ==
+Run 1: exit code 0
+Created Owner account for owner.verify@bhini.test.
+$ ts-node prisma/bootstrap-owner.ts
+
+Run 2: exit code 1
+Exit status 1
+$ ts-node prisma/bootstrap-owner.ts
+An Owner already exists; no changes were made.

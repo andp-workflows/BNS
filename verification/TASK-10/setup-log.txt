@@ -1,0 +1,4 @@
+TASK-10 verification setup (synthetic data)
+bootstrap 0; Staff One, Staff Two
+lot T10-SOAP-A by Staff One (owner Verify Owner) 201; production 60 201; pack 40 201; 2 RM refs
+bulk TO-V10 by Owner 201; pack 100 x Test Oil 25g by Staff Two 201; 2 RM refs

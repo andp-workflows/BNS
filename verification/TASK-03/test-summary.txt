@@ -1,0 +1,77 @@
+TASK-03 automated checks
+
+T1 TASK-03 e2e (TASK03_E2E=1, fresh bhini_task03_e2e)
+Result: PASS — 14/14 passed
+passed: E1 products: Owner 201, Staff 403, normalized duplicate 409
+passed: E2 website rule: inactive or PROVISIONAL → 400; deactivating forces website off
+passed: E3 prisma db seed twice → 104 BN- products both times
+passed: E4 bulk create; duplicate code (case-insensitive) → 409
+passed: E5 run 1 by Staff: 40x25 + 40x50 + 20x100 = 5000
+passed: E6 run 2 later: 20x100 tops up the SAME child batch
+passed: E7 over-pack is refused and changes nothing (all-or-nothing)
+passed: E8 concurrency: two parallel 2000 g packs with 3000 unpacked → one 201, one 400
+passed: E9 validation: ML into G, no pack weight, inactive, fractional units → 400
+passed: E10 wastage: Staff 403; Owner 500 → unpacked 500; 600 → 400
+passed: E11 bulk PATCH: unit after runs 409; below packed+wasted 400; expiry cascades; Staff 403
+passed: E12 product lock on batches
+passed: E13 no double count: stock summary = child batch stock only
+passed: E14 regression: market stock from a child batch decreases its stock
+
+T2 TASK-02 e2e regression (TASK02_E2E=1, fresh bhini_task03_t02)
+Result: PASS — 8/8 passed
+passed: 1. shared phone: same person 409; different person with confirm → 201 + note + possible duplicate
+passed: 2. staff create/edit; staff merge 403; owner merge 200; merged hidden; profile shows moved orders
+passed: 3. merge into self → 400; merging an already-merged customer → 409
+passed: 4. market orders: same phone + same name → same customer; different name → new flagged customer
+passed: 5. GIFT movement with customerId appears in giftsAndSamples; IN with customerId → 400
+passed: 6. liveDues = Sale.pendingAmount only; Payment PENDING counted as ordersAwaitingPayment; historical never in liveDues
+passed: 7. historical import from a synthetic xlsx: preview writes nothing, commit counts, idempotent, live tables untouched
+passed: 8. migration backfill on a disposable DB at the previous migration
+
+T3 TASK-01 e2e regression (TASK01_E2E=1, fresh bhini_task03_t01)
+Result: PASS — 9/9 passed
+--- last 20 lines ---
+﻿Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        10.477 s, estimated 11 s
+Ran all test suites matching src/auth/auth.e2e.spec.ts.
+
+T4 API unit tests
+Result: PASS — 18 suites passed (3 gated e2e skipped); 188 tests passed, 0 failed
+--- last 20 lines ---
+﻿$ jest
+Test Suites: 3 skipped, 18 passed, 18 of 21 total
+Tests:       31 skipped, 188 passed, 219 total
+Snapshots:   0 total
+Time:        9.722 s, estimated 15 s
+Ran all test suites.
+
+T5 API build
+Result: PASS — exit 0; apps/api/dist/main.js exists
+--- last 20 lines ---
+﻿$ nest build
+
+T6 Web build
+Result: PASS — exit 0; /products, /batches, /batches/bulk/[id] built
+--- last 20 lines ---
+┌ ○ /
+├ ○ /_not-found
+├ ○ /batches
+├ ƒ /batches/bulk/[id]
+├ ○ /customers
+├ ƒ /customers/[id]
+├ ○ /dispatch
+├ ○ /invoices
+├ ○ /login
+├ ○ /market-events
+├ ○ /orders
+├ ○ /packaging
+├ ○ /payments
+├ ○ /products
+├ ○ /reports
+├ ○ /stock
+├ ○ /stock-movements
+└ ○ /users
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

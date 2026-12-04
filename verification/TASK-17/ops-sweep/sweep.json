@@ -1,0 +1,2478 @@
+[
+  {
+    "route": "/",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/home-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/orders",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/orders-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/customers",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/customers/acdc2028-ed1a-4afc-83a3-10269f99a4c7",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers_id-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/market-events",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/market-events-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/payments",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/payments-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/products",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/products-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/batches",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/batches/bulk/60c430ce-b6cb-4978-a62a-a59d08db91d5",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches_bulk_id-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/stock",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/stock-movements",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-movements-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/stock/import",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock_import-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/packaging",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/packaging-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/dispatch",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/dispatch-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/invoices",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/invoices-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/reports",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/reports-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/activity",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/activity/summary",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity_summary-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/users",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/users-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/settings",
+    "role": "owner",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/settings-owner-390.png",
+    "http429": false
+  },
+  {
+    "route": "/",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/home-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/orders",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/orders-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/customers",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/customers/acdc2028-ed1a-4afc-83a3-10269f99a4c7",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers_id-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/market-events",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/market-events-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/payments",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/payments-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/products",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/products-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/batches",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/batches/bulk/60c430ce-b6cb-4978-a62a-a59d08db91d5",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches_bulk_id-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/stock",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/stock-movements",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-movements-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/stock/import",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock_import-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/packaging",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/packaging-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/dispatch",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/dispatch-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/invoices",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/invoices-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/reports",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/reports-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/activity",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/activity/summary",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity_summary-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/users",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/users-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/settings",
+    "role": "owner",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/settings-owner-834.png",
+    "http429": false
+  },
+  {
+    "route": "/",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/home-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/orders",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/orders-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/customers",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/customers/acdc2028-ed1a-4afc-83a3-10269f99a4c7",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers_id-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/market-events",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/market-events-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/payments",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/payments-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/products",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/products-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/batches",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/batches/bulk/60c430ce-b6cb-4978-a62a-a59d08db91d5",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches_bulk_id-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/stock",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/stock-movements",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-movements-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/stock/import",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock_import-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/packaging",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/packaging-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/dispatch",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/dispatch-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/invoices",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/invoices-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/reports",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/reports-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/activity",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/activity/summary",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity_summary-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/users",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/users-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/settings",
+    "role": "owner",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/settings-owner-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/home-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/orders",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/orders-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/customers",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/customers/acdc2028-ed1a-4afc-83a3-10269f99a4c7",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers_id-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/market-events",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/market-events-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/payments",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/payments-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/products",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/products-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/batches",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/batches/bulk/60c430ce-b6cb-4978-a62a-a59d08db91d5",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches_bulk_id-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/stock",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/stock-movements",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-movements-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/stock/import",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock_import-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/packaging",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/packaging-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/dispatch",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/dispatch-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/invoices",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/invoices-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/reports",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/reports-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/activity",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/activity/summary",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity_summary-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/users",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/users-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/settings",
+    "role": "staff",
+    "w": 390,
+    "overflow": 0,
+    "touch": {
+      "coarse": true,
+      "small": [],
+      "spill": 0
+    },
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/settings-staff-390.png",
+    "http429": false
+  },
+  {
+    "route": "/",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/home-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/orders",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/orders-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/customers",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/customers/acdc2028-ed1a-4afc-83a3-10269f99a4c7",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers_id-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/market-events",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/market-events-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/payments",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/payments-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/products",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/products-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/batches",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/batches/bulk/60c430ce-b6cb-4978-a62a-a59d08db91d5",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches_bulk_id-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/stock",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/stock-movements",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-movements-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/stock/import",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock_import-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/packaging",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/packaging-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/dispatch",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/dispatch-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/invoices",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/invoices-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/reports",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/reports-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/activity",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/activity/summary",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity_summary-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/users",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/users-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/settings",
+    "role": "staff",
+    "w": 834,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/settings-staff-834.png",
+    "http429": false
+  },
+  {
+    "route": "/",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/home-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/orders",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/orders-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/customers",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/customers/acdc2028-ed1a-4afc-83a3-10269f99a4c7",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/customers_id-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/market-events",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/market-events-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/payments",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/payments-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/products",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/products-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/batches",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/batches/bulk/60c430ce-b6cb-4978-a62a-a59d08db91d5",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/batches_bulk_id-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/stock",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/stock-movements",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock-movements-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/stock/import",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/stock_import-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/packaging",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/packaging-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/dispatch",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/dispatch-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/invoices",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/invoices-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/reports",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/reports-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/activity",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/activity/summary",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/activity_summary-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/users",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/users-staff-1440.png",
+    "http429": false
+  },
+  {
+    "route": "/settings",
+    "role": "staff",
+    "w": 1440,
+    "overflow": 0,
+    "touch": null,
+    "axe": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+      "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+    ],
+    "axeNodes": [],
+    "shot": "screens/settings-staff-1440.png",
+    "http429": false
+  }
+]

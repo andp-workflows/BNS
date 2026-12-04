@@ -1,0 +1,57 @@
+$ node --test --experimental-strip-types "test/*.test.ts"
+(node:11488) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/gurur/Documents/Codex/2026-11-14/ca/Bhini-Naturals-in-progress/apps/shop/test/bridge.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\gurur\Documents\Codex\2026-11-14\ca\Bhini-Naturals-in-progress\apps\shop\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a price, total or name sent by the browser never reaches OPS (3.8691ms)
+✔ a product that is not on the website, not approved or has no price cannot be bought (0.5237ms)
+✔ more than available is refused before anything is created (0.2088ms)
+✔ 409 from OPS (someone took the last units) returns the updated amounts (0.3682ms)
+✔ an invalid form never calls OPS (0.1523ms)
+✔ a known phone reuses the customer (same name first, else the oldest); a new phone creates one (7.7326ms)
+✔ two checkouts with the same new phone at once: the second uses the first customer (0.2491ms)
+✔ payment mode mapping and full OPS total; a paid order is not paid twice (0.3204ms)
+✔ providers: demo needs a local API and SHOP_DEMO; none by default; gateways are stubs (0.505ms)
+✔ track order needs the right phone AND the right order number; the view holds no personal data (0.7065ms)
+✔ order timeline (0.2044ms)
+✔ the service account logs in once for parallel calls and unwraps data (16.8824ms)
+✔ the token is refreshed before it expires, and login is the fallback when refresh is refused (1.2251ms)
+✔ a 401 is retried exactly once with a new token; a second 401 is returned (0.8252ms)
+✔ errors are typed: 4xx with words, 429 busy, 5xx and network unreachable; a bad service password is not a customer error (0.7589ms)
+✔ errors are recognised across bundles (by kind, not by class identity) (0.1254ms)
+✔ role routing: only Staff and Owner get billing (0.0568ms)
+✔ staff login: wrong password or another role gives no session (0.4694ms)
+✔ staff refresh: parallel calls share ONE refresh (a reused refresh token would sign the person out) (0.4805ms)
+✔ staff refresh: refused → signed out; a 401 mid-session refreshes and retries once (0.4957ms)
+✔ market day: only LOCKED days of today sell (OPS rule); DRAFT, CLOSED and other dates do not (0.1467ms)
+✔ stall tiles: one per batch, price from Product Master, inactive products left out (0.2464ms)
+✔ walk-in: only the OPS payload passes; prices and unknown modes are dropped or refused (0.2949ms)
+✔ sealed cookies: unreadable, tamper-proof, expire, and need a real secret (0.9548ms)
+✔ rate limit per address; the last X-Forwarded-For entry is the one our side wrote (0.5083ms)
+✔ cache: one load in flight, reloads after the time or a drop, and a failure is not kept (0.8231ms)
+(node:35552) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/gurur/Documents/Codex/2026-11-14/ca/Bhini-Naturals-in-progress/apps/shop/test/rules.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\gurur\Documents\Codex\2026-11-14\ca\Bhini-Naturals-in-progress\apps\shop\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ phone: exactly 10 digits starting 6–9; pincode: 6 digits (0.9165ms)
+✔ delivery: only the configured areas, with the demo rule (0.8955ms)
+✔ checkout form: every field, limits, control characters removed (0.6818ms)
+✔ bag: ids and whole quantities only; same product is added up (0.4933ms)
+✔ stock words: Only N left for 1–6, Sold out at 0 (0.2508ms)
+✔ order number is the first 8 characters, as OPS shows it (0.3003ms)
+✔ sizes of one product become one item, smallest first; price 0 and not-allowed products are left out (0.2282ms)
+✔ categories: lips by name too, dye is not hair care (0.2093ms)
+✔ card shows the first size in stock (0.2292ms)
+✔ best before: nearest batch with stock, not expired (0.358ms)
+✔ filters really filter, at size level (0.904ms)
+✔ filters in the address survive a round trip and ignore nonsense (0.5182ms)
+✔ fresh picks take a turn per category; related stays in the category first; bag prices come from the list (0.619ms)
+✔ formats (6.9821ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.2787

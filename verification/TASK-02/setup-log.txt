@@ -1,0 +1,9 @@
+TASK-02 verification seed (synthetic data, via API + import CLI)
+bootstrap:owner exit 0
+POST /users staff.one 201
+product 201, batch 201, IN movement 201, market day 201
+customers A 201, C 201, C(no phone) 201, B shared-phone 201
+orders A 201/201, payment PENDING 201, sale pending 300 201, orders C 201 C2 201, market order 201 (customerId=A), market item 201, GIFT 201
+import preview exit 0: preview: files=1 alreadyImported=0 errors=0 rows=5 anonymous=1 create=1 match=3 possibleDuplicates=0 sharedPhone=0 mismatches=1 PAID=2 PENDING=1 UNKNOWN=2 insertedOrders=0
+import commit exit 0: commit: files=1 alreadyImported=0 errors=0 rows=5 anonymous=1 create=1 match=3 possibleDuplicates=0 sharedPhone=0 mismatches=1 PAID=2 PENDING=1 UNKNOWN=2 insertedOrders=5
+import commit again exit 0: commit: files=1 alreadyImported=1 errors=0 rows=5 anonymous=1 create=0 match=0 possibleDuplicates=0 sharedPhone=0 mismatches=1 PAID=2 PENDING=1 UNKNOWN=2 insertedOrders=0 / ERP Synthetic Market 5-1-2025.xlsx: already imported (0 new rows)

@@ -1,0 +1,23 @@
+/* TASK-15: import AFTER theme.css once every screen uses the palette (WP-15C).
+   Removes Tailwind's default colours so no other hue can be used by accident. */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-sand-500: #b88a4a;
+  --color-sand-700: #7a5b2e;
+  --color-sand-200: #ead9bd;
+  --color-sand-100: #f3e8d3;
+  --color-leaf-500: #a3b28a;
+  --color-leaf-700: #4e5e3e;
+  --color-leaf-200: #dde4cf;
+  --color-leaf-100: #edf0e4;
+  --color-paper: #f6f1e7;
+  --color-white: #ffffff;
+  --color-ink: #1f1d1a;
+  --color-grey-700: #5e5e5e;
+  --color-grey-600: #6b6b6b;
+  --color-grey-300: #b5b5b5;
+  --color-line: #ded8cc;
+  --color-line-dark: #3a3733;
+}

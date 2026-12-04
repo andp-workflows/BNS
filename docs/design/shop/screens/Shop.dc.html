@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bhini Naturals – Shop</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/4b024e45efbc640927df38b622817c19">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#4E5E3E}a:hover{color:#7A5B2E}
+</style>
+</helmet>
+<div class="bx-page bx-paper" style="{{rootStyle}}">
+
+<div style="background: #FFFFFF; border-bottom: 1px solid #DED8CC; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 12px; flex-wrap: wrap; flex: none">
+<span style="font-size: 12px; font-weight: 600; color: #6B6B6B">Design preview · viewing as</span>
+<div role="group" aria-label="Viewing as" style="display: flex; background: #F6F1E7; border: 1px solid #DED8CC; border-radius: 999px; padding: 3px">
+<button onClick="{{asCustomer}}" aria-pressed="{{custPressed}}" style="height: 32px; padding: 0 14px; border-radius: 999px; border: 0; background: {{custBg}}; color: {{custFg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Customer</button>
+<button onClick="{{asStaff}}" aria-pressed="{{staffPressed}}" style="height: 32px; padding: 0 14px; border-radius: 999px; border: 0; background: {{staffBg}}; color: {{staffFg}}; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Salesperson</button>
+</div>
+</div>
+
+<sc-if value="{{isCustomer}}" hint-placeholder-val="{{ true }}">
+<header style="position: sticky; top: 0; z-index: 8; background: rgba(246,241,231,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid #DED8CC">
+<div class="bx-wrap" style="padding-top: 10px; padding-bottom: 10px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+<a href="{{links.home}}" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #4E5E3E">
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z" fill="#A3B28A" stroke="#4E5E3E" stroke-width="1.5"></path><path d="M5 19L15 9" stroke="#4E5E3E" stroke-width="1.5"></path></svg>
+<span style="display: flex; flex-direction: column; line-height: 1"><span class="bx-display" style="font-weight: 800; font-size: 26px; letter-spacing: -0.03em; color: #1F1D1A">bhini</span><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #7A5B2E">naturals</span></span>
+</a>
+<form role="search" class="bx-search" style="display: flex; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid #DED8CC; border-radius: 999px; padding: 0 4px 0 16px; height: 46px; margin: 0">
+<label for="qs" style="position: absolute; left: -9999px">Search products</label>
+<input id="qs" placeholder="Search products" style="border: 0; background: transparent; outline: none; font: inherit; font-size: 15px; width: 100%; color: #1F1D1A">
+<button type="button" aria-label="Search" style="width: 38px; height: 38px; border-radius: 999px; border: 0; background: #4E5E3E; display: grid; place-items: center; cursor: pointer; flex: none"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+</form>
+<div style="display: flex; gap: 4px; align-items: center; margin-left: auto">
+<button class="bx-wide" aria-label="Wishlist" style="width: 44px; height: 44px; border-radius: 999px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1D1A" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+<a href="{{links.checkout}}" aria-label="Bag, {{bagCount}} items" style="height: 44px; padding: 0 16px; border-radius: 999px; background: #B88A4A; color: #1F1D1A; display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 14px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F1D1A" stroke-width="1.9"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg>{{bagCount}}</a>
+</div>
+</div>
+</header>
+
+<div class="bx-wrap" style="padding-top: 14px; padding-bottom: 48px">
+<nav class="bx-wide" aria-label="Breadcrumb" style="display: flex; gap: 8px; font-size: 13px; color: #6B6B6B; margin-bottom: 8px"><a href="{{links.home}}" style="color: #6B6B6B; text-decoration: none">Home</a><span>/</span><span style="color: #1F1D1A; font-weight: 600">{{catTitle}}</span></nav>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px"><h1 class="bx-display bx-h2" style="margin: 0; font-weight: 800; letter-spacing: -0.03em">{{catTitle}}</h1><span style="font-size: 14px; color: #6B6B6B">{{shownCount}} products</span></div>
+
+<div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="7">
+<button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="flex: none; height: 40px; padding: 0 16px; border-radius: 999px; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+
+<div class="bx-narrow-only" style="gap: 8px; margin-bottom: 10px">
+<button style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #DED8CC; background: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F1D1A" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Filter · {{filterCount}}</button>
+<button style="flex: 1; height: 44px; border-radius: 12px; border: 1px solid #DED8CC; background: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F1D1A" stroke-width="2"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"></path></svg>Sort: {{sortLabel}}</button>
+</div>
+
+<div class="bx-plp">
+<aside class="bx-filters" aria-label="Filters" style="background: #FFFFFF; border: 1px solid #DED8CC; border-radius: 20px; padding: 18px; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><b style="font-size: 16px">Filters</b><button onClick="{{clearFilters}}" style="border: 0; background: transparent; color: #7A5B2E; font: inherit; font-weight: 700; font-size: 13px; cursor: pointer; min-height: 36px">Clear all</button></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid #F3E8D3">
+<b style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6B6B">Category</b>
+<sc-for list="{{catChecks}}" as="k" hint-placeholder-count="6">
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; min-height: 32px"><input type="checkbox" checked="{{k.on}}" onChange="{{k.pick}}" style="width: 18px; height: 18px; accent-color: #4E5E3E">{{k.label}}<span style="margin-left: auto; color: #6B6B6B; font-size: 12px">{{k.count}}</span></label>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-bottom: 1px solid #F3E8D3">
+<b style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6B6B">Availability</b>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; min-height: 32px"><input type="checkbox" checked="{{inStockOnly}}" onChange="{{toggleStock}}" style="width: 18px; height: 18px; accent-color: #4E5E3E">In stock only</label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-bottom: 1px solid #F3E8D3">
+<b style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6B6B">Price</b>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 32px"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #4E5E3E">Under ₹150</label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 32px"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #4E5E3E">₹150 – ₹300</label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 32px"><input type="checkbox" style="width: 18px; height: 18px; accent-color: #4E5E3E">Above ₹300</label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-top: 14px">
+<b style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #6B6B6B">Pack</b>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{packs}}" as="pk" hint-placeholder-count="5"><span style="padding: 7px 11px; border-radius: 999px; border: 1px solid #DED8CC; font-size: 13px; font-weight: 600">{{pk}}</span></sc-for>
+</div>
+</div>
+</aside>
+
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{applied}}" as="a" hint-placeholder-count="2">
+<button onClick="{{a.remove}}" style="height: 34px; padding: 0 12px; border-radius: 999px; border: 0; background: #DDE4CF; color: #1F1D1A; font: inherit; font-weight: 600; font-size: 13px; cursor: pointer">{{a.label}} ✕</button>
+</sc-for>
+<label class="bx-wide" style="margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; color: #6B6B6B">Sort by
+<select onChange="{{pickSort}}" style="height: 40px; border-radius: 12px; border: 1px solid #DED8CC; background: #FFFFFF; font: inherit; font-size: 14px; padding: 0 10px; color: #1F1D1A"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name</option></select></label>
+</div>
+<div class="bx-grid">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="9">
+<article class="bx-card" style="background: #FFFFFF; border: 1px solid #DED8CC; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column">
+<a href="{{links.product}}" class="bx-pimg {{p.pat}}" style="position: relative; display: grid; place-items: center; background-color: {{p.bg}}; text-decoration: none">
+<span class="bx-display" style="font-size: 54px; font-weight: 800; color: {{p.fg}}; opacity: 0.85">{{p.initial}}</span>
+<sc-if value="{{p.low}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 10px; left: 10px; background: #FFFFFF; color: #7A5B2E; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px; border: 1px solid #EAD9BD">{{p.lowText}}</span></sc-if>
+<sc-if value="{{p.soldOut}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 10px; left: 10px; background: #1F1D1A; color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px">Sold out</span></sc-if>
+<span style="position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 999px; background: #FFFFFF; display: grid; place-items: center"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F1D1A" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span>
+<span style="position: absolute; left: 10px; bottom: 10px; font-size: 11px; font-weight: 700; color: #4E5E3E; background: #FFFFFF; border-radius: 999px; padding: 4px 8px">{{p.cat}}</span>
+</a>
+<div style="padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 5px; flex: 1">
+<h3 class="bx-pname" style="margin: 0; font-weight: 700; line-height: 1.3">{{p.name}}</h3>
+<span style="font-size: 12px; color: #6B6B6B">{{p.size}} · <span style="color: #4E5E3E; font-weight: 600">{{p.fresh}}</span></span>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 8px">
+<b style="font-size: 17px">₹{{p.price}}</b>
+<sc-if value="{{p.showAdd}}" hint-placeholder-val="{{ true }}"><button onClick="{{p.add}}" aria-label="Add {{p.name}} to bag" style="height: 38px; min-width: 76px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #4E5E3E; background: #FFFFFF; color: #4E5E3E; font: inherit; font-weight: 800; font-size: 13px; letter-spacing: 0.04em; cursor: pointer">ADD</button></sc-if>
+<sc-if value="{{p.showStepper}}" hint-placeholder-val="{{ false }}"><span class="bx-pop" style="display: flex; align-items: center; height: 38px; border-radius: 12px; background: #4E5E3E; color: #FFFFFF; font-weight: 800"><button onClick="{{p.dec}}" aria-label="Remove one" style="width: 32px; height: 38px; border: 0; background: transparent; color: #FFFFFF; font-size: 18px; cursor: pointer">−</button><span style="min-width: 18px; text-align: center; font-size: 14px">{{p.qty}}</span><button onClick="{{p.add}}" aria-label="Add one" style="width: 32px; height: 38px; border: 0; background: transparent; color: #FFFFFF; font-size: 18px; cursor: pointer">+</button></span></sc-if>
+<sc-if value="{{p.soldOut}}" hint-placeholder-val="{{ false }}"><span style="height: 38px; padding: 0 12px; border-radius: 12px; background: #F6F1E7; color: #6B6B6B; font-size: 12px; font-weight: 700; display: flex; align-items: center">Sold out</span></sc-if>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}"><p style="text-align: center; color: #6B6B6B; padding: 40px 0">Nothing matches these filters. <button onClick="{{clearFilters}}" style="border: 0; background: transparent; color: #4E5E3E; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline">Clear filters</button></p></sc-if>
+</div>
+</div>
+</div>
+
+<sc-if value="{{hasBag}}" hint-placeholder-val="{{ true }}">
+<div class="bx-bagbar bx-up" style="padding: 0 12px">
+<a href="{{links.checkout}}" style="flex: 1; height: 54px; border-radius: 16px; background: #4E5E3E; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; text-decoration: none; box-shadow: 0 14px 30px -14px rgba(31,29,26,.6)"><b style="font-size: 14px">{{bagCount}} items · ₹{{bagTotal}}</b><b style="font-size: 15px">View bag →</b></a>
+</div>
+</sc-if>
+<nav class="bx-tabbar" aria-label="App navigation" style="background: #FFFFFF; border-top: 1px solid #DED8CC; padding: 6px 4px 10px">
+<a href="{{links.home}}" style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: #6B6B6B; font-size: 11px; font-weight: 600; min-height: 48px; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2"><path d="M4 11l8-7 8 7v9H4z"></path></svg>Home</a>
+<a href="{{links.shop}}" style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: #4E5E3E; font-size: 11px; font-weight: 800; min-height: 48px; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#DDE4CF" stroke="#4E5E3E" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"></rect><rect x="13" y="4" width="7" height="7" rx="2"></rect><rect x="4" y="13" width="7" height="7" rx="2"></rect><rect x="13" y="13" width="7" height="7" rx="2"></rect></svg>Categories</a>
+<a href="{{links.home}}" style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: #6B6B6B; font-size: 11px; font-weight: 600; min-height: 48px; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Account</a>
+<a href="{{links.checkout}}" style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-decoration: none; color: #6B6B6B; font-size: 11px; font-weight: 600; min-height: 48px; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg>Bag · {{bagCount}}</a>
+</nav>
+</sc-if>
+
+<sc-if value="{{isStaff}}" hint-placeholder-val="{{ false }}">
+<div style="background: #4E5E3E; color: #FFFFFF; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; flex: none">
+<div style="display: flex; align-items: center; gap: 10px; flex: 1 1 260px">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: #B88A4A; color: #1F1D1A; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: none">PS</span>
+<div style="display: flex; flex-direction: column; line-height: 1.25"><b style="font-size: 15px">Aundh Sunday Market</b><span style="font-size: 12px; color: #DDE4CF">Sun 22 Nov · Priya (Staff)</span></div>
+<span style="margin-left: auto; display: flex; align-items: center; gap: 6px; background: #DDE4CF; color: #4E5E3E; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4E5E3E" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Locked</span>
+</div>
+<div style="display: flex; gap: 6px; flex: 1 1 300px; max-width: 520px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<span style="flex: 1; display: flex; align-items: center; justify-content: center; height: 30px; border-radius: 999px; font-size: 12px; font-weight: 800; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</span>
+</sc-for>
+</div>
+</div>
+
+<div class="bl-body">
+<section class="bl-tiles {{tilesCls}}" aria-label="Products at the stall">
+<div style="display: flex; gap: 8px; padding: 12px 12px 4px; overflow-x: auto; flex: none">
+<sc-for list="{{staffChips}}" as="c" hint-placeholder-count="6">
+<button onClick="{{c.pick}}" style="flex: none; height: 40px; padding: 0 16px; border-radius: 999px; border: {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+<div class="bl-tilegrid" style="flex: 1; overflow-y: auto; padding: 8px 12px 14px; align-content: start">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="12">
+<button class="bx-press {{t.pat}}" onClick="{{t.add}}" aria-label="Add {{t.name}} {{t.size}}" style="position: relative; height: 118px; border-radius: 18px; border: {{t.border}}; background-color: {{t.bg}}; padding: 12px; text-align: left; font: inherit; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 800; line-height: 1.2; color: #1F1D1A">{{t.name}}</span><span style="font-size: 11px; font-weight: 700; color: #4E5E3E">{{t.batch}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 1px"><b style="font-size: 17px; color: #1F1D1A">₹{{t.price}}</b><span style="font-size: 12px; color: #6B6B6B">{{t.size}} · {{t.left}} at stall</span></span>
+<sc-if value="{{t.inBill}}" hint-placeholder-val="{{ false }}"><span class="bx-pop" style="position: absolute; top: -6px; right: -6px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px; background: #4E5E3E; color: #FFFFFF; font-size: 14px; font-weight: 800; display: grid; place-items: center; border: 2px solid #FFFFFF">{{t.qty}}</span></sc-if>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{showSell}}" hint-placeholder-val="{{ true }}">
+<div class="bl-bottom" style="background: #FFFFFF; border-top: 1px solid #DED8CC; padding: 12px 14px 16px; gap: 10px; align-items: center; flex: none">
+<button onClick="{{clearBill}}" aria-label="Clear sale" style="width: 52px; height: 56px; border-radius: 16px; border: 1px solid #DED8CC; background: #FFFFFF; cursor: pointer; display: grid; place-items: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"></path></svg></button>
+<button onClick="{{charge}}" style="flex: 1; height: 56px; border-radius: 16px; border: 0; background: {{chargeBg}}; color: #1F1D1A; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 0 18px"><span>{{itemsLabel}}</span><span>Charge ₹{{billTotal}}</span></button>
+</div>
+</sc-if>
+</section>
+
+<aside class="bl-panel {{panelCls}}" aria-label="Current sale">
+<sc-if value="{{showSell}}" hint-placeholder-val="{{ true }}">
+<div class="bl-panel-sell" style="flex: 1; flex-direction: column; min-height: 0">
+<div style="padding: 16px 18px 6px; display: flex; justify-content: space-between; align-items: center"><b style="font-size: 18px">Current sale</b><button onClick="{{clearBill}}" style="border: 0; background: transparent; color: #7A5B2E; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 44px">Clear</button></div>
+<div style="flex: 1; overflow-y: auto; padding: 0 18px; display: flex; flex-direction: column">
+<sc-if value="{{billEmpty}}" hint-placeholder-val="{{ false }}"><p style="margin: 28px 0; color: #6B6B6B; font-size: 15px; text-align: center">Tap products to start a sale.</p></sc-if>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #F3E8D3">
+<button onClick="{{l.remove}}" aria-label="Remove one {{l.name}}" style="width: 36px; height: 36px; border-radius: 999px; border: 1px solid #DED8CC; background: #FFFFFF; font-size: 18px; cursor: pointer; flex: none">−</button>
+<span style="flex: 1; font-size: 14px"><b>{{l.qty}} ×</b> {{l.name}}</span>
+<b style="font-size: 15px">₹{{l.amount}}</b>
+</div>
+</sc-for>
+</div>
+<div style="padding: 14px 18px 18px; border-top: 1px solid #DED8CC; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; color: #6B6B6B">{{itemsLabel}}</span><span class="bx-display" style="font-size: 36px; font-weight: 800">₹{{billTotal}}</span></div>
+<button onClick="{{charge}}" style="height: 64px; border-radius: 18px; border: 0; background: {{chargeBg}}; color: #1F1D1A; font: inherit; font-weight: 800; font-size: 19px; cursor: pointer">Charge ₹{{billTotal}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showPay}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; padding: 16px; gap: 12px; overflow-y: auto">
+<button onClick="{{back}}" style="align-self: flex-start; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #DED8CC; background: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">← Edit items</button>
+<div class="bx-grain" style="background-color: #F3E8D3; border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 700; color: #7A5B2E">{{itemsLabel}}</span>
+<span class="bx-display" style="font-size: 52px; font-weight: 800; letter-spacing: -0.03em; line-height: 1">₹{{billTotal}}</span>
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; font-size: 14px"><span>{{l.qty}} × {{l.name}}</span><span>₹{{l.amount}}</span></div></sc-for>
+</div>
+<b style="font-size: 14px">How is the customer paying?</b>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{payCash}}" style="height: 96px; border-radius: 20px; border: 0; background: #4E5E3E; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.5"></circle></svg>Cash</button>
+<button onClick="{{payUpi}}" style="height: 96px; border-radius: 20px; border: 0; background: #B88A4A; color: #1F1D1A; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F1D1A" stroke-width="1.8"><rect x="4" y="4" width="6" height="6"></rect><rect x="14" y="4" width="6" height="6"></rect><rect x="4" y="14" width="6" height="6"></rect><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2"></path></svg>UPI QR</button>
+<button onClick="{{payCard}}" style="height: 72px; border-radius: 20px; border: 1px solid #DED8CC; background: #FFFFFF; color: #1F1D1A; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">Card (HDFC machine)</button>
+<button onClick="{{payPending}}" style="height: 72px; border-radius: 20px; border: 1px solid #DED8CC; background: #FFFFFF; color: #7A5B2E; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer">Pay later (pending)</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showQr}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 12px; overflow-y: auto">
+<span style="font-size: 14px; font-weight: 700; color: #6B6B6B">Show this to the customer</span>
+<div style="background: #FFFFFF; border-radius: 26px; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; box-shadow: 0 20px 40px -24px rgba(31,29,26,.45)">
+<div role="img" aria-label="UPI payment QR code for ₹{{billTotal}}" style="display: grid; grid-template-columns: repeat(21, 9px); width: 189px; height: 189px">
+<sc-for list="{{qr}}" as="q" hint-placeholder-count="441"><span style="width: 9px; height: 9px; background: {{q.c}}"></span></sc-for>
+</div>
+<span class="bx-display" style="font-size: 38px; font-weight: 800; line-height: 1">₹{{billTotal}}</span>
+<span style="font-size: 12px; color: #6B6B6B">Bhini Naturals · amount fixed · [payment gateway]</span>
+</div>
+<span class="bx-pulse" style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #4E5E3E"><span style="width: 10px; height: 10px; border-radius: 999px; background: #A3B28A"></span>Waiting for payment…</span>
+<button onClick="{{upiPaid}}" style="width: 100%; max-width: 360px; height: 56px; border-radius: 16px; border: 0; background: #4E5E3E; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Payment received (demo)</button>
+<button onClick="{{payCash}}" style="width: 100%; max-width: 360px; height: 48px; border-radius: 16px; border: 1px solid #DED8CC; background: #FFFFFF; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer">Customer paid cash instead</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showDone}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; gap: 12px; text-align: center">
+<span class="bx-pop bx-leafpat" style="width: 104px; height: 104px; border-radius: 999px; background-color: #A3B28A; display: grid; place-items: center"><svg aria-hidden="true" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#1F1D1A" stroke-width="2.6"><path d="M5 13l4 4L19 7"></path></svg></span>
+<span class="bx-display" style="font-size: 34px; font-weight: 800; letter-spacing: -0.02em">Sale saved</span>
+<span style="font-size: 16px">₹{{lastTotal}} · {{lastMode}}</span>
+<span style="font-size: 13px; color: #6B6B6B; max-width: 280px">Stall stock is updated. Pending amounts show in Dues for the owner.</span>
+<button onClick="{{next}}" style="margin-top: 10px; width: 100%; max-width: 360px; height: 60px; border-radius: 18px; border: 0; background: #B88A4A; color: #1F1D1A; font: inherit; font-weight: 800; font-size: 18px; cursor: pointer">Next customer →</button>
+</div>
+</sc-if>
+</aside>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phone":{"editor":null},"role":{"editor":"enum","options":["customer","staff"],"default":"customer"},"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { role: props.role === 'staff' ? 'staff' : 'customer', cat: 'All', inStock: false, sort: 'feat', bag: { hc: 1 }, bill: {}, screen: 'sell', lastTotal: 0, lastMode: '', scat: 'All' };
+}
+renderVals() {
+const ph = !!this.props.phone;
+const s = this.state;
+const staff = s.role === 'staff';
+const pats = ['bx-leafpat', 'bx-grain', 'bx-tri'];
+const tones = [['#EDF0E4', '#4E5E3E'], ['#F3E8D3', '#7A5B2E'], ['#DDE4CF', '#4E5E3E'], ['#EAD9BD', '#7A5B2E']];
+const catalog = [
+['cd', 'Coconut Delight', 'Soaps', '80 g', 150, 6, 'Best before Jun 2027'],
+['hc', 'Haldi Chandan', 'Soaps', '80 g', 115, 18, 'Best before May 2027'],
+['ms', 'Minty Salt Bar', 'Soaps', '80 g', 130, 0, 'Best before Mar 2027'],
+['no', 'Neem Oatmilk', 'Soaps', '80 g', 150, 11, 'Best before Jul 2027'],
+['ho', 'Hair Oil', 'Hair Care', '90 g', 235, 22, 'Best before Aug 2027'],
+['hp', 'Hair Pack Powder', 'Hair Care', '50 g', 145, 9, 'Best before Jan 2027'],
+['hn', 'Henna with herbs', 'Hair Dye', '100 g', 360, 3, 'Best before Feb 2027'],
+['in', 'Indigo', 'Hair Dye', '100 g', 200, 7, 'Best before Mar 2027'],
+['lb', 'Lip Balm – Rose', 'Lips', 'stick', 130, 14, 'Best before Sep 2027'],
+['ls', 'Lipstick – Rosewood', 'Lips', 'stick', 300, 5, 'Best before Dec 2027'],
+['fl', 'Face & Body Lotion', 'Face & Body', '50 g', 150, 9, 'Best before Apr 2027'],
+['tb', 'Bamboo Toothbrush', 'Bamboo', 'piece', 70, 40, 'No expiry']
+];
+const cats = ['All', 'Soaps', 'Hair Care', 'Hair Dye', 'Lips', 'Face & Body', 'Bamboo'];
+const bag = s.bag;
+let list = catalog.map(([id, name, cat, size, price, left, fresh], i) => {
+const qty = bag[id] || 0;
+const t = tones[i % 4];
+return { id, name, cat, size, price, left, fresh, qty, bg: t[0], fg: t[1], pat: pats[i % 3], initial: name.charAt(0),
+low: left > 0 && left <= 6, lowText: 'Only ' + left + ' left', soldOut: left === 0,
+showAdd: left > 0 && qty === 0, showStepper: qty > 0,
+add: () => { if (qty < left) this.setState({ bag: { ...bag, [id]: qty + 1 } }); },
+dec: () => { const n = { ...bag }; if (qty > 1) n[id] = qty - 1; else delete n[id]; this.setState({ bag: n }); } };
+});
+const bagCount = list.reduce((a, p) => a + p.qty, 0);
+const bagTotal = list.reduce((a, p) => a + p.qty * p.price, 0);
+let shown = list.filter(p => (s.cat === 'All' || p.cat === s.cat) && (!s.inStock || p.left > 0));
+if (s.sort === 'low') shown = shown.slice().sort((a, b) => a.price - b.price);
+if (s.sort === 'high') shown = shown.slice().sort((a, b) => b.price - a.price);
+if (s.sort === 'name') shown = shown.slice().sort((a, b) => a.name.localeCompare(b.name));
+const chip = (on) => ({ border: on ? '0' : '1px solid #DED8CC', bg: on ? '#4E5E3E' : '#FFFFFF', fg: on ? '#FFFFFF' : '#1F1D1A', pressed: on ? 'true' : 'false' });
+const applied = [];
+if (s.cat !== 'All') applied.push({ label: s.cat, remove: () => this.setState({ cat: 'All' }) });
+if (s.inStock) applied.push({ label: 'In stock', remove: () => this.setState({ inStock: false }) });
+const sortNames = { feat: 'Featured', low: 'Price ↑', high: 'Price ↓', name: 'Name' };
+
+/* salesperson billing: tiles are the market day's stock lines (product + batch) */
+const stall = [
+['cd', 'Coconut Delight', 'Soaps', '80 g', 150, 6, 'CD-2610'],
+['hc', 'Haldi Chandan', 'Soaps', '80 g', 115, 14, 'HC-2609'],
+['no', 'Neem Oatmilk', 'Soaps', '80 g', 150, 9, 'NO-2611'],
+['ho1', 'Hair Oil', 'Hair Care', '90 g', 235, 5, 'HO-2611'],
+['ho2', 'Hair Oil', 'Hair Care', '90 g', 235, 6, 'HO-2614'],
+['hp', 'Hair Pack Powder', 'Hair Care', '50 g', 145, 7, 'HP-2608'],
+['hn', 'Henna', 'Hair Dye', '100 g', 360, 5, 'HN-2607'],
+['lb', 'Lip Balm – Rose', 'Lips', 'stick', 130, 15, 'LB-2612'],
+['ls', 'Lipstick – Nude', 'Lips', 'stick', 300, 4, 'LS-2610'],
+['fl', 'Face & Body Lotion', 'Face & Body', '50 g', 150, 7, 'FL-2609'],
+['tb', 'Bamboo Toothbrush', 'Bamboo', 'piece', 70, 20, 'no batch'],
+['lf', 'Natural Loofah', 'Bamboo', 'piece', 65, 10, 'no batch']
+];
+const bill = s.bill;
+const lines = stall.filter(r => bill[r[0]]).map(r => ({ name: r[1] + ' ' + r[3], qty: bill[r[0]], amount: bill[r[0]] * r[4],
+remove: () => { const n = { ...bill }; if (n[r[0]] > 1) n[r[0]] -= 1; else delete n[r[0]]; this.setState({ bill: n }); } }));
+const billTotal = lines.reduce((a, l) => a + l.amount, 0);
+const billCount = lines.reduce((a, l) => a + l.qty, 0);
+const finish = (mode) => this.setState({ screen: 'done', lastTotal: billTotal, lastMode: mode, bill: {} });
+const sell = s.screen === 'sell';
+const steps = ['1 · Tap items', '2 · Charge', '3 · Pay'].map((label, i) => {
+const n = i + 1;
+const cur = (n === 1 && sell) || (n === 3 && (s.screen === 'pay' || s.screen === 'qr'));
+const done = s.screen === 'done' || (n < 3 && !sell);
+return { label, bg: cur ? '#B88A4A' : (done ? '#DDE4CF' : 'rgba(255,255,255,0.14)'), fg: cur ? '#1F1D1A' : (done ? '#4E5E3E' : '#EDF0E4') };
+});
+const qr = [];
+for (let r = 0; r < 21; r++) for (let c = 0; c < 21; c++) {
+const inF = (a, b) => a >= 0 && a < 7 && b >= 0 && b < 7;
+const f = [[r, c], [r, c - 14], [r - 14, c]].find(([a, b]) => inF(a, b));
+let on;
+if (f) { const [a, b] = f; on = a === 0 || a === 6 || b === 0 || b === 6 || (a >= 2 && a <= 4 && b >= 2 && b <= 4); }
+else if ((r === 7 && c < 8) || (c === 7 && r < 8) || (r === 7 && c > 12) || (c === 13 && r < 8) || (r === 13 && c < 8) || (c === 7 && r > 12)) { on = false; }
+else { on = ((r * 31 + c * 17 + (7 + billTotal) * 13 + r * c) % 7) < 3; }
+qr.push({ c: on ? '#1F1D1A' : '#FFFFFF' });
+}
+const roleBtn = (on) => ({ bg: on ? '#4E5E3E' : 'transparent', fg: on ? '#FFFFFF' : '#1F1D1A', pressed: on ? 'true' : 'false' });
+const cb = roleBtn(!staff), sb = roleBtn(staff);
+return {
+rootStyle: staff ? 'height: 100vh; display: flex; flex-direction: column; overflow: hidden; font-family: Geist, system-ui, sans-serif; color: #1F1D1A' : 'min-height: 100vh; font-family: Geist, system-ui, sans-serif; color: #1F1D1A',
+isCustomer: !staff, isStaff: staff,
+custBg: cb.bg, custFg: cb.fg, custPressed: cb.pressed, staffBg: sb.bg, staffFg: sb.fg, staffPressed: sb.pressed,
+asCustomer: () => this.setState({ role: 'customer' }), asStaff: () => this.setState({ role: 'staff' }),
+links: {
+home: ph ? 'HomePhone.dc.html' : 'Main.dc.html',
+shop: ph ? 'ShopPhone.dc.html' : 'Shop.dc.html',
+product: ph ? 'ProductPhone.dc.html' : 'Product.dc.html',
+checkout: ph ? 'CheckoutPhone.dc.html' : 'Checkout.dc.html'
+},
+catTitle: s.cat === 'All' ? 'All products' : s.cat, shownCount: shown.length, isEmpty: shown.length === 0,
+chips: cats.map(c => ({ label: c, pick: () => this.setState({ cat: c }), ...chip(s.cat === c) })),
+catChecks: cats.slice(1).map(c => ({ label: c, on: s.cat === c, count: catalog.filter(r => r[2] === c).length, pick: () => this.setState({ cat: s.cat === c ? 'All' : c }) })),
+packs: ['25 g', '50 g', '80 g', '100 g', 'Stick'],
+inStockOnly: s.inStock, toggleStock: () => this.setState({ inStock: !s.inStock }),
+clearFilters: () => this.setState({ cat: 'All', inStock: false }),
+pickSort: (e) => this.setState({ sort: e && e.target ? e.target.value : 'feat' }),
+sortLabel: sortNames[s.sort], filterCount: applied.length, applied,
+products: shown, bagCount, bagTotal, hasBag: bagCount > 0,
+steps, showSell: sell, showPay: s.screen === 'pay', showQr: s.screen === 'qr', showDone: s.screen === 'done',
+tilesCls: sell ? '' : 'bl-hide-narrow', panelCls: sell ? 'bl-hide-narrow' : '',
+staffChips: ['All', 'Soaps', 'Hair Care', 'Hair Dye', 'Lips', 'Face & Body', 'Bamboo'].map(c => ({ label: c, pick: () => this.setState({ scat: c }), ...chip(s.scat === c) })),
+tiles: stall.filter(r => s.scat === 'All' || r[2] === s.scat).map((r, i) => {
+const qty = bill[r[0]] || 0;
+return { name: r[1], size: r[3], price: r[4], left: r[5] - qty, batch: r[6], qty, inBill: qty > 0, pat: qty > 0 ? '' : pats[i % 3],
+bg: qty > 0 ? '#DDE4CF' : '#FFFFFF', border: qty > 0 ? '2px solid #4E5E3E' : '1px solid #DED8CC',
+add: () => { if (qty < r[5]) this.setState({ bill: { ...bill, [r[0]]: qty + 1 }, screen: s.screen === 'done' ? 'sell' : s.screen }); } };
+}),
+lines, billTotal, billEmpty: billCount === 0, lastTotal: s.lastTotal, lastMode: s.lastMode,
+itemsLabel: billCount === 0 ? 'No items yet' : (billCount + (billCount === 1 ? ' item' : ' items')),
+chargeBg: billCount === 0 ? '#DED8CC' : '#B88A4A',
+clearBill: () => this.setState({ bill: {} }),
+charge: () => { if (billCount > 0) this.setState({ screen: 'pay' }); },
+back: () => this.setState({ screen: 'sell' }),
+payCash: () => finish('Cash'), payCard: () => finish('Card (HDFC)'), payPending: () => finish('Pending – added to dues'),
+payUpi: () => this.setState({ screen: 'qr' }), upiPaid: () => finish('UPI (confirmed by gateway)'),
+qr, next: () => this.setState({ screen: 'sell', scat: 'All' })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+TASK-05 verification setup (synthetic data)
+bootstrap 0, staff 201
+product TEST-OIL-25G 201
+product TEST-OIL-50G 201
+product TEST-OIL-100G 201
+product TEST-MIST-100G 201
+product TEST-TOOTHBRUSH 201
+bulk 201, pack 201
+lot T05-K-001 (expiry 2027-12-21) 201
+lot T05-EXP-001 (expiry 2026-11-06) 201
+lot T05-SOON-001 (expiry 2026-11-28) 201
+opening stock expired 201
+opening stock soon 201

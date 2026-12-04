@@ -1,0 +1,49 @@
+TASK-01 automated checks
+
+T1 Security e2e suite (DATABASE_URL=.../bhini_task01_e2e, TASK01_E2E=1; prisma migrate deploy exit 0)
+Result: PASS — exit 0; Test Suites 1 passed / 1; Tests 9 passed, 0 failed
+--- last 20 lines ---
+﻿Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        9.173 s, estimated 14 s
+Ran all test suites matching src/auth/auth.e2e.spec.ts.
+
+T2 API unit tests (pnpm --filter api test, TASK01_E2E unset)
+Result: PASS — exit 0; Test Suites 13 passed, 1 skipped (e2e, gated); Tests 120 passed, 9 skipped, 0 failed
+--- last 20 lines ---
+﻿$ jest
+Test Suites: 1 skipped, 13 passed, 13 of 14 total
+Tests:       9 skipped, 120 passed, 129 total
+Snapshots:   0 total
+Time:        6.965 s, estimated 9 s
+Ran all test suites.
+
+T3 API build (pnpm --filter api build)
+Result: PASS — exit 0; apps/api/dist/main.js exists
+--- last 20 lines ---
+﻿$ nest build
+
+T4 Web build (pnpm --filter web build; web dev server stopped first)
+Result: PASS — exit 0
+--- last 20 lines ---
+✓ Generating static pages using 15 workers (18/18) in 438ms
+  Finalizing page optimization ...
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /batches
+├ ○ /customers
+├ ○ /dispatch
+├ ○ /invoices
+├ ○ /login
+├ ○ /market-events
+├ ○ /orders
+├ ○ /packaging
+├ ○ /payments
+├ ○ /products
+├ ○ /reports
+├ ○ /stock
+├ ○ /stock-movements
+└ ○ /users
+○  (Static)  prerendered as static content

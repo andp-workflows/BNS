@@ -1,0 +1,5 @@
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        81.989 s, estimated 83 s
+Ran all test suites matching src/auth/auth.e2e.spec.ts.

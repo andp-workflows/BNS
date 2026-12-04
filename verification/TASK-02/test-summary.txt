@@ -1,0 +1,68 @@
+TASK-02 automated checks
+
+T1 TASK-02 e2e (TASK02_E2E=1, DATABASE_URL=.../bhini_task02_e2e fresh + migrate deploy)
+Result: PASS — exit 0; 1 suite, 8 tests passed, 0 failed
+--- test list ---
+passed: 1. shared phone: same person 409; different person with confirm → 201 + note + possible duplicate
+passed: 2. staff create/edit; staff merge 403; owner merge 200; merged hidden; profile shows moved orders
+passed: 3. merge into self → 400; merging an already-merged customer → 409
+passed: 4. market orders: same phone + same name → same customer; different name → new flagged customer
+passed: 5. GIFT movement with customerId appears in giftsAndSamples; IN with customerId → 400
+passed: 6. liveDues = Sale.pendingAmount only; Payment PENDING counted as ordersAwaitingPayment; historical never in liveDues
+passed: 7. historical import from a synthetic xlsx: preview writes nothing, commit counts, idempotent, live tables untouched
+passed: 8. migration backfill on a disposable DB at the previous migration
+--- last 20 lines ---
+﻿Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        14.108 s, estimated 15 s
+Ran all test suites matching src/customers/customers.e2e.spec.ts.
+Test results written to: ..\..\..\..\..\..\..\..\..\temp\bhini-verify\t02-1.json
+
+T2 TASK-01 e2e regression (TASK01_E2E=1, own DB .../bhini_task02_t01e2e)
+Result: PASS — exit 0; 9 tests passed, 0 failed
+--- last 20 lines ---
+﻿Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        10.597 s
+Ran all test suites matching src/auth/auth.e2e.spec.ts.
+
+T3 API unit tests (pnpm --filter api test, e2e flags unset)
+Result: PASS — exit 0; 15 suites passed, 2 skipped (gated e2e); 152 tests passed, 17 skipped, 0 failed
+--- last 20 lines ---
+﻿$ jest
+Test Suites: 2 skipped, 15 passed, 15 of 17 total
+Tests:       17 skipped, 152 passed, 169 total
+Snapshots:   0 total
+Time:        8.898 s, estimated 15 s
+Ran all test suites.
+
+T4 API build
+Result: PASS — exit 0; apps/api/dist/main.js exists
+--- last 20 lines ---
+﻿$ nest build
+
+T5 Web build (dev server stopped first)
+Result: PASS — exit 0; /customers and /customers/[id] built
+--- last 20 lines ---
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /batches
+├ ○ /customers
+├ ƒ /customers/[id]
+├ ○ /dispatch
+├ ○ /invoices
+├ ○ /login
+├ ○ /market-events
+├ ○ /orders
+├ ○ /packaging
+├ ○ /payments
+├ ○ /products
+├ ○ /reports
+├ ○ /stock
+├ ○ /stock-movements
+└ ○ /users
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@bhini/ui/theme.css";
+@import "@bhini/ui/palette-lock.css";
+@import "./shop.css";
+
+@source "../../../../packages/ui/src";
+
+* {
+  box-sizing: border-box;
+}
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

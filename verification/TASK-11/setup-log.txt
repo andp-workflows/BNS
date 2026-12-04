@@ -1,0 +1,4 @@
+TASK-11 verification setup (synthetic data)
+bootstrap 0; Staff One
+orders: Asha 10 x 100 unpaid; Ravi 6 x 100 paid 200; 3 paid orders → dispatch PENDING, READY, DISPATCHED
+market days: -9 North CLOSED (clean); -2 East sent 12, sold 5 pending + 3 paid, gift 1, return 1 → 2 unaccounted, closed with note 200; +3 West, +10 East DRAFT

@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bhini Naturals — ERP Lite · Wireframes</title>
+<style>
+  :root{
+    --navy:#003366; --orange:#F76B15; --orange-dp:#B14500;
+    --teal:#00B4B4; --lime:#8CC63F; --logo-teal:#029C84; --logo-blue:#3A86FF;
+    --ink:#1B1F3B;
+    --g900:#2C3440; --g700:#5B6472; --g500:#8A94A3; --g300:#C9D2DC;
+    --g200:#E2E8EF; --g100:#F1F4F8; --g50:#F8FAFC; --white:#fff;
+    --sidebar:232px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Segoe UI",Calibri,system-ui,sans-serif;
+    background:var(--g100); color:var(--ink); font-size:14px; line-height:1.45;
+  }
+  /* ---------- wireframe banner ---------- */
+  .wf-banner{
+    background:var(--navy); color:#fff; padding:8px 20px; font-size:12px;
+    display:flex; justify-content:space-between; align-items:center; gap:16px;
+  }
+  .wf-banner b{letter-spacing:.04em}
+  .wf-banner .tag{
+    background:rgba(255,255,255,.16); padding:2px 8px; border-radius:3px;
+    font-size:11px;
+  }
+  /* ---------- shell ---------- */
+  .shell{display:flex; min-height:calc(100vh - 33px)}
+  .sidebar{
+    width:var(--sidebar); background:var(--navy); color:#fff; flex-shrink:0;
+    padding:14px 0; overflow-y:auto;
+  }
+  .logo{
+    padding:0 18px 14px; border-bottom:1px solid rgba(255,255,255,.14);
+    margin-bottom:10px;
+  }
+  .logo .n{font-size:15px; font-weight:700; letter-spacing:.02em}
+  .logo .s{font-size:10.5px; color:#9FB3C8; margin-top:1px}
+  .nav-sec{
+    font-size:9.5px; text-transform:uppercase; letter-spacing:.09em;
+    color:#7E93A8; padding:11px 18px 5px; font-weight:700;
+  }
+  .nav a{
+    display:flex; align-items:center; gap:9px; padding:8px 18px;
+    color:#D6E0EA; text-decoration:none; font-size:12.8px; cursor:pointer;
+    border-left:3px solid transparent;
+  }
+  .nav a:hover{background:rgba(255,255,255,.07); color:#fff}
+  .nav a.active{
+    background:rgba(247,107,21,.16); color:#fff;
+    border-left-color:var(--orange); font-weight:600;
+  }
+  .nav .ic{
+    width:15px; height:15px; border:1.4px solid currentColor; border-radius:3px;
+    opacity:.65; flex-shrink:0;
+  }
+  /* ---------- main ---------- */
+  .main{flex:1; display:flex; flex-direction:column; min-width:0}
+  .topbar{
+    background:#fff; border-bottom:1px solid var(--g200);
+    padding:0 22px; height:52px; display:flex; align-items:center; gap:14px;
+  }
+  .search{
+    flex:1; max-width:380px; height:32px; border:1px solid var(--g300);
+    border-radius:4px; background:var(--g50); display:flex; align-items:center;
+    padding:0 10px; color:var(--g500); font-size:12.5px;
+  }
+  .topbar .sp{flex:1}
+  .icon-btn{
+    width:30px; height:30px; border:1px solid var(--g300); border-radius:4px;
+    background:#fff; position:relative;
+  }
+  .dot{
+    position:absolute; top:-3px; right:-3px; width:14px; height:14px;
+    background:var(--orange); color:#fff; border-radius:50%; font-size:8.5px;
+    display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+  .avatar{
+    display:flex; align-items:center; gap:8px; padding-left:12px;
+    border-left:1px solid var(--g200);
+  }
+  .avatar .c{
+    width:29px; height:29px; border-radius:50%; background:var(--navy);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:700;
+  }
+  .avatar .t{font-size:12px; font-weight:600; line-height:1.2}
+  .avatar .t small{display:block; color:var(--g500); font-weight:400; font-size:10.5px}
+
+  .content{padding:20px 22px 44px; overflow-y:auto}
+  .crumb{font-size:11.5px; color:var(--g500); margin-bottom:10px}
+  .page-head{
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:14px; margin-bottom:16px; flex-wrap:wrap;
+  }
+  h1{font-size:19px; font-weight:700; color:var(--navy)}
+  .page-head p{font-size:12.5px; color:var(--g700); margin-top:2px}
+
+  .btn{
+    height:32px; padding:0 13px; border-radius:4px; border:1px solid var(--g300);
+    background:#fff; font-size:12.5px; font-weight:600; color:var(--g900);
+    cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+  }
+  .btn.primary{background:var(--orange); border-color:var(--orange); color:#fff}
+  .btn.navy{background:var(--navy); border-color:var(--navy); color:#fff}
+  .btn:hover{filter:brightness(.97)}
+
+  .card{
+    background:#fff; border:1px solid var(--g200); border-radius:6px;
+  }
+  .card-h{
+    padding:11px 14px; border-bottom:1px solid var(--g200);
+    font-size:13px; font-weight:700; color:var(--navy);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .card-b{padding:14px}
+
+  /* KPI */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:12px; margin-bottom:16px}
+  .kpi{background:#fff; border:1px solid var(--g200); border-radius:6px; padding:13px; border-top:3px solid var(--g300)}
+  .kpi.a{border-top-color:var(--orange)} .kpi.b{border-top-color:var(--teal)}
+  .kpi.c{border-top-color:var(--logo-teal)} .kpi.d{border-top-color:var(--logo-blue)}
+  .kpi.e{border-top-color:var(--lime)}
+  .kpi .l{font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--g500); font-weight:700}
+  .kpi .v{font-size:23px; font-weight:700; color:var(--navy); margin:5px 0 2px; letter-spacing:-.01em}
+  .kpi .d2{font-size:11px; color:var(--g700)}
+
+  /* filters */
+  .filters{display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; align-items:center}
+  .fld{
+    height:31px; border:1px solid var(--g300); border-radius:4px; background:#fff;
+    padding:0 9px; font-size:12.3px; color:var(--g700); display:flex; align-items:center; gap:6px;
+  }
+  .fld.grow{flex:1; min-width:170px; color:var(--g500)}
+  .caret{font-size:8px; color:var(--g500)}
+
+  /* table */
+  table{width:100%; border-collapse:collapse; font-size:12.5px}
+  th{
+    background:var(--g50); text-align:left; padding:9px 12px;
+    font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--g700); font-weight:700; border-bottom:1px solid var(--g200);
+    white-space:nowrap;
+  }
+  td{padding:10px 12px; border-bottom:1px solid var(--g100); color:var(--g900)}
+  tbody tr:hover{background:var(--g50)}
+  td.num{text-align:right; font-variant-numeric:tabular-nums}
+  th.num{text-align:right}
+  .lnk{color:var(--logo-blue); font-weight:600; cursor:pointer}
+  .muted{color:var(--g500); font-size:11.5px}
+
+  .badge{
+    display:inline-block; padding:2.5px 8px; border-radius:11px;
+    font-size:10.5px; font-weight:700; letter-spacing:.02em; white-space:nowrap;
+  }
+  .b-paid{background:#E6F7F1; color:#03714F}
+  .b-pack{background:#FFF0E4; color:var(--orange-dp)}
+  .b-disp{background:#E8F1FF; color:#1B4FA8}
+  .b-pend{background:#FDECEC; color:#B02020}
+  .b-close{background:var(--g100); color:var(--g700)}
+  .b-ready{background:#F2F9E6; color:#4A7A0B}
+  .b-low{background:#FDECEC; color:#B02020}
+  .b-ok{background:#E6F7F1; color:#03714F}
+
+  .pager{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:10px 13px; border-top:1px solid var(--g200); font-size:11.5px; color:var(--g700);
+  }
+  .pages{display:flex; gap:4px}
+  .pg{
+    min-width:26px; height:26px; border:1px solid var(--g300); border-radius:4px;
+    background:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:11.5px; cursor:pointer;
+  }
+  .pg.on{background:var(--navy); color:#fff; border-color:var(--navy); font-weight:700}
+
+  /* forms */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  .f-lbl{font-size:11.5px; font-weight:700; color:var(--g700); margin-bottom:4px; display:block}
+  .f-lbl .req{color:var(--orange)}
+  .f-in{
+    width:100%; height:33px; border:1px solid var(--g300); border-radius:4px;
+    background:#fff; padding:0 10px; font-size:12.5px; color:var(--g500);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .f-in.filled{color:var(--g900)}
+  .f-ta{height:64px; align-items:flex-start; padding-top:8px}
+  .f-hint{font-size:10.5px; color:var(--g500); margin-top:3px}
+  .f-row{margin-bottom:13px}
+  .sec-t{
+    font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--navy);
+    font-weight:700; padding-bottom:6px; border-bottom:1px solid var(--g200);
+    margin:4px 0 13px;
+  }
+
+  /* timeline */
+  .tl{position:relative; padding-left:22px}
+  .tl:before{content:""; position:absolute; left:6px; top:5px; bottom:5px; width:2px; background:var(--g200)}
+  .tl-i{position:relative; padding-bottom:15px}
+  .tl-i:last-child{padding-bottom:0}
+  .tl-i:before{
+    content:""; position:absolute; left:-19px; top:3px; width:11px; height:11px;
+    border-radius:50%; background:#fff; border:2.4px solid var(--g300);
+  }
+  .tl-i.done:before{background:var(--logo-teal); border-color:var(--logo-teal)}
+  .tl-i.now:before{background:var(--orange); border-color:var(--orange); box-shadow:0 0 0 3px rgba(247,107,21,.18)}
+  .tl-t{font-size:12.5px; font-weight:700; color:var(--g900)}
+  .tl-i.pend .tl-t{color:var(--g500); font-weight:500}
+  .tl-d{font-size:11px; color:var(--g500)}
+
+  .split{display:grid; grid-template-columns:1fr 320px; gap:16px; align-items:start}
+  .dl{display:grid; grid-template-columns:112px 1fr; gap:7px 10px; font-size:12.5px}
+  .dl dt{color:var(--g500); font-size:11.5px}
+  .dl dd{color:var(--g900); font-weight:600}
+
+  .chart{
+    height:172px; display:flex; align-items:flex-end; gap:11px; padding:12px 4px 0;
+    border-bottom:1px solid var(--g200);
+  }
+  .bar{flex:1; background:var(--teal); border-radius:3px 3px 0 0; opacity:.85; position:relative}
+  .bar:nth-child(even){background:var(--navy)}
+  .chart-x{display:flex; gap:11px; padding:6px 4px 0}
+  .chart-x span{flex:1; text-align:center; font-size:10px; color:var(--g500)}
+
+  .note{
+    background:#FFF8F2; border:1px solid #FFD9BC; border-left:3px solid var(--orange);
+    border-radius:4px; padding:9px 12px; font-size:11.8px; color:var(--orange-dp);
+    margin-bottom:14px;
+  }
+  .note b{color:var(--orange-dp)}
+
+  .screen{display:none}
+  .screen.on{display:block}
+  .tabs{display:flex; gap:2px; border-bottom:1px solid var(--g200); margin-bottom:14px}
+  .tab{
+    padding:8px 14px; font-size:12.5px; color:var(--g700); cursor:pointer;
+    border-bottom:2px solid transparent; font-weight:600;
+  }
+  .tab.on{color:var(--navy); border-bottom-color:var(--orange)}
+  .empty{
+    text-align:center; padding:40px 20px; color:var(--g500);
+  }
+  .empty .bx{
+    width:44px; height:44px; border:2px dashed var(--g300); border-radius:8px;
+    margin:0 auto 12px;
+  }
+  .cols2{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  @media(max-width:900px){
+    .split,.cols2{grid-template-columns:1fr}
+    .grid3{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="wf-banner">
+  <div><b>BHINI NATURALS - ERP LITE</b> &nbsp;·&nbsp; Wireframe Prototype</div>
+  <div>
+    <span class="tag">Low-fidelity</span>
+    <span class="tag">v1.0 · For client review</span>
+    <span class="tag">A&amp;P Works</span>
+  </div>
+</div>
+
+<div class="shell">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="n">Bhini Naturals</div>
+      <div class="s">ERP Lite</div>
+    </div>
+    <nav class="nav">
+      <a class="active" data-s="dashboard"><i class="ic"></i>Dashboard</a>
+
+      <div class="nav-sec">Inventory</div>
+      <a data-s="products"><i class="ic"></i>Products</a>
+      <a data-s="stock"><i class="ic"></i>Stock</a>
+
+      <div class="nav-sec">Sales</div>
+      <a data-s="orders"><i class="ic"></i>Orders</a>
+      <a data-s="order-new"><i class="ic"></i>Create Order</a>
+      <a data-s="customers"><i class="ic"></i>Customers</a>
+
+      <div class="nav-sec">Farmer Market</div>
+      <a data-s="fm-events"><i class="ic"></i>Market Events</a>
+      <a data-s="fm-detail"><i class="ic"></i>Event Detail</a>
+
+      <div class="nav-sec">Operations</div>
+      <a data-s="payments"><i class="ic"></i>Payments</a>
+      <a data-s="packaging"><i class="ic"></i>Packaging</a>
+      <a data-s="dispatch"><i class="ic"></i>Dispatch</a>
+
+      <div class="nav-sec">System</div>
+      <a data-s="reports"><i class="ic"></i>Reports</a>
+      <a data-s="users"><i class="ic"></i>Users &amp; Roles</a>
+      <a data-s="settings"><i class="ic"></i>Settings</a>
+    </nav>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <div class="search">Search orders, products, customers…</div>
+      <div class="sp"></div>
+      <div class="icon-btn"><span class="dot">3</span></div>
+      <div class="icon-btn"></div>
+      <div class="avatar">
+        <div class="c">BN</div>
+        <div class="t">Bhini Naturals<small>Super Admin</small></div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="screen on" id="dashboard">
+        <div class="crumb">Home / Dashboard</div>
+        <div class="page-head">
+          <div><h1>Dashboard</h1><p>Business overview · Monday, 20 July 2026</p></div>
+          <div><button class="btn">This Month ▾</button> <button class="btn primary">+ New Order</button></div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi a"><div class="l">Today's Sales</div><div class="v">₹18,450</div><div class="d2">12 orders</div></div>
+          <div class="kpi b"><div class="l">Monthly Sales</div><div class="v">₹4,26,800</div><div class="d2">↑ 8% vs last month</div></div>
+          <div class="kpi c"><div class="l">Pending Orders</div><div class="v">14</div><div class="d2">6 awaiting dispatch</div></div>
+          <div class="kpi d"><div class="l">Pending Payments</div><div class="v">₹32,150</div><div class="d2">9 customers</div></div>
+          <div class="kpi e"><div class="l">Low Stock Items</div><div class="v">5</div><div class="d2">below reorder level</div></div>
+        </div>
+
+        <div class="split">
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-h">Sales - Last 7 Days <span class="muted">₹ thousands</span></div>
+              <div class="card-b">
+                <div class="chart">
+                  <div class="bar" style="height:48%"></div>
+                  <div class="bar" style="height:66%"></div>
+                  <div class="bar" style="height:39%"></div>
+                  <div class="bar" style="height:81%"></div>
+                  <div class="bar" style="height:57%"></div>
+                  <div class="bar" style="height:96%"></div>
+                  <div class="bar" style="height:72%"></div>
+                </div>
+                <div class="chart-x">
+                  <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span>
+                  <span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-h">Recent Orders <span class="lnk" data-s="orders">View all</span></div>
+              <table>
+                <thead><tr><th>Order</th><th>Customer</th><th class="num">Amount</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td class="lnk" data-s="order-detail">#6323</td><td>Pallavi Tembe</td><td class="num">₹1,250</td><td><span class="badge b-disp">Dispatched</span></td></tr>
+                  <tr><td class="lnk" data-s="order-detail">#6322</td><td>Sunita Kale</td><td class="num">₹2,400</td><td><span class="badge b-pack">Packed</span></td></tr>
+                  <tr><td class="lnk" data-s="order-detail">#6321</td><td>Rahul Deshmukh</td><td class="num">₹880</td><td><span class="badge b-pend">Payment Pending</span></td></tr>
+                  <tr><td class="lnk" data-s="order-detail">#6320</td><td>Meera Joshi</td><td class="num">₹3,150</td><td><span class="badge b-paid">Advance Paid</span></td></tr>
+                  <tr><td class="lnk" data-s="order-detail">#6319</td><td>Anil Patil</td><td class="num">₹1,720</td><td><span class="badge b-close">Closed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-h">Pending Payments</div>
+              <div class="card-b" style="padding:0">
+                <table>
+                  <tbody>
+                    <tr><td>Rahul Deshmukh<div class="muted">#6321 · 8 days</div></td><td class="num" style="color:#B02020;font-weight:700">₹880</td></tr>
+                    <tr><td>Kavita Rane<div class="muted">#6318 · 5 days</div></td><td class="num" style="color:#B02020;font-weight:700">₹4,200</td></tr>
+                    <tr><td>Suresh Jadhav<div class="muted">#6315 · 3 days</div></td><td class="num" style="color:#B02020;font-weight:700">₹1,950</td></tr>
+                  </tbody>
+                </table>
+                <div style="padding:9px 12px;border-top:1px solid var(--g200)"><span class="lnk" data-s="payments">View all 9 →</span></div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-h">Upcoming Market</div>
+              <div class="card-b">
+                <div style="font-size:13.5px;font-weight:700;color:var(--navy)">Sunday Market - Aundh</div>
+                <div class="muted" style="margin-bottom:9px">26 July 2026 · Form closes Fri 8:00 PM</div>
+                <dl class="dl">
+                  <dt>Orders</dt><dd>34 received</dd>
+                  <dt>Order value</dt><dd>₹28,600</dd>
+                  <dt>Form status</dt><dd><span class="badge b-ready">Open</span></dd>
+                </dl>
+                <button class="btn navy" style="width:100%;margin-top:11px" data-s="fm-detail">Open event</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-h">Low Stock Alerts</div>
+              <div class="card-b" style="padding:0">
+                <table>
+                  <tbody>
+                    <tr><td>Organic Turmeric 500g<div class="muted">Reorder at 40</div></td><td class="num"><span class="badge b-low">12 left</span></td></tr>
+                    <tr><td>Cold-Pressed Groundnut Oil 1L<div class="muted">Reorder at 25</div></td><td class="num"><span class="badge b-low">8 left</span></td></tr>
+                    <tr><td>Wild Forest Honey 250g<div class="muted">Reorder at 30</div></td><td class="num"><span class="badge b-low">19 left</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRODUCTS ============ -->
+      <section class="screen" id="products">
+        <div class="crumb">Home / Products</div>
+        <div class="page-head">
+          <div><h1>Products</h1><p>Product master · 186 active items</p></div>
+          <div><button class="btn">Import from Excel</button> <button class="btn primary">+ Add Product</button></div>
+        </div>
+        <div class="filters">
+          <div class="fld grow">Search by name or SKU…</div>
+          <div class="fld">Category <span class="caret">▼</span></div>
+          <div class="fld">Type <span class="caret">▼</span></div>
+          <div class="fld">Status <span class="caret">▼</span></div>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr>
+              <th style="width:34px"><input type="checkbox"></th>
+              <th>SKU</th><th>Product Name</th><th>Category</th><th>UOM</th>
+              <th class="num">Price</th><th class="num">GST</th><th class="num">Stock</th><th>Status</th><th style="width:34px"></th>
+            </tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox"></td><td>BN-TUR-500</td><td class="lnk">Organic Turmeric Powder 500g</td><td>Spices</td><td>Pcs</td><td class="num">₹280</td><td class="num">5%</td><td class="num"><span class="badge b-low">12</span></td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td>BN-GNO-1L</td><td class="lnk">Cold-Pressed Groundnut Oil 1L</td><td>Oils</td><td>Btl</td><td class="num">₹450</td><td class="num">5%</td><td class="num"><span class="badge b-low">8</span></td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td>BN-HNY-250</td><td class="lnk">Wild Forest Honey 250g</td><td>Sweeteners</td><td>Jar</td><td class="num">₹320</td><td class="num">5%</td><td class="num"><span class="badge b-low">19</span></td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td>BN-JAG-1K</td><td class="lnk">Organic Jaggery Blocks 1kg</td><td>Sweeteners</td><td>Kg</td><td class="num">₹180</td><td class="num">5%</td><td class="num">64</td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td>BN-RIC-5K</td><td class="lnk">Indrayani Rice 5kg</td><td>Grains</td><td>Bag</td><td class="num">₹620</td><td class="num">0%</td><td class="num">42</td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td>BN-GHE-500</td><td class="lnk">A2 Cow Ghee 500ml</td><td>Dairy</td><td>Jar</td><td class="num">₹850</td><td class="num">12%</td><td class="num">27</td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td>BN-BOX-M</td><td class="lnk">Corrugated Box - Medium</td><td>Packaging</td><td>Pcs</td><td class="num">₹18</td><td class="num">18%</td><td class="num">340</td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>Showing 1-7 of 186</span>
+            <div class="pages"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">2</div><div class="pg">3</div><div class="pg">›</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ STOCK ============ -->
+      <section class="screen" id="stock">
+        <div class="crumb">Home / Stock</div>
+        <div class="page-head">
+          <div><h1>Stock</h1><p>Current inventory across Finished Goods, Raw Material and Packaging</p></div>
+          <div><button class="btn">Stock Adjustment</button> <button class="btn primary">+ Stock In</button></div>
+        </div>
+        <div class="tabs">
+          <div class="tab on">Finished Goods</div><div class="tab">Raw Material</div>
+          <div class="tab">Packaging</div><div class="tab">Stock Ledger</div>
+        </div>
+        <div class="note"><b>Note:</b> Stock shown is calculated from the stock ledger. Available = On hand - Reserved. It is never edited directly.</div>
+        <div class="filters">
+          <div class="fld grow">Search product…</div>
+          <div class="fld">Warehouse <span class="caret">▼</span></div>
+          <div class="fld">Expiry <span class="caret">▼</span></div>
+          <div class="fld">Low stock only</div>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr>
+              <th>SKU</th><th>Product</th><th>Batch</th><th>Expiry</th>
+              <th class="num">On Hand</th><th class="num">Reserved</th><th class="num">Available</th>
+              <th class="num">Reorder</th><th>Status</th>
+            </tr></thead>
+            <tbody>
+              <tr><td>BN-TUR-500</td><td>Organic Turmeric Powder 500g</td><td>B-2607</td><td>12 Jan 2027</td><td class="num">18</td><td class="num">6</td><td class="num"><b>12</b></td><td class="num">40</td><td><span class="badge b-low">Low</span></td></tr>
+              <tr><td>BN-GNO-1L</td><td>Cold-Pressed Groundnut Oil 1L</td><td>B-2611</td><td>04 Nov 2026</td><td class="num">10</td><td class="num">2</td><td class="num"><b>8</b></td><td class="num">25</td><td><span class="badge b-low">Low</span></td></tr>
+              <tr><td>BN-HNY-250</td><td>Wild Forest Honey 250g</td><td>B-2604</td><td>28 Jun 2027</td><td class="num">23</td><td class="num">4</td><td class="num"><b>19</b></td><td class="num">30</td><td><span class="badge b-low">Low</span></td></tr>
+              <tr><td>BN-JAG-1K</td><td>Organic Jaggery Blocks 1kg</td><td>B-2609</td><td>15 Mar 2027</td><td class="num">70</td><td class="num">6</td><td class="num"><b>64</b></td><td class="num">30</td><td><span class="badge b-ok">OK</span></td></tr>
+              <tr><td>BN-RIC-5K</td><td>Indrayani Rice 5kg</td><td>B-2602</td><td>09 Sep 2027</td><td class="num">45</td><td class="num">3</td><td class="num"><b>42</b></td><td class="num">20</td><td><span class="badge b-ok">OK</span></td></tr>
+              <tr><td>BN-GHE-500</td><td>A2 Cow Ghee 500ml</td><td>B-2612</td><td>18 Aug 2026</td><td class="num">27</td><td class="num">0</td><td class="num"><b>27</b></td><td class="num">15</td><td><span class="badge b-pack">Expiring</span></td></tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>Showing 1-6 of 92</span>
+            <div class="pages"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">2</div><div class="pg">›</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ORDERS ============ -->
+      <section class="screen" id="orders">
+        <div class="crumb">Home / Orders</div>
+        <div class="page-head">
+          <div><h1>Orders</h1><p>All customer and market orders</p></div>
+          <div><button class="btn">Export</button> <button class="btn primary" data-s="order-new">+ New Order</button></div>
+        </div>
+        <div class="tabs">
+          <div class="tab on">All <span class="muted">(248)</span></div>
+          <div class="tab">Pending <span class="muted">(14)</span></div>
+          <div class="tab">Packed <span class="muted">(6)</span></div>
+          <div class="tab">Dispatched <span class="muted">(9)</span></div>
+          <div class="tab">Payment Pending <span class="muted">(9)</span></div>
+        </div>
+        <div class="filters">
+          <div class="fld grow">Search order no. or customer…</div>
+          <div class="fld">Channel <span class="caret">▼</span></div>
+          <div class="fld">Status <span class="caret">▼</span></div>
+          <div class="fld">Date range <span class="caret">▼</span></div>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr>
+              <th style="width:34px"><input type="checkbox"></th>
+              <th>Order No.</th><th>Date</th><th>Customer</th><th>Channel</th>
+              <th class="num">Items</th><th class="num">Amount</th><th>Payment</th><th>Status</th><th style="width:34px"></th>
+            </tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6323</td><td>30 Jun 2026</td><td>Pallavi Tembe</td><td>Direct</td><td class="num">3</td><td class="num">₹1,250</td><td><span class="badge b-paid">Paid</span></td><td><span class="badge b-disp">Dispatched</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6322</td><td>30 Jun 2026</td><td>Sunita Kale</td><td>Direct</td><td class="num">5</td><td class="num">₹2,400</td><td><span class="badge b-paid">Paid</span></td><td><span class="badge b-pack">Packed</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6321</td><td>29 Jun 2026</td><td>Rahul Deshmukh</td><td>Direct</td><td class="num">2</td><td class="num">₹880</td><td><span class="badge b-pend">Pending</span></td><td><span class="badge b-disp">Dispatched</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6320</td><td>29 Jun 2026</td><td>Meera Joshi</td><td>Market</td><td class="num">7</td><td class="num">₹3,150</td><td><span class="badge b-paid">Paid</span></td><td><span class="badge b-paid">Advance Paid</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6319</td><td>28 Jun 2026</td><td>Anil Patil</td><td>Direct</td><td class="num">4</td><td class="num">₹1,720</td><td><span class="badge b-paid">Paid</span></td><td><span class="badge b-close">Closed</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6318</td><td>28 Jun 2026</td><td>Kavita Rane</td><td>Wholesale</td><td class="num">12</td><td class="num">₹4,200</td><td><span class="badge b-pend">Pending</span></td><td><span class="badge b-ready">Ready - Pickup</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6317</td><td>27 Jun 2026</td><td>Market - Aundh</td><td>Market</td><td class="num">34</td><td class="num">₹28,600</td><td><span class="badge b-paid">Paid</span></td><td><span class="badge b-close">Closed</span></td><td>⋮</td></tr>
+            </tbody>
+          </table>
+          <div class="pager">
+            <span>Showing 1-7 of 248</span>
+            <div class="pages"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">2</div><div class="pg">3</div><div class="pg">›</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ORDER DETAIL ============ -->
+      <section class="screen" id="order-detail">
+        <div class="crumb">Home / Orders / #6323</div>
+        <div class="page-head">
+          <div>
+            <h1>Order #6323 &nbsp;<span class="badge b-disp" style="font-size:11px;vertical-align:middle">Dispatched</span></h1>
+            <p>Pallavi Tembe · 30 June 2026 · Direct order</p>
+          </div>
+          <div><button class="btn">Print Invoice</button> <button class="btn">Edit</button> <button class="btn navy">Mark Delivered</button></div>
+        </div>
+
+        <div class="split">
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-h">Order Items</div>
+              <table>
+                <thead><tr><th>Product</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Disc</th><th class="num">GST</th><th class="num">Total</th></tr></thead>
+                <tbody>
+                  <tr><td>Organic Turmeric Powder 500g</td><td class="num">2</td><td class="num">₹280</td><td class="num">—</td><td class="num">₹28</td><td class="num">₹588</td></tr>
+                  <tr><td>Wild Forest Honey 250g</td><td class="num">1</td><td class="num">₹320</td><td class="num">—</td><td class="num">₹16</td><td class="num">₹336</td></tr>
+                  <tr><td>Organic Jaggery Blocks 1kg</td><td class="num">1</td><td class="num">₹180</td><td class="num">₹10</td><td class="num">₹8.5</td><td class="num">₹178.5</td></tr>
+                </tbody>
+              </table>
+              <div class="card-b" style="border-top:1px solid var(--g200);background:var(--g50)">
+                <div style="display:flex;justify-content:flex-end">
+                  <dl class="dl" style="grid-template-columns:120px 90px">
+                    <dt>Subtotal</dt><dd class="num" style="text-align:right">₹1,170.00</dd>
+                    <dt>Discount</dt><dd class="num" style="text-align:right">− ₹10.00</dd>
+                    <dt>GST</dt><dd class="num" style="text-align:right">₹52.50</dd>
+                    <dt style="font-weight:700;color:var(--navy)">Total</dt>
+                    <dd class="num" style="text-align:right;font-size:15px;color:var(--navy)">₹1,250.00</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+
+            <div class="cols2">
+              <div class="card">
+                <div class="card-h">Packaging</div>
+                <div class="card-b">
+                  <dl class="dl">
+                    <dt>Packed by</dt><dd>Sunil M.</dd>
+                    <dt>Packed on</dt><dd>02 Jul 2026</dd>
+                    <dt>Box used</dt><dd>Corrugated - Medium</dd>
+                    <dt>Parcel weight</dt><dd>1.85 kg</dd>
+                    <dt>QC</dt><dd><span class="badge b-ok">Passed</span></dd>
+                  </dl>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-h">Dispatch</div>
+                <div class="card-b">
+                  <dl class="dl">
+                    <dt>Method</dt><dd>Courier</dd>
+                    <dt>Courier</dt><dd>Maruti Courier</dd>
+                    <dt>Tracking</dt><dd class="lnk">MRT-88421905</dd>
+                    <dt>Dispatched</dt><dd>02 Jul 2026</dd>
+                    <dt>Weight check</dt><dd><span class="badge b-ok">Matched</span></dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-h">Order Status</div>
+              <div class="card-b">
+                <div class="tl">
+                  <div class="tl-i done"><div class="tl-t">Order created</div><div class="tl-d">30 Jun 2026 · 11:20 AM</div></div>
+                  <div class="tl-i done"><div class="tl-t">Advance payment received</div><div class="tl-d">30 Jun 2026 · 12:05 PM · UPI</div></div>
+                  <div class="tl-i done"><div class="tl-t">Invoice generated</div><div class="tl-d">30 Jun 2026 · 12:06 PM</div></div>
+                  <div class="tl-i done"><div class="tl-t">Stock reserved</div><div class="tl-d">30 Jun 2026 · 12:06 PM</div></div>
+                  <div class="tl-i done"><div class="tl-t">Packed</div><div class="tl-d">02 Jul 2026 · 09:40 AM</div></div>
+                  <div class="tl-i now"><div class="tl-t">Dispatched</div><div class="tl-d">02 Jul 2026 · 04:15 PM</div></div>
+                  <div class="tl-i pend"><div class="tl-t">Delivered</div><div class="tl-d">Expected 04 Jul 2026</div></div>
+                  <div class="tl-i pend"><div class="tl-t">Order closed</div><div class="tl-d">—</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-h">Customer</div>
+              <div class="card-b">
+                <dl class="dl">
+                  <dt>Name</dt><dd>Pallavi Tembe</dd>
+                  <dt>Phone</dt><dd>+91 98220 xxxxx</dd>
+                  <dt>Type</dt><dd>Retail</dd>
+                  <dt>Address</dt><dd style="font-weight:400">Kothrud, Pune 411038</dd>
+                </dl>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-h">Payment &amp; Gift</div>
+              <div class="card-b">
+                <dl class="dl">
+                  <dt>Terms</dt><dd>Advance</dd>
+                  <dt>Mode</dt><dd>UPI</dd>
+                  <dt>Reference</dt><dd>SS 30/06/26</dd>
+                  <dt>Status</dt><dd><span class="badge b-paid">Paid in full</span></dd>
+                  <dt>Gift added</dt><dd>Neem soap</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CREATE ORDER ============ -->
+      <section class="screen" id="order-new">
+        <div class="crumb">Home / Orders / New</div>
+        <div class="page-head">
+          <div><h1>Create Order</h1><p>Record a new customer order</p></div>
+          <div><button class="btn">Cancel</button> <button class="btn">Save Draft</button> <button class="btn primary">Create &amp; Send Bill</button></div>
+        </div>
+
+        <div class="split">
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-b">
+                <div class="sec-t">Customer</div>
+                <div class="grid2">
+                  <div class="f-row">
+                    <label class="f-lbl">Customer <span class="req">*</span></label>
+                    <div class="f-in filled">Pallavi Tembe <span class="caret">▼</span></div>
+                    <div class="f-hint">Search existing or <span class="lnk">add new customer</span></div>
+                  </div>
+                  <div class="f-row">
+                    <label class="f-lbl">Order channel <span class="req">*</span></label>
+                    <div class="f-in filled">Direct (WhatsApp) <span class="caret">▼</span></div>
+                  </div>
+                </div>
+                <div class="grid2">
+                  <div class="f-row">
+                    <label class="f-lbl">Order date <span class="req">*</span></label>
+                    <div class="f-in filled">30 / 06 / 2026</div>
+                  </div>
+                  <div class="f-row">
+                    <label class="f-lbl">Payment terms <span class="req">*</span></label>
+                    <div class="f-in filled">Advance <span class="caret">▼</span></div>
+                    <div class="f-hint">Advance · On dispatch · Credit</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-h">Items <button class="btn" style="height:27px">+ Add Item</button></div>
+              <table>
+                <thead><tr><th style="width:38%">Product</th><th class="num">Available</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Disc</th><th class="num">Total</th><th style="width:30px"></th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td><div class="f-in filled" style="height:29px">Organic Turmeric Powder 500g <span class="caret">▼</span></div></td>
+                    <td class="num"><span class="badge b-low">12</span></td>
+                    <td class="num"><div class="f-in filled" style="height:29px;width:56px;margin-left:auto">2</div></td>
+                    <td class="num">₹280</td><td class="num">—</td><td class="num">₹588</td><td>✕</td>
+                  </tr>
+                  <tr>
+                    <td><div class="f-in filled" style="height:29px">Wild Forest Honey 250g <span class="caret">▼</span></div></td>
+                    <td class="num"><span class="badge b-low">19</span></td>
+                    <td class="num"><div class="f-in filled" style="height:29px;width:56px;margin-left:auto">1</div></td>
+                    <td class="num">₹320</td><td class="num">—</td><td class="num">₹336</td><td>✕</td>
+                  </tr>
+                  <tr>
+                    <td><div class="f-in" style="height:29px">Select product… <span class="caret">▼</span></div></td>
+                    <td class="num muted">—</td>
+                    <td class="num"><div class="f-in" style="height:29px;width:56px;margin-left:auto">0</div></td>
+                    <td class="num muted">—</td><td class="num muted">—</td><td class="num muted">—</td><td></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <div class="card-b">
+                <div class="sec-t">Additional</div>
+                <div class="grid2">
+                  <div class="f-row">
+                    <label class="f-lbl">Gift item</label>
+                    <div class="f-in filled">Neem soap <span class="caret">▼</span></div>
+                    <div class="f-hint">Optional free item included with the parcel</div>
+                  </div>
+                  <div class="f-row">
+                    <label class="f-lbl">Delivery method <span class="req">*</span></label>
+                    <div class="f-in filled">Courier <span class="caret">▼</span></div>
+                    <div class="f-hint">Courier · Client pickup</div>
+                  </div>
+                </div>
+                <div class="f-row">
+                  <label class="f-lbl">Notes</label>
+                  <div class="f-in f-ta">Add any special instructions…</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-h">Order Summary</div>
+              <div class="card-b">
+                <dl class="dl" style="grid-template-columns:1fr auto">
+                  <dt>Items</dt><dd>3</dd>
+                  <dt>Subtotal</dt><dd>₹1,170.00</dd>
+                  <dt>Discount</dt><dd>− ₹10.00</dd>
+                  <dt>GST</dt><dd>₹52.50</dd>
+                </dl>
+                <div style="border-top:1px solid var(--g200);margin:11px 0;padding-top:11px;display:flex;justify-content:space-between;align-items:baseline">
+                  <span style="font-weight:700;color:var(--navy)">Total</span>
+                  <span style="font-size:20px;font-weight:700;color:var(--navy)">₹1,250.00</span>
+                </div>
+                <button class="btn primary" style="width:100%">Create &amp; Send Bill + QR</button>
+                <div class="f-hint" style="text-align:center;margin-top:7px">Bill and payment QR are sent to the customer on WhatsApp</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-h">Stock Check</div>
+              <div class="card-b">
+                <div class="note" style="margin:0">
+                  <b>Turmeric 500g</b> is low - 12 available, 2 requested. Stock will be reserved on order creation.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CUSTOMERS ============ -->
+      <section class="screen" id="customers">
+        <div class="crumb">Home / Customers</div>
+        <div class="page-head">
+          <div><h1>Customers</h1><p>412 customers · 38 wholesale</p></div>
+          <div><button class="btn">Import from Excel</button> <button class="btn primary">+ Add Customer</button></div>
+        </div>
+        <div class="filters">
+          <div class="fld grow">Search name or phone…</div>
+          <div class="fld">Type <span class="caret">▼</span></div>
+          <div class="fld">Status <span class="caret">▼</span></div>
+        </div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Name</th><th>Phone</th><th>Type</th><th>Location</th><th class="num">Orders</th><th class="num">Total Value</th><th class="num">Outstanding</th><th style="width:34px"></th></tr></thead>
+            <tbody>
+              <tr><td class="lnk">Pallavi Tembe</td><td>+91 98220 xxxxx</td><td>Retail</td><td>Kothrud, Pune</td><td class="num">14</td><td class="num">₹18,600</td><td class="num">—</td><td>⋮</td></tr>
+              <tr><td class="lnk">Kavita Rane</td><td>+91 99700 xxxxx</td><td>Wholesale</td><td>Aundh, Pune</td><td class="num">38</td><td class="num">₹1,24,200</td><td class="num" style="color:#B02020;font-weight:700">₹4,200</td><td>⋮</td></tr>
+              <tr><td class="lnk">Rahul Deshmukh</td><td>+91 90280 xxxxx</td><td>Retail</td><td>Baner, Pune</td><td class="num">9</td><td class="num">₹7,400</td><td class="num" style="color:#B02020;font-weight:700">₹880</td><td>⋮</td></tr>
+              <tr><td class="lnk">Sunita Kale</td><td>+91 88880 xxxxx</td><td>Retail</td><td>Shivajinagar, Pune</td><td class="num">22</td><td class="num">₹31,050</td><td class="num">—</td><td>⋮</td></tr>
+              <tr><td class="lnk">Suresh Jadhav</td><td>+91 97640 xxxxx</td><td>Wholesale</td><td>Nashik</td><td class="num">17</td><td class="num">₹68,900</td><td class="num" style="color:#B02020;font-weight:700">₹1,950</td><td>⋮</td></tr>
+            </tbody>
+          </table>
+          <div class="pager"><span>Showing 1–5 of 412</span><div class="pages"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">2</div><div class="pg">›</div></div></div>
+        </div>
+      </section>
+
+      <!-- ============ FM EVENTS ============ -->
+      <section class="screen" id="fm-events">
+        <div class="crumb">Home / Farmer Market</div>
+        <div class="page-head">
+          <div><h1>Market Events</h1><p>Weekly farmer market planning and sales</p></div>
+          <div><button class="btn primary">+ Create Event</button></div>
+        </div>
+        <div class="tabs"><div class="tab on">Upcoming</div><div class="tab">Open for orders</div><div class="tab">Completed</div></div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Event</th><th>Date</th><th>Location</th><th>Form Closes</th><th class="num">Orders</th><th class="num">Order Value</th><th>Status</th><th style="width:34px"></th></tr></thead>
+            <tbody>
+              <tr><td class="lnk" data-s="fm-detail">Sunday Market - Aundh</td><td>26 Jul 2026</td><td>Aundh, Pune</td><td>Fri, 8:00 PM</td><td class="num">34</td><td class="num">₹28,600</td><td><span class="badge b-ready">Form Open</span></td><td>⋮</td></tr>
+              <tr><td class="lnk" data-s="fm-detail">Saturday Market - Baner</td><td>25 Jul 2026</td><td>Baner, Pune</td><td>Thu, 8:00 PM</td><td class="num">21</td><td class="num">₹16,900</td><td><span class="badge b-ready">Form Open</span></td><td>⋮</td></tr>
+              <tr><td class="lnk" data-s="fm-detail">Wednesday Market - Kothrud</td><td>22 Jul 2026</td><td>Kothrud, Pune</td><td>Tue, 10:00 AM</td><td class="num">18</td><td class="num">₹12,400</td><td><span class="badge b-pack">Closed - Packing</span></td><td>⋮</td></tr>
+              <tr><td class="lnk" data-s="fm-detail">Sunday Market - Aundh</td><td>19 Jul 2026</td><td>Aundh, Pune</td><td>Fri, 8:00 PM</td><td class="num">41</td><td class="num">₹34,800</td><td><span class="badge b-close">Completed</span></td><td>⋮</td></tr>
+              <tr><td class="lnk" data-s="fm-detail">Saturday Market - Baner</td><td>18 Jul 2026</td><td>Baner, Pune</td><td>Thu, 8:00 PM</td><td class="num">29</td><td class="num">₹22,100</td><td><span class="badge b-close">Completed</span></td><td>⋮</td></tr>
+            </tbody>
+          </table>
+          <div class="pager"><span>Showing 1-5 of 64</span><div class="pages"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">2</div><div class="pg">›</div></div></div>
+        </div>
+      </section>
+
+      <!-- ============ FM DETAIL ============ -->
+      <section class="screen" id="fm-detail">
+        <div class="crumb">Home / Farmer Market / Sunday Market - Aundh</div>
+        <div class="page-head">
+          <div>
+            <h1>Sunday Market - Aundh &nbsp;<span class="badge b-ready" style="font-size:11px;vertical-align:middle">Form Open</span></h1>
+            <p>26 July 2026 · Aundh, Pune · Form closes Friday 8:00 PM</p>
+          </div>
+          <div><button class="btn">Copy form link</button> <button class="btn">Close form</button> <button class="btn navy">Generate pack list</button></div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi a"><div class="l">Orders received</div><div class="v">34</div><div class="d2">from 4 WhatsApp groups</div></div>
+          <div class="kpi b"><div class="l">Order value</div><div class="v">₹28,600</div><div class="d2">avg ₹841 / order</div></div>
+          <div class="kpi c"><div class="l">Items ordered</div><div class="v">96</div><div class="d2">across 14 products</div></div>
+          <div class="kpi e"><div class="l">Extra planned</div><div class="v">28</div><div class="d2">based on last month</div></div>
+        </div>
+
+        <div class="tabs"><div class="tab on">Allocation</div><div class="tab">Orders (34)</div><div class="tab">Sales &amp; Payment</div><div class="tab">Returns</div><div class="tab">Expenses</div></div>
+
+        <div class="note"><b>Extra crate:</b> quantities suggested from last month's sales for this market. During festival weeks, last year's data is used instead.</div>
+
+        <div class="card">
+          <div class="card-h">Product Allocation <span class="muted">Ordered + Extra = Total to carry</span></div>
+          <table>
+            <thead><tr>
+              <th>Product</th><th class="num">Available</th><th class="num">Ordered</th>
+              <th class="num">Extra</th><th class="num">Total to Carry</th>
+              <th class="num">Sold</th><th class="num">Returned</th><th>Form Status</th>
+            </tr></thead>
+            <tbody>
+              <tr><td>Organic Turmeric Powder 500g</td><td class="num">12</td><td class="num">8</td><td class="num"><div class="f-in filled" style="height:27px;width:52px;margin-left:auto">4</div></td><td class="num"><b>12</b></td><td class="num muted">—</td><td class="num muted">—</td><td><span class="badge b-pend">Cap reached</span></td></tr>
+              <tr><td>Wild Forest Honey 250g</td><td class="num">19</td><td class="num">11</td><td class="num"><div class="f-in filled" style="height:27px;width:52px;margin-left:auto">5</div></td><td class="num"><b>16</b></td><td class="num muted">—</td><td class="num muted">—</td><td><span class="badge b-ok">Open</span></td></tr>
+              <tr><td>Organic Jaggery Blocks 1kg</td><td class="num">64</td><td class="num">14</td><td class="num"><div class="f-in filled" style="height:27px;width:52px;margin-left:auto">8</div></td><td class="num"><b>22</b></td><td class="num muted">—</td><td class="num muted">—</td><td><span class="badge b-ok">Open</span></td></tr>
+              <tr><td>Indrayani Rice 5kg</td><td class="num">42</td><td class="num">9</td><td class="num"><div class="f-in filled" style="height:27px;width:52px;margin-left:auto">6</div></td><td class="num"><b>15</b></td><td class="num muted">—</td><td class="num muted">—</td><td><span class="badge b-ok">Open</span></td></tr>
+              <tr><td>A2 Cow Ghee 500ml</td><td class="num">27</td><td class="num">6</td><td class="num"><div class="f-in filled" style="height:27px;width:52px;margin-left:auto">5</div></td><td class="num"><b>11</b></td><td class="num muted">—</td><td class="num muted">—</td><td><span class="badge b-ok">Open</span></td></tr>
+            </tbody>
+          </table>
+          <div class="pager"><span>Showing 5 of 14 products</span><span class="lnk">Show all</span></div>
+        </div>
+      </section>
+
+      <!-- ============ PAYMENTS ============ -->
+      <section class="screen" id="payments">
+        <div class="crumb">Home / Payments</div>
+        <div class="page-head">
+          <div><h1>Payments</h1><p>Payment recording, verification and outstanding</p></div>
+          <div><button class="btn">Export</button> <button class="btn primary">+ Record Payment</button></div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi a"><div class="l">Received today</div><div class="v">₹18,450</div><div class="d2">12 payments</div></div>
+          <div class="kpi d"><div class="l">Pending</div><div class="v">₹32,150</div><div class="d2">9 customers</div></div>
+          <div class="kpi b"><div class="l">This month</div><div class="v">₹4,26,800</div><div class="d2">248 payments</div></div>
+          <div class="kpi c"><div class="l">Unverified</div><div class="v">3</div><div class="d2">awaiting bank check</div></div>
+        </div>
+
+        <div class="tabs"><div class="tab on">All</div><div class="tab">Pending <span class="muted">(9)</span></div><div class="tab">Unverified <span class="muted">(3)</span></div><div class="tab">Partial</div></div>
+        <div class="filters">
+          <div class="fld grow">Search customer or reference…</div>
+          <div class="fld">Mode <span class="caret">▼</span></div>
+          <div class="fld">Status <span class="caret">▼</span></div>
+          <div class="fld">Date range <span class="caret">▼</span></div>
+        </div>
+
+        <div class="card">
+          <table>
+            <thead><tr>
+              <th>Date</th><th>Order</th><th>Customer</th><th>Mode</th><th>Reference</th>
+              <th class="num">Invoice</th><th class="num">Received</th><th class="num">Balance</th><th>Status</th><th style="width:34px"></th>
+            </tr></thead>
+            <tbody>
+              <tr><td>30 Jun 2026</td><td class="lnk" data-s="order-detail">#6323</td><td>Pallavi Tembe</td><td>UPI</td><td>SS 30/06/26</td><td class="num">₹1,250</td><td class="num">₹1,250</td><td class="num">—</td><td><span class="badge b-paid">Verified</span></td><td>⋮</td></tr>
+              <tr><td>30 Jun 2026</td><td class="lnk" data-s="order-detail">#6322</td><td>Sunita Kale</td><td>UPI</td><td>SS 30/06/26</td><td class="num">₹2,400</td><td class="num">₹2,400</td><td class="num">—</td><td><span class="badge b-paid">Verified</span></td><td>⋮</td></tr>
+              <tr><td>29 Jun 2026</td><td class="lnk" data-s="order-detail">#6321</td><td>Rahul Deshmukh</td><td>Credit</td><td>—</td><td class="num">₹880</td><td class="num">₹0</td><td class="num" style="color:#B02020;font-weight:700">₹880</td><td><span class="badge b-pend">Pending</span></td><td>⋮</td></tr>
+              <tr><td>28 Jun 2026</td><td class="lnk" data-s="order-detail">#6318</td><td>Kavita Rane</td><td>Bank</td><td>NEFT 6307</td><td class="num">₹4,200</td><td class="num">₹0</td><td class="num" style="color:#B02020;font-weight:700">₹4,200</td><td><span class="badge b-pend">Pending</span></td><td>⋮</td></tr>
+              <tr><td>28 Jun 2026</td><td class="lnk" data-s="order-detail">#6317</td><td>Market - Aundh</td><td>Cash + UPI</td><td>Market 27/06</td><td class="num">₹28,600</td><td class="num">₹28,555</td><td class="num" style="color:#B02020;font-weight:700">₹45</td><td><span class="badge b-pack">Difference</span></td><td>⋮</td></tr>
+              <tr><td>27 Jun 2026</td><td class="lnk" data-s="order-detail">#6315</td><td>Suresh Jadhav</td><td>Bank</td><td>NEFT 6299</td><td class="num">₹5,800</td><td class="num">₹3,850</td><td class="num" style="color:#B02020;font-weight:700">₹1,950</td><td><span class="badge b-pack">Partial</span></td><td>⋮</td></tr>
+            </tbody>
+          </table>
+          <div class="pager"><span>Showing 1-6 of 248</span><div class="pages"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">2</div><div class="pg">›</div></div></div>
+        </div>
+      </section>
+
+      <!-- ============ PACKAGING ============ -->
+      <section class="screen" id="packaging">
+        <div class="crumb">Home / Packaging</div>
+        <div class="page-head">
+          <div><h1>Packaging Queue</h1><p>Orders ready to pack and in progress</p></div>
+          <div><button class="btn navy">Assign selected</button></div>
+        </div>
+        <div class="tabs"><div class="tab on">To Pack <span class="muted">(6)</span></div><div class="tab">In Progress <span class="muted">(2)</span></div><div class="tab">QC</div><div class="tab">Ready for Dispatch <span class="muted">(4)</span></div></div>
+        <div class="card">
+          <table>
+            <thead><tr>
+              <th style="width:34px"><input type="checkbox"></th>
+              <th>Order</th><th>Customer</th><th class="num">Items</th><th>Assigned To</th>
+              <th>Box</th><th class="num">Weight</th><th>QC</th><th>Status</th><th style="width:34px"></th>
+            </tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6322</td><td>Sunita Kale</td><td class="num">5</td><td>Sunil M.</td><td>Medium</td><td class="num">2.40 kg</td><td><span class="badge b-ok">Passed</span></td><td><span class="badge b-ready">Ready</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6324</td><td>Anjali Kulkarni</td><td class="num">3</td><td>Priya S.</td><td>Small</td><td class="num">1.10 kg</td><td><span class="badge b-pack">Pending</span></td><td><span class="badge b-pack">Packing</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6325</td><td>Vikram Shinde</td><td class="num">8</td><td class="muted">Unassigned</td><td class="muted">—</td><td class="num muted">—</td><td class="muted">—</td><td><span class="badge b-close">To Pack</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6326</td><td>Neha Bhosale</td><td class="num">2</td><td class="muted">Unassigned</td><td class="muted">—</td><td class="num muted">—</td><td class="muted">—</td><td><span class="badge b-close">To Pack</span></td><td>⋮</td></tr>
+              <tr><td><input type="checkbox"></td><td class="lnk" data-s="order-detail">#6327</td><td>Market - Kothrud</td><td class="num">18</td><td class="muted">Unassigned</td><td class="muted">—</td><td class="num muted">—</td><td class="muted">—</td><td><span class="badge b-close">To Pack</span></td><td>⋮</td></tr>
+            </tbody>
+          </table>
+          <div class="pager"><span>Showing 5 of 12</span><div class="pages"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">›</div></div></div>
+        </div>
+      </section>
+
+      <!-- ============ DISPATCH ============ -->
+      <section class="screen" id="dispatch">
+        <div class="crumb">Home / Dispatch</div>
+        <div class="page-head">
+          <div><h1>Dispatch</h1><p>Courier bookings, client pickups and delivery tracking</p></div>
+          <div><button class="btn">Upload courier sheet</button> <button class="btn primary">+ Book Dispatch</button></div>
+        </div>
+        <div class="tabs"><div class="tab on">Ready <span class="muted">(4)</span></div><div class="tab">Dispatched <span class="muted">(9)</span></div><div class="tab">Awaiting Pickup <span class="muted">(2)</span></div><div class="tab">Delivered</div><div class="tab">Failed</div></div>
+        <div class="note"><b>Weight cross-check:</b> upload the courier's mail/sheet next day - the system compares billed weight against the parcel weight recorded at packing.</div>
+        <div class="card">
+          <table>
+            <thead><tr>
+              <th>Order</th><th>Customer</th><th>Method</th><th>Courier</th><th>Tracking No.</th>
+              <th class="num">Packed Wt</th><th class="num">Courier Wt</th><th>Check</th><th>Status</th><th style="width:34px"></th>
+            </tr></thead>
+            <tbody>
+              <tr><td class="lnk" data-s="order-detail">#6323</td><td>Pallavi Tembe</td><td>Courier</td><td>Maruti Courier</td><td class="lnk">MRT-88421905</td><td class="num">1.85 kg</td><td class="num">1.85 kg</td><td><span class="badge b-ok">Matched</span></td><td><span class="badge b-disp">Dispatched</span></td><td>⋮</td></tr>
+              <tr><td class="lnk" data-s="order-detail">#6321</td><td>Rahul Deshmukh</td><td>Courier</td><td>Maruti Courier</td><td class="lnk">MRT-88421887</td><td class="num">0.95 kg</td><td class="num">1.20 kg</td><td><span class="badge b-pend">Mismatch</span></td><td><span class="badge b-disp">Dispatched</span></td><td>⋮</td></tr>
+              <tr><td class="lnk" data-s="order-detail">#6318</td><td>Kavita Rane</td><td>Pickup</td><td class="muted">—</td><td class="muted">—</td><td class="num">6.40 kg</td><td class="num muted">—</td><td class="muted">n/a</td><td><span class="badge b-ready">Ready - Pickup</span></td><td>⋮</td></tr>
+              <tr><td class="lnk" data-s="order-detail">#6322</td><td>Sunita Kale</td><td>Courier</td><td class="muted">Not booked</td><td class="muted">—</td><td class="num">2.40 kg</td><td class="num muted">—</td><td class="muted">—</td><td><span class="badge b-pack">Ready</span></td><td>⋮</td></tr>
+            </tbody>
+          </table>
+          <div class="pager"><span>Showing 4 of 15</span><div class="pages"><div class="pg">‹</div><div class="pg on">1</div><div class="pg">›</div></div></div>
+        </div>
+      </section>
+
+      <!-- ============ REPORTS ============ -->
+      <section class="screen" id="reports">
+        <div class="crumb">Home / Reports</div>
+        <div class="page-head">
+          <div><h1>Reports</h1><p>Standard reports · export to Excel or PDF</p></div>
+          <div><button class="btn">Schedule report</button></div>
+        </div>
+        <div class="filters">
+          <div class="fld">Period <span class="caret">▼</span></div>
+          <div class="fld">Channel <span class="caret">▼</span></div>
+          <div class="fld">Product <span class="caret">▼</span></div>
+          <div class="fld">Customer <span class="caret">▼</span></div>
+          <div class="fld" style="border-color:var(--navy);color:var(--navy);font-weight:600">Apply</div>
+        </div>
+        <div class="cols2" style="gap:14px">
+          <div class="card"><div class="card-h">Sales Reports</div><div class="card-b" style="padding:0">
+            <table><tbody>
+              <tr><td><span class="lnk">Daily Sales Summary</span><div class="muted">Sales by day, channel and value</div></td><td class="num muted">Daily</td></tr>
+              <tr><td><span class="lnk">Monthly Sales Report</span><div class="muted">Month-wise revenue and order count</div></td><td class="num muted">Monthly</td></tr>
+              <tr><td><span class="lnk">Top Selling Products</span><div class="muted">Ranked by quantity and value</div></td><td class="num muted">Any</td></tr>
+              <tr><td><span class="lnk">Customer-wise Sales</span><div class="muted">Sales grouped by customer</div></td><td class="num muted">Any</td></tr>
+            </tbody></table>
+          </div></div>
+          <div class="card"><div class="card-h">Inventory Reports</div><div class="card-b" style="padding:0">
+            <table><tbody>
+              <tr><td><span class="lnk">Stock Summary</span><div class="muted">On hand, reserved, available</div></td><td class="num muted">Daily</td></tr>
+              <tr><td><span class="lnk">Stock Ledger</span><div class="muted">All stock movements with reference</div></td><td class="num muted">Any</td></tr>
+              <tr><td><span class="lnk">Low Stock &amp; Reorder</span><div class="muted">Items at or below reorder level</div></td><td class="num muted">Daily</td></tr>
+              <tr><td><span class="lnk">Expiry Report</span><div class="muted">Batches expiring in 30 / 60 / 90 days</div></td><td class="num muted">Weekly</td></tr>
+            </tbody></table>
+          </div></div>
+          <div class="card"><div class="card-h">Payment Reports</div><div class="card-b" style="padding:0">
+            <table><tbody>
+              <tr><td><span class="lnk">Pending Payments</span><div class="muted">Outstanding by customer and age</div></td><td class="num muted">Daily</td></tr>
+              <tr><td><span class="lnk">Payment Register</span><div class="muted">All payments by mode and date</div></td><td class="num muted">Any</td></tr>
+              <tr><td><span class="lnk">GST Summary</span><div class="muted">Taxable value and GST by rate</div></td><td class="num muted">Monthly</td></tr>
+            </tbody></table>
+          </div></div>
+          <div class="card"><div class="card-h">Farmer Market Reports</div><div class="card-b" style="padding:0">
+            <table><tbody>
+              <tr><td><span class="lnk">Market Sales Report</span><div class="muted">Per event: ordered, sold, returned</div></td><td class="num muted">Per event</td></tr>
+              <tr><td><span class="lnk">Extra Stock Performance</span><div class="muted">Extra carried vs extra sold</div></td><td class="num muted">Per event</td></tr>
+              <tr><td><span class="lnk">Market Profitability</span><div class="muted">Sales less expenses per event</div></td><td class="num muted">Per event</td></tr>
+            </tbody></table>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- ============ USERS ============ -->
+      <section class="screen" id="users">
+        <div class="crumb">Home / Users &amp; Roles</div>
+        <div class="page-head">
+          <div><h1>Users &amp; Roles</h1><p>Access control across 8 roles</p></div>
+          <div><button class="btn">Manage roles</button> <button class="btn primary">+ Add User</button></div>
+        </div>
+        <div class="tabs"><div class="tab on">Users</div><div class="tab">Roles</div><div class="tab">Permission Matrix</div></div>
+        <div class="card" style="margin-bottom:16px">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last active</th><th>Status</th><th style="width:34px"></th></tr></thead>
+            <tbody>
+              <tr><td class="lnk">Bhini Naturals</td><td>owner@bhininaturals.in</td><td>Super Admin</td><td>Now</td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+              <tr><td class="lnk">Sunil More</td><td>sunil@bhininaturals.in</td><td>Packaging Staff</td><td>2 hours ago</td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+              <tr><td class="lnk">Priya Sathe</td><td>priya@bhininaturals.in</td><td>Sales Executive</td><td>Yesterday</td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+              <tr><td class="lnk">Ramesh Kadam</td><td>accounts@bhininaturals.in</td><td>Accounts</td><td>3 hours ago</td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+              <tr><td class="lnk">Deepak Rane</td><td>deepak@bhininaturals.in</td><td>Inventory Manager</td><td>1 hour ago</td><td><span class="badge b-ok">Active</span></td><td>⋮</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-h">Permission Matrix <span class="muted">Full · View · None</span></div>
+          <table>
+            <thead><tr><th>Module</th><th>Super Admin</th><th>Inventory Mgr</th><th>Sales Exec</th><th>Accounts</th><th>Packaging</th><th>Dispatch</th><th>Management</th></tr></thead>
+            <tbody>
+              <tr><td><b>Inventory</b></td><td>Full</td><td>Full</td><td>View</td><td>View</td><td>View</td><td>None</td><td>View</td></tr>
+              <tr><td><b>Orders</b></td><td>Full</td><td>View</td><td>Full</td><td>View</td><td>View</td><td>View</td><td>View</td></tr>
+              <tr><td><b>Payments</b></td><td>Full</td><td>None</td><td>View</td><td>Full</td><td>None</td><td>None</td><td>View</td></tr>
+              <tr><td><b>Packaging</b></td><td>Full</td><td>View</td><td>View</td><td>None</td><td>Full</td><td>View</td><td>View</td></tr>
+              <tr><td><b>Dispatch</b></td><td>Full</td><td>None</td><td>View</td><td>None</td><td>View</td><td>Full</td><td>View</td></tr>
+              <tr><td><b>Reports</b></td><td>Full</td><td>View</td><td>View</td><td>Full</td><td>None</td><td>None</td><td>Full</td></tr>
+              <tr><td><b>Settings</b></td><td>Full</td><td>None</td><td>None</td><td>None</td><td>None</td><td>None</td><td>None</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section class="screen" id="settings">
+        <div class="crumb">Home / Settings</div>
+        <div class="page-head">
+          <div><h1>Settings</h1><p>Company, tax, numbering and notification preferences</p></div>
+          <div><button class="btn primary">Save changes</button></div>
+        </div>
+        <div class="tabs"><div class="tab on">Company</div><div class="tab">Tax &amp; GST</div><div class="tab">Numbering</div><div class="tab">Notifications</div><div class="tab">Data &amp; Backup</div></div>
+        <div class="cols2">
+          <div class="card"><div class="card-b">
+            <div class="sec-t">Company Details</div>
+            <div class="f-row"><label class="f-lbl">Company name <span class="req">*</span></label><div class="f-in filled">Bhini Naturals</div></div>
+            <div class="f-row"><label class="f-lbl">GSTIN</label><div class="f-in filled">27XXXXX1234X1ZX</div></div>
+            <div class="f-row"><label class="f-lbl">Address</label><div class="f-in f-ta filled">Pune, Maharashtra</div></div>
+            <div class="grid2">
+              <div class="f-row"><label class="f-lbl">Phone</label><div class="f-in filled">+91 20 XXXX XXXX</div></div>
+              <div class="f-row"><label class="f-lbl">Email</label><div class="f-in filled">hello@bhininaturals.in</div></div>
+            </div>
+          </div></div>
+          <div class="card"><div class="card-b">
+            <div class="sec-t">Defaults</div>
+            <div class="f-row"><label class="f-lbl">Default GST rate</label><div class="f-in filled">5% <span class="caret">▼</span></div></div>
+            <div class="f-row"><label class="f-lbl">Invoice prefix</label><div class="f-in filled">BN/2026/</div><div class="f-hint">Next invoice: BN/2026/0249</div></div>
+            <div class="f-row"><label class="f-lbl">Low stock alert</label><div class="f-in filled">At reorder level <span class="caret">▼</span></div></div>
+            <div class="f-row"><label class="f-lbl">Expiry alert</label><div class="f-in filled">30 days before <span class="caret">▼</span></div></div>
+            <div class="f-row"><label class="f-lbl">Financial year start</label><div class="f-in filled">1 April <span class="caret">▼</span></div></div>
+          </div></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const nav = document.querySelectorAll('.nav a');
+  function show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
+    nav.forEach(a=>a.classList.toggle('active', a.dataset.s===id));
+    document.querySelector('.content').scrollTo(0,0);
+    window.scrollTo(0,0);
+  }
+  document.addEventListener('click', e=>{
+    const t = e.target.closest('[data-s]');
+    if(t){ show(t.dataset.s); }
+    const tab = e.target.closest('.tab');
+    if(tab){
+      tab.parentElement.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+      tab.classList.add('on');
+    }
+    const pg = e.target.closest('.pg');
+    if(pg && !isNaN(parseInt(pg.textContent))){
+      pg.parentElement.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+      pg.classList.add('on');
+    }
+  });
+</script>-
+</body>
+</html>

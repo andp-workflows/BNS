@@ -1,0 +1,7 @@
+﻿M1 PASS 01-mobile-login.png (390x844, full page) — login; horizontal overflow 0px; controls cut off: none
+M2 PASS 02-mobile-market-walk-in.png (390x844, full page) — market day details with the walk-in panel (Staff); horizontal overflow 0px; controls cut off: none
+M3 PASS 03-mobile-stock-movements.png (390x844, full page) — stock movement form + history (Staff); horizontal overflow 0px; controls cut off: none
+M4 PASS 04-mobile-order-form.png (390x844, full page) — create order form (Staff); horizontal overflow 0px; controls cut off: none
+M5 PASS 05-mobile-payments-collect.png (390x844, full page) — Dues tab with the collect form open (Staff); horizontal overflow 0px; controls cut off: none
+M6 PASS 06-mobile-batch-pack.png (390x844, full page) — bulk batch page with the Pack now form (Staff); horizontal overflow 0px; controls cut off: none
+EXIT 0

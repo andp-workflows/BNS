@@ -1,0 +1,3 @@
+OPS screen sweep after TASK-17: 120 views (baseline 120)
+With a problem now: 0 (baseline 0); console messages are only the expected 401s (K1)
+Views that differ from the TASK-15 baseline: 0

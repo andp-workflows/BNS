@@ -1,0 +1,18 @@
+﻿total advisories: {"info":0,"low":4,"moderate":15,"high":31,"critical":6}
+next | critical 5, moderate 4, low 1, high 2 | patched >=16.3.3 ; >=16.3.6 ; >=16.3.8 ; >=16.4.1 ; >=16.4.5 | via apps__web>next
+proxy-addr | critical 1 | patched >=2.0.8 | via apps__api>@nestjs/core>@nestjs/platform-express ; apps__api>@nestjs/platform-express>express ; apps__api>@nestjs/swagger>@nestjs/core
+body-parser | high 1 | patched >=2.4.0 | via apps__api>@nestjs/core>@nestjs/platform-express ; apps__api>@nestjs/platform-express>express ; apps__api>@nestjs/swagger>@nestjs/core
+brace-expansion | high 8, moderate 2 | patched >=1.1.17 ; >=2.1.3 ; >=2.1.4 ; >=1.1.18 ; >=1.1.21 ; >=2.1.7 ; >=1.1.20 ; >=2.1.6 ; >=1.1.19 ; >=2.1.5 | via apps__api>exceljs>archiver ; apps__api>exceljs>unzipper
+compression | high 1 | patched >=1.8.2 | via apps__api>compression
+deepmerge-ts | high 1 | patched >=8.0.0 | via apps__api>@prisma/client>prisma
+effect | high 1 | patched >=3.20.0 | via apps__api>@prisma/client>prisma
+follow-redirects | high 3 | patched >=1.16.1 ; >=1.16.2 | via apps__web>axios>follow-redirects
+joi | low 2, moderate 1, high 2 | patched >=18.2.5 ; >=18.2.4 ; >=18.2.9 ; >=18.2.6 ; >=18.3.1 | via apps__api>joi
+js-yaml | high 1, moderate 1 | patched >=5.2.2 ; >=5.4.1 | via apps__api>@nestjs/swagger>js-yaml
+multer | high 4, low 1, moderate 1 | patched >=2.3.0 ;  ; >=2.4.0 ; >=2.5.0 | via apps__api>@nestjs/core>@nestjs/platform-express ; apps__api>@nestjs/platform-express>multer ; apps__api>@nestjs/swagger>@nestjs/core
+nanoid | high 1 | patched >=3.3.18 | via apps__web>next>postcss
+postcss | moderate 2, high 2 | patched >=8.5.10 ; >=8.5.12 ; >=8.5.23 ; >=8.5.18 | via apps__web>next>postcss
+sharp | high 3 | patched >=0.35.0 ; >=0.35.4 ; >=0.35.5 | via apps__web>next>sharp
+source-map-js | high 1 | patched >=1.2.2 | via apps__web>next>postcss
+qs | moderate 3 | patched >=6.15.4 ; >=6.16.0 ; >=6.16.1 | via apps__api>@nestjs/core>@nestjs/platform-express ; apps__api>@nestjs/platform-express>express ; apps__api>@nestjs/swagger>@nestjs/core
+uuid | moderate 1 | patched >=11.1.1 | via apps__api>exceljs>uuid

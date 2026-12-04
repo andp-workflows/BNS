@@ -1,0 +1,17 @@
+﻿settings 200
+invoice 2 201
+E-PRINT-market-day PASS market-day 200: mark true, h3 rule 2px sand-500 true, thead sand-100 true, other fills 0, all text ink true
+E-PRINT-packing PASS packing 200: mark true, h3 rule 2px sand-500 true, thead sand-100 true, other fills 0, all text ink true
+E-PRINT-day-close PASS day-close 200: mark true, h3 rule 2px sand-500 true, thead sand-100 true, other fills 0, all text ink true
+E-PRINT-daily-summary PASS daily-summary 200: mark true, h3 rule 2px sand-500 true, thead sand-100 true, other fills 0, all text ink true
+E-PDF-1 PASS invoice-1.pdf 200, 1 page(s), 4367 bytes; text has 10/10 expected lines; no ₹ glyph: true
+E-PDF-2 PASS invoice-2.pdf 200, 1 page(s), 4439 bytes; text has 10/10 expected lines; no ₹ glyph: true
+E-BW ink text on white PASS #1f1d1a on #ffffff in grey: 16.81:1 (need ≥ 7)
+E-BW ink text on sand-100 table header PASS #1f1d1a on #f3e8d3 in grey: 13.83:1 (need ≥ 7)
+E-BW leaf-700 mark on white PASS #4e5e3e on #ffffff in grey: 7.39:1 (need ≥ 3)
+E-BW sand-500 heading rule on white PASS #b88a4a on #ffffff in grey: 3.17:1 (need ≥ 2)
+E-BW grey-300 cell lines on white PASS #b5b5b5 on #ffffff in grey: 2.05:1 (need ≥ 1.5)
+E-BW sand-100 header fill vs white (visible band) PASS #f3e8d3 on #ffffff in grey: 1.22:1 (need ≥ 1.1)
+E-MARK PASS API mark path = packages/ui mark path: true (4933 chars)
+E-PALETTE PASS colours in the two services: #1f1d1a, #b88a4a, #f3e8d3, #4e5e3e, #b5b5b5, #ffffff; off-palette: none
+EXIT 0

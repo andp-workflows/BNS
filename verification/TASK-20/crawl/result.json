@@ -1,0 +1,7903 @@
+{
+ "visits": [
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/login",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/login",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/login",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/login",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/shop",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/orders",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/shop",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/orders",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/orders",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/orders",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=lips",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=lips",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/customers",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/customers",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=face-body",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=face-body",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/market-events",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=hair-dye",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=hair-dye",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/market-events",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/market-events",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/market-events",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/payments",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=hair-care",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/payments",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/payments",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/payments",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=hair-care",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/products",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 1
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=bamboo",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/products",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 1
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/products",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 1
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/products",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 1
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=bamboo",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=henna",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=henna",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/batches",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/batches",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?wish=1",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?wish=1",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/stock",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/stock",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock-movements",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock-movements",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/stock-movements",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/stock-movements",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 5
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?stock=1&sort=low",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?stock=1&sort=low",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock/import",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock/import",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/stock/import",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/stock/import",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/charcoal",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/charcoal",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/packaging",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 3
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/packaging",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 3
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/packaging",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 3
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/packaging",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 3
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/coconut-delight",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/coconut-delight",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/dispatch",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/dispatch",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/haldi-chandan",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/invoices",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/dispatch",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/dispatch",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/haldi-chandan",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/invoices",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/minty-salt-bar",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/reports",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/invoices",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/invoices",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 4
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/activity",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/neem-oatmilk",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/reports",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/activity",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/neem-oatmilk",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/activity/summary",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/papaya-ricemilk",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/activity",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/activity/summary",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/activity",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/papaya-ricemilk",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/users",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/activity/summary",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/users",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/lip-balm-guava",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/activity/summary",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/lip-balm-guava",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/settings",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 3
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/settings",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 3
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/lip-balm-rose",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/users",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/users",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/lip-balm-rose",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/settings",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 3
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/lipstick-nude",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/settings",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 3
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/lipstick-nude",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/lipstick-rosewood",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 2
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/lipstick-rosewood",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/face-body-lotion",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/face-body-lotion",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/rose-water",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/rose-water",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/indigo",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/indigo",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/conditioner-bar",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/conditioner-bar",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-pack-powder",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-pack-powder",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/bamboo-toothbrush",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/bamboo-toothbrush",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/kids-bamboo-toothbrush",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/kids-bamboo-toothbrush",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/natural-loofah",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/natural-loofah",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/checkout",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/checkout",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/account",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/account",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/staff/login",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/staff/login",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/about",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/about",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/contact",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/contact",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/policies/shipping",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/policies/shipping",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/policies/privacy",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/policies/privacy",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/policies/terms",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/policies/terms",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/policies/refund",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/policies/refund",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/policies/faqs",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/policies/faqs",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/policies/testimonials",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/policies/testimonials",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/pay/ab79311f-e061-4c88-8712-9fc14e887f63",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/pay/15a9d5b1-e577-4952-8912-615e14c81403",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/order/ab79311f-e061-4c88-8712-9fc14e887f63",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/order/15a9d5b1-e577-4952-8912-615e14c81403",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/account",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/account",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/checkout",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/checkout",
+   "status": 200,
+   "over": 0,
+   "cons": 0,
+   "k1": 0
+  }
+ ],
+ "clicks": [
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "All",
+   "res": "already on"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "All",
+   "res": "already on"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Soaps",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Soaps",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Hair Care",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Hair Care",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Hair Dye",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Hair Dye",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Lips",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Lips",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Face & Body",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Face & Body",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Bamboo",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Bamboo",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nCoconut Delight\nCD-2610\n₹150\n80 g · 6 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nCoconut Delight\nCD-2610\n₹150\n80 g · 6 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHaldi Chandan\nHC-2609\n₹115\n80 g · 14 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nHaldi Chandan\nHC-2609\n₹115\n80 g · 14 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nNeem Oatmilk\nNO-2611\n₹150\n80 g · 9 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nNeem Oatmilk\nNO-2611\n₹150\n80 g · 9 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHair Oil\nHO-2611\n₹235\n90 g · 5 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nHair Oil\nHO-2611\n₹235\n90 g · 5 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHair Pack Powder\nHP-2608\n₹145\n50 g · 7 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nHair Pack Powder\nHP-2608\n₹145\n50 g · 7 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHenna with herbs\nHN-2607\n₹360\n100 g · 5 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nHenna with herbs\nHN-2607\n₹360\n100 g · 5 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nLip Balm – Rose\nLB-2612\n₹130\nstick · 15 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nLip Balm – Rose\nLB-2612\n₹130\nstick · 15 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nLipstick – Nude\nLS-2610\n₹300\nstick · 4 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nLipstick – Nude\nLS-2610\n₹300\nstick · 4 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nFace & Body Lotion\nFL-2609\n₹150\n50 g · 7 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nFace & Body Lotion\nFL-2609\n₹150\n50 g · 7 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nBamboo Toothbrush\nBT-2601\n₹70\npiece · 20 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nBamboo Toothbrush\nBT-2601\n₹70\npiece · 20 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nNatural Loofah\nLF-2601\n₹65\npiece · 10 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nNatural Loofah\nLF-2601\n₹65\npiece · 10 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "All",
+   "res": "already on"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "All",
+   "res": "already on"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/",
+   "name": "Work summary CSV",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/",
+   "name": "Work summary CSV",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Soaps",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Soaps",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/orders",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/orders",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/",
+   "name": "Inventory CSV",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/",
+   "name": "Inventory CSV",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Hair Care",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Hair Care",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/orders",
+   "name": "+ Add Item",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/orders",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/",
+   "name": "Payments CSV",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/",
+   "name": "Payments CSV",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Hair Dye",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Hair Dye",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/orders",
+   "name": "+ Add Item",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/orders",
+   "name": "Create Order",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/",
+   "name": "Latest market sheet CSV",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Lips",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/",
+   "name": "Latest market sheet CSV",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Lips",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/orders",
+   "name": "Create Order",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/orders",
+   "name": "Apply",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/",
+   "name": "Latest day-close CSV",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Face & Body",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/",
+   "name": "Latest day-close CSV",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Face & Body",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/orders",
+   "name": "Apply",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/orders",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Bamboo",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Bamboo",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/orders",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nCoconut Delight\nCD-2610\n₹150\n80 g · 6 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/orders",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nCoconut Delight\nCD-2610\n₹150\n80 g · 6 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/customers",
+   "name": "Add customer",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/orders",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/orders",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nHaldi Chandan\nHC-2609\n₹115\n80 g · 14 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/orders",
+   "name": "+ Add Item",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHaldi Chandan\nHC-2609\n₹115\n80 g · 14 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/orders",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nNeem Oatmilk\nNO-2611\n₹150\n80 g · 9 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nNeem Oatmilk\nNO-2611\n₹150\n80 g · 9 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/orders",
+   "name": "Create Order",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/orders",
+   "name": "+ Add Item",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nHair Oil\nHO-2611\n₹235\n90 g · 5 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHair Oil\nHO-2611\n₹235\n90 g · 5 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Orders (2)",
+   "res": "already on"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/orders",
+   "name": "Apply",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers",
+   "name": "Add customer",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/orders",
+   "name": "Create Order",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Market purchases (0)",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nHair Pack Powder\nHP-2608\n₹145\n50 g · 7 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHair Pack Powder\nHP-2608\n₹145\n50 g · 7 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/orders",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/orders",
+   "name": "Apply",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Gifts & samples (0)",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nHenna with herbs\nHN-2607\n₹360\n100 g · 5 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHenna with herbs\nHN-2607\n₹360\n100 g · 5 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/orders",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Historical (0)",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nLip Balm – Rose\nLB-2612\n₹130\nstick · 15 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/orders",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nLip Balm – Rose\nLB-2612\n₹130\nstick · 15 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nLipstick – Nude\nLS-2610\n₹300\nstick · 4 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/orders",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/customers",
+   "name": "Add customer",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/market-events",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nLipstick – Nude\nLS-2610\n₹300\nstick · 4 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/orders",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Orders (2)",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nFace & Body Lotion\nFL-2609\n₹150\n50 g · 7 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/market-events",
+   "name": "Create Market Day",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nFace & Body Lotion\nFL-2609\n₹150\n50 g · 7 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nBamboo Toothbrush\nBT-2601\n₹70\npiece · 19 at stall\n1\nin t",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Market purchases (0)",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/market-events",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nBamboo Toothbrush\nBT-2601\n₹70\npiece · 19 at stall\n1\nin t",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Orders (2)",
+   "res": "already on"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Add\nNatural Loofah\nLF-2601\n₹65\npiece · 10 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Gifts & samples (0)",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Market purchases (0)",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nNatural Loofah\nLF-2601\n₹65\npiece · 10 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers",
+   "name": "Add customer",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Historical (0)",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Clear sale",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/payments",
+   "name": "Payments",
+   "res": "already on"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Gifts & samples (0)",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Clear",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/payments",
+   "name": "Dues",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "1 item\nCharge ₹70",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Historical (0)",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove one Bamboo Toothbrush piece",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/payments",
+   "name": "Create Payment",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Charge ₹70",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/payments",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/market-events",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "← Edit items",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/market-events",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/payments",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/market-events",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Cash",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/market-events",
+   "name": "Create Market Day",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "All",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Save Charcoal to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Orders (2)",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Soaps",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Save Charcoal to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/payments",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/market-events",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/market-events",
+   "name": "Create Market Day",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "UPI QR",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove Charcoal from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Market purchases (0)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove Charcoal from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Hair Care",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/market-events",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Card (HDFC machine)",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Gifts & samples (0)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Add Charcoal 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Hair Dye",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Add Charcoal 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/payments",
+   "name": "Payments",
+   "res": "already on"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/market-events",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/payments",
+   "name": "Dues",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 390,
+   "route": "/",
+   "name": "Pay later (pending)",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "Historical (0)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove one Charcoal",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/batches",
+   "name": "Manufacturing",
+   "res": "already on"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Lips",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove one Charcoal",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/batches",
+   "name": "Stock lots",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/payments",
+   "name": "Create Payment",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/customers/b686fba9-8cc3-489c-938f-d7d3330d5f75",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/payments",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Save Lip Balm – Guava to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Face & Body",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Save Lip Balm – Guava to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/batches",
+   "name": "All",
+   "res": "already on"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/payments",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/batches",
+   "name": "Open (unpacked left)",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/payments",
+   "name": "Payments",
+   "res": "already on"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Bamboo",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove Lip Balm – Guava from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/payments",
+   "name": "Dues",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove Lip Balm – Guava from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/market-events",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/payments",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/batches",
+   "name": "New bulk batch",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nCoconut Delight\nCD-2610\n₹150\n80 g · 6 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/payments",
+   "name": "Create Payment",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Add Lip Balm – Guava stick to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/market-events",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Add Lip Balm – Guava stick to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/payments",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHaldi Chandan\nHC-2609\n₹115\n80 g · 14 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/payments",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove one Lip Balm – Guava",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/market-events",
+   "name": "Create Market Day",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "Add",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove one Lip Balm – Guava",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nNeem Oatmilk\nNO-2611\n₹150\n80 g · 9 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/payments",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/products",
+   "name": "Add product",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Save Face & Body Lotion to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/market-events",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "+ Add size",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Save Face & Body Lotion to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHair Oil\nHO-2611\n₹235\n90 g · 5 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/payments",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove Face & Body Lotion from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/market-events",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/products",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove Face & Body Lotion from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHair Pack Powder\nHP-2608\n₹145\n50 g · 7 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/payments",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/stock",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Add Face & Body Lotion 25 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Add Face & Body Lotion 25 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nHenna with herbs\nHN-2607\n₹360\n100 g · 5 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/payments",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/stock",
+   "name": "All (33)",
+   "res": "already on"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/batches",
+   "name": "Manufacturing",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove one Face & Body Lotion",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/stock",
+   "name": "Expired (0)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove one Face & Body Lotion",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/batches",
+   "name": "Stock lots",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/products",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nLip Balm – Rose\nLB-2612\n₹130\nstick · 15 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/payments",
+   "name": "Payments",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Save Henna with herbs to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/payments",
+   "name": "Dues",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/stock",
+   "name": "Expiring in 30 days (0)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Save Henna with herbs to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/batches",
+   "name": "All",
+   "res": "already on"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/products",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nLipstick – Nude\nLS-2610\n₹300\nstick · 4 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/batches",
+   "name": "Open (unpacked left)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove Henna with herbs from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/payments",
+   "name": "Create Payment",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove Henna with herbs from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nFace & Body Lotion\nFL-2609\n₹150\n50 g · 7 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/batches",
+   "name": "New bulk batch",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/stock-movements",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Add Henna with herbs 25 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/payments",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Add Henna with herbs 25 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nBamboo Toothbrush\nBT-2601\n₹70\npiece · 17 at stall\n1\nin t",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/stock-movements",
+   "name": "Record Movement",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/payments",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove one Henna with herbs",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches",
+   "name": "Manufacturing",
+   "res": "already on"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "Record wastage",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove one Henna with herbs",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches",
+   "name": "Stock lots",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Add\nNatural Loofah\nLF-2601\n₹65\npiece · 10 at stall",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/payments",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Save Conditioner Bar to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "Add",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Save Conditioner Bar to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches",
+   "name": "All",
+   "res": "already on"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "← Edit items",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches",
+   "name": "Open (unpacked left)",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/payments",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/packaging",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove Conditioner Bar from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "+ Add size",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove Conditioner Bar from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Cash",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches",
+   "name": "New bulk batch",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/packaging",
+   "name": "Create Packaging",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Add Conditioner Bar 20 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Add Conditioner Bar 20 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "UPI QR",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/products",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/packaging",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/stock",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove one Conditioner Bar",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove one Conditioner Bar",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Card (HDFC machine)",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/products",
+   "name": "Add product",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/stock",
+   "name": "All (33)",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Save Bamboo Toothbrush to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Save Bamboo Toothbrush to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/stock",
+   "name": "Expired (0)",
+   "res": "ok"
+  },
+  {
+   "who": "billing",
+   "w": 1440,
+   "route": "/",
+   "name": "Pay later (pending)",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/dispatch",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/products",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove Bamboo Toothbrush from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "Add",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove Bamboo Toothbrush from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/stock",
+   "name": "Expiring in 30 days (0)",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/dispatch",
+   "name": "+ Create Dispatch",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/products",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "+ Add size",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Add Bamboo Toothbrush piece to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Add Bamboo Toothbrush piece to bag",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/dispatch",
+   "name": "View / Update",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/stock-movements",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove one Bamboo Toothbrush",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove one Bamboo Toothbrush",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/stock-movements",
+   "name": "Record Movement",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Save Coconut Delight to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/invoices",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Save Coconut Delight to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches",
+   "name": "Manufacturing",
+   "res": "already on"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches",
+   "name": "Stock lots",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove Coconut Delight from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/invoices",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove Coconut Delight from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches",
+   "name": "All",
+   "res": "already on"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/stock/import",
+   "name": "Download template",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches",
+   "name": "Open (unpacked left)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Add Coconut Delight 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 1440,
+   "route": "/invoices",
+   "name": "PDF",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Add Coconut Delight 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock",
+   "name": "All (33)",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches",
+   "name": "New bulk batch",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove one Coconut Delight",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove one Coconut Delight",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/packaging",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock",
+   "name": "Expired (0)",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Save Lip Balm – Rose to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Save Lip Balm – Rose to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/packaging",
+   "name": "Create Packaging",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock",
+   "name": "Expiring in 30 days (0)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove Lip Balm – Rose from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove Lip Balm – Rose from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/packaging",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Add Lip Balm – Rose stick to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Add Lip Balm – Rose stick to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "Record wastage",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/",
+   "name": "Remove one Lip Balm – Rose",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock-movements",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/dispatch",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "Add",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/",
+   "name": "Remove one Lip Balm – Rose",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock-movements",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/dispatch",
+   "name": "+ Create Dispatch",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "+ Add size",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock-movements",
+   "name": "Record Movement",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/dispatch",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock-movements",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "All",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/dispatch",
+   "name": "View / Update",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "All",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Soaps",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/invoices",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock/import",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Soaps",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Hair Care",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/stock/import",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/invoices",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Hair Care",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock",
+   "name": "All (33)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Hair Dye",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/invoices",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Hair Dye",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/packaging",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock",
+   "name": "Expired (0)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Lips",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/invoices",
+   "name": "PDF",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Lips",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/packaging",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock",
+   "name": "Expiring in 30 days (0)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Face & Body",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/packaging",
+   "name": "Create Packaging",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Face & Body",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Bamboo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Daily Business Summary\n\nOne day (IST): orders by source, pac",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/packaging",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Bamboo",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Filter · 0",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Stock Attention\n\nExpired batches with stock, expiring within",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/packaging",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock-movements",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Clear all",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Sort: Featured",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock-movements",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Sales by Product\n\nUnits by source (orders from packing, mark",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/dispatch",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Save Charcoal to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "20 g",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock-movements",
+   "name": "Record Movement",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Customer Order History\n\nPer customer: orders and value, coll",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/dispatch",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove Charcoal from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "piece",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock-movements",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Orders, All Sources\n\nDirect, website and farmers market pre-",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/dispatch",
+   "name": "+ Create Dispatch",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Add Charcoal 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "stick",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Products Report\n\nView all products and their current configu",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock/import",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/dispatch",
+   "name": "View / Update",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove one Charcoal",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Save Charcoal to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Stock Report\n\nView current inventory and batch stock informa",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/dispatch",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock/import",
+   "name": "Download template",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Save Coconut Delight to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove Charcoal from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Inventory Movements\n\nTrack stock IN, OUT, RETURN, DAMAGE and",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/stock/import",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove Coconut Delight from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/invoices",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Add Charcoal 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Orders Report\n\nView direct and website order information.\n\nV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Add Coconut Delight 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/invoices",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove one Charcoal",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/packaging",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Payments Report\n\nView recorded customer payments.\n\nView",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove one Coconut Delight",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/invoices",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/packaging",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Save Coconut Delight to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Pending Payments\n\nOpen dues on orders and market sales (one ",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Save Haldi Chandan to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/invoices",
+   "name": "PDF",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/packaging",
+   "name": "Create Packaging",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Invoices Report\n\nView generated invoices and invoice details",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove Coconut Delight from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/invoices",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove Haldi Chandan from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/packaging",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Website Orders\n\nOrders placed through the website.\n\nView",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Add Coconut Delight 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Add Haldi Chandan 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/packaging",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Gift / Sample / Damage / Return\n\nSpecial stock movements, wi",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/reports",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove one Coconut Delight",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove one Haldi Chandan",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/reports",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Employee Activity\n\nStock activity rows per employee. Summary",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Save Haldi Chandan to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/dispatch",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Save Minty Salt Bar to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Sales Report\n\nView sales across direct, website and farmer m",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove Haldi Chandan from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/dispatch",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/activity",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove Minty Salt Bar from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Market Day Print",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/dispatch",
+   "name": "+ Create Dispatch",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Add Haldi Chandan 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/activity",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Save Neem Oatmilk to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Packing Print",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/dispatch",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove one Haldi Chandan",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove Neem Oatmilk from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/activity/summary",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Day Close Print",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/dispatch",
+   "name": "View / Update",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Save Minty Salt Bar to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Add Neem Oatmilk 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/activity/summary",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Market Day Sheet CSV",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/dispatch",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove Minty Salt Bar from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove one Neem Oatmilk",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Print",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/users",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Save Neem Oatmilk to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Save Papaya Ricemilk to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/invoices",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/users",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove Neem Oatmilk from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/invoices",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove Papaya Ricemilk from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/invoices",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Add Neem Oatmilk 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/settings",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Add Papaya Ricemilk 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/settings",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/invoices",
+   "name": "View",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/activity",
+   "name": "Next",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove one Papaya Ricemilk",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove one Neem Oatmilk",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/invoices",
+   "name": "PDF",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Save Lip Balm – Guava to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Save Papaya Ricemilk to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Account and more: Priya D",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/activity/summary",
+   "name": "By employee",
+   "res": "already on"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/invoices",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/activity/summary",
+   "name": "By product",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove Lip Balm – Guava from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove Papaya Ricemilk from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "staff",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/activity/summary",
+   "name": "By batch",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Add Lip Balm – Guava stick to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Add Papaya Ricemilk 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/activity/summary",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove one Lip Balm – Guava",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove one Papaya Ricemilk",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Daily Business Summary\n\nOne day (IST): orders by source, pac",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Save Lip Balm – Rose to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Stock Attention\n\nExpired batches with stock, expiring within",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Save Lip Balm – Guava to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/users",
+   "name": "Create Staff",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove Lip Balm – Rose from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Sales by Product\n\nUnits by source (orders from packing, mark",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/users",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove Lip Balm – Guava from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Add Lip Balm – Rose stick to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Customer Order History\n\nPer customer: orders and value, coll",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/users",
+   "name": "Reset password",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Add Lip Balm – Guava stick to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove one Lip Balm – Rose",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Orders, All Sources\n\nDirect, website and farmers market pre-",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/users",
+   "name": "Deactivate",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove one Lip Balm – Guava",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Products Report\n\nView all products and their current configu",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Save Lipstick – Nude to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/users",
+   "name": "Activate",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Save Lip Balm – Rose to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Stock Report\n\nView current inventory and batch stock informa",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove Lipstick – Nude from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove Lip Balm – Rose from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/settings",
+   "name": "Save settings",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Inventory Movements\n\nTrack stock IN, OUT, RETURN, DAMAGE and",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Add Lipstick – Nude stick to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Add Lip Balm – Rose stick to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Orders Report\n\nView direct and website order information.\n\nV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Remove one Lipstick – Nude",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Daily Business Summary\n\nOne day (IST): orders by source, pac",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove one Lip Balm – Rose",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Payments Report\n\nView recorded customer payments.\n\nView",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop",
+   "name": "Save Lipstick – Rosewood to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Stock Attention\n\nExpired batches with stock, expiring within",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Save Lipstick – Nude to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Pending Payments\n\nOpen dues on orders and market sales (one ",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Sales by Product\n\nUnits by source (orders from packing, mark",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Remove Lipstick – Nude from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Invoices Report\n\nView generated invoices and invoice details",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "All",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Customer Order History\n\nPer customer: orders and value, coll",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop",
+   "name": "Add Lipstick – Nude stick to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Website Orders\n\nOrders placed through the website.\n\nView",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Soaps",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Orders, All Sources\n\nDirect, website and farmers market pre-",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Gift / Sample / Damage / Return\n\nSpecial stock movements, wi",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Hair Care",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Products Report\n\nView all products and their current configu",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "All",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Employee Activity\n\nStock activity rows per employee. Summary",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Hair Dye",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Stock Report\n\nView current inventory and batch stock informa",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Soaps",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Sales Report\n\nView sales across direct, website and farmer m",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Lips",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Inventory Movements\n\nTrack stock IN, OUT, RETURN, DAMAGE and",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Hair Care",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Market Day Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Face & Body",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Orders Report\n\nView direct and website order information.\n\nV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Hair Dye",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Packing Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Bamboo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Payments Report\n\nView recorded customer payments.\n\nView",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Lips",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Day Close Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Filter · 1",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Pending Payments\n\nOpen dues on orders and market sales (one ",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Face & Body",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Market Day Sheet CSV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Sort: Featured",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Invoices Report\n\nView generated invoices and invoice details",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Bamboo",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove filter\nSoaps ✕",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Website Orders\n\nOrders placed through the website.\n\nView",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Clear all",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Save Charcoal to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Gift / Sample / Damage / Return\n\nSpecial stock movements, wi",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "20 g",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Charcoal from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Employee Activity\n\nStock activity rows per employee. Summary",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "piece",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Add Charcoal 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Sales Report\n\nView sales across direct, website and farmer m",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "stick",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove one Charcoal",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/activity",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Market Day Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove filter\nSoaps ✕",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Save Coconut Delight to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/activity",
+   "name": "Next",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Packing Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Save Charcoal to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Coconut Delight from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/activity",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Day Close Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Charcoal from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Add Coconut Delight 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Market Day Sheet CSV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Add Charcoal 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/activity/summary",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove one Coconut Delight",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove one Charcoal",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/activity/summary",
+   "name": "By employee",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Save Haldi Chandan to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/activity/summary",
+   "name": "By product",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Save Coconut Delight to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Haldi Chandan from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/activity/summary",
+   "name": "By batch",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 1440,
+   "route": "/reports?report=daily-summary",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Coconut Delight from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Add Haldi Chandan 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/activity/summary",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Add Coconut Delight 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/activity/summary",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove one Haldi Chandan",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove one Coconut Delight",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Save Minty Salt Bar to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Save Haldi Chandan to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/users",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Minty Salt Bar from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Haldi Chandan from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/users",
+   "name": "Create Staff",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Save Neem Oatmilk to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/users",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Add Haldi Chandan 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Neem Oatmilk from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/users",
+   "name": "Reset password",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove one Haldi Chandan",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Add Neem Oatmilk 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/users",
+   "name": "Deactivate",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Save Minty Salt Bar to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove one Neem Oatmilk",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/users",
+   "name": "Activate",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Minty Salt Bar from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Save Papaya Ricemilk to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/users",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Save Neem Oatmilk to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Papaya Ricemilk from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Neem Oatmilk from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/settings",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Add Papaya Ricemilk 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Add Neem Oatmilk 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/settings",
+   "name": "Save settings",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?cat=soaps",
+   "name": "Remove one Papaya Ricemilk",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove one Neem Oatmilk",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/settings",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Save Papaya Ricemilk to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Account and more: Owner Demo",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove Papaya Ricemilk from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "All",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Daily Business Summary\n\nOne day (IST): orders by source, pac",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "Soaps",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Add Papaya Ricemilk 80 g to bag",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "Hair Care",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Stock Attention\n\nExpired batches with stock, expiring within",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?cat=soaps",
+   "name": "Remove one Papaya Ricemilk",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "Hair Dye",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Sales by Product\n\nUnits by source (orders from packing, mark",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "Lips",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Customer Order History\n\nPer customer: orders and value, coll",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "All",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "Face & Body",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Orders, All Sources\n\nDirect, website and farmers market pre-",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "Soaps",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "Bamboo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Products Report\n\nView all products and their current configu",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "Hair Care",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "Filter · 1",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Stock Report\n\nView current inventory and batch stock informa",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "Hair Dye",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "Sort: Featured",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Inventory Movements\n\nTrack stock IN, OUT, RETURN, DAMAGE and",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "Lips",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "Remove filter\n“zzzz” ✕",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Orders Report\n\nView direct and website order information.\n\nV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "Face & Body",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/shop?q=zzzz",
+   "name": "Clear filters",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Payments Report\n\nView recorded customer payments.\n\nView",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "Bamboo",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Pending Payments\n\nOpen dues on orders and market sales (one ",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "Clear all",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Invoices Report\n\nView generated invoices and invoice details",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "Save Hair Oil to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "20 g",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Website Orders\n\nOrders placed through the website.\n\nView",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "Remove Hair Oil from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "piece",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Gift / Sample / Damage / Return\n\nSpecial stock movements, wi",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "Tap to zoom",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "stick",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Employee Activity\n\nStock activity rows per employee. Summary",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "45 g\n₹145",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "Remove filter\n“zzzz” ✕",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "Check",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Sales Report\n\nView sales across direct, website and farmer m",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/shop?q=zzzz",
+   "name": "Clear filters",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "About this product",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Market Day Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "Ingredients",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Packing Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "How to use",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Day Close Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "Save Hair Oil to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "Shipping & returns",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Market Day Sheet CSV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "Remove Hair Oil from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "Increase quantity",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Print",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "Tap to zoom",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/hair-oil",
+   "name": "Add to bag · ₹145",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Refresh",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "View 1",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "45 g\n₹145",
+   "res": "already on"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "Export CSV",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "Check",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/minty-salt-bar",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "owner",
+   "w": 390,
+   "route": "/reports?report=daily-summary",
+   "name": "More",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "Increase quantity",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/minty-salt-bar",
+   "name": "Save Minty Salt Bar to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "Add to bag · ₹145",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/minty-salt-bar",
+   "name": "Remove Minty Salt Bar from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "About this product",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/minty-salt-bar",
+   "name": "Tap to zoom",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "Ingredients",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/minty-salt-bar",
+   "name": "80 g\n₹130",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/minty-salt-bar",
+   "name": "Check",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "How to use",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/minty-salt-bar",
+   "name": "About this product",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/hair-oil",
+   "name": "Shipping & returns",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/minty-salt-bar",
+   "name": "Ingredients",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/minty-salt-bar",
+   "name": "How to use",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/minty-salt-bar",
+   "name": "Shipping & returns",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "name": "Save Minty Salt Bar to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "name": "Remove Minty Salt Bar from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "name": "Tap to zoom",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "Save Henna with herbs to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "name": "View 1",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "Remove Henna with herbs from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "name": "80 g\n₹130",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "name": "Check",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "Tap to zoom",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "name": "About this product",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "25 g\n₹110",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "Check",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "name": "Ingredients",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "About this product",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "name": "How to use",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "Ingredients",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/minty-salt-bar",
+   "name": "Shipping & returns",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "How to use",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "Shipping & returns",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "Increase quantity",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "Save Henna with herbs to wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/p/henna-with-herbs",
+   "name": "Add to bag · ₹110",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "Remove Henna with herbs from wishlist",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "Tap to zoom",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/account",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "View 1",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "25 g\n₹110",
+   "res": "already on"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/account",
+   "name": "Track my order",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "Check",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "Increase quantity",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/staff/login",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "Add to bag · ₹110",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/staff/login",
+   "name": "Sign in",
+   "res": "answered 400 POST :5100/api/staff/login"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/staff/login",
+   "name": "Sign in",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "About this product",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/checkout",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "Ingredients",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/checkout",
+   "name": "Pay ₹255 with UPI",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "How to use",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/p/henna-with-herbs",
+   "name": "Shipping & returns",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/pay/ab79311f-e061-4c88-8712-9fc14e887f63",
+   "name": "Pay ₹70 (demo)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/pay/ab79311f-e061-4c88-8712-9fc14e887f63",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/account",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/account",
+   "name": "Track my order",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/order/ab79311f-e061-4c88-8712-9fc14e887f63",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/staff/login",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/staff/login",
+   "name": "Sign in",
+   "res": "answered 400 POST :5100/api/staff/login"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/staff/login",
+   "name": "Sign in",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/checkout",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/checkout",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 390,
+   "route": "/checkout",
+   "name": "Pay ₹320 with UPI",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/checkout",
+   "name": "Pay ₹555 with UPI",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/pay/15a9d5b1-e577-4952-8912-615e14c81403",
+   "name": "Pay ₹70 (demo)",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/pay/15a9d5b1-e577-4952-8912-615e14c81403",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/order/15a9d5b1-e577-4952-8912-615e14c81403",
+   "name": "Search",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/checkout",
+   "name": "Edit",
+   "res": "ok"
+  },
+  {
+   "who": "customer",
+   "w": 1440,
+   "route": "/checkout",
+   "name": "Pay ₹620 with UPI",
+   "res": "ok"
+  }
+ ],
+ "findings": [],
+ "placeholders": [
+  {
+   "text": "[From Bhini: phone]",
+   "routes": [
+    "/",
+    "/account",
+    "/about",
+    "/contact",
+    "/policies/shipping",
+    "/policies/privacy",
+    "/policies/terms",
+    "/policies/refund",
+    "/policies/faqs",
+    "/policies/testimonials"
+   ]
+  },
+  {
+   "text": "[From Bhini: email]",
+   "routes": [
+    "/",
+    "/account",
+    "/about",
+    "/contact",
+    "/policies/shipping",
+    "/policies/privacy",
+    "/policies/terms",
+    "/policies/refund",
+    "/policies/faqs",
+    "/policies/testimonials"
+   ]
+  },
+  {
+   "text": "[From Bhini: address]",
+   "routes": [
+    "/",
+    "/account",
+    "/about",
+    "/contact",
+    "/policies/shipping",
+    "/policies/privacy",
+    "/policies/terms",
+    "/policies/refund",
+    "/policies/faqs",
+    "/policies/testimonials"
+   ]
+  },
+  {
+   "text": "[From Bhini: product description]",
+   "routes": [
+    "/p/charcoal",
+    "/p/coconut-delight",
+    "/p/haldi-chandan",
+    "/p/minty-salt-bar",
+    "/p/neem-oatmilk",
+    "/p/papaya-ricemilk",
+    "/p/conditioner-bar",
+    "/p/hair-oil",
+    "/p/hair-pack-powder"
+   ]
+  },
+  {
+   "text": "[From Bhini: product description, what it is and who it is for]",
+   "routes": [
+    "/p/lip-balm-guava",
+    "/p/lip-balm-rose",
+    "/p/lipstick-nude",
+    "/p/lipstick-rosewood",
+    "/p/face-body-lotion",
+    "/p/rose-water",
+    "/p/henna-with-herbs",
+    "/p/indigo",
+    "/p/bamboo-toothbrush",
+    "/p/kids-bamboo-toothbrush",
+    "/p/natural-loofah"
+   ]
+  },
+  {
+   "text": "[From Bhini: one line on who we are]",
+   "routes": [
+    "/about"
+   ]
+  },
+  {
+   "text": "[From Bhini: brand story]",
+   "routes": [
+    "/about"
+   ]
+  },
+  {
+   "text": "[From Bhini: how the products are made]",
+   "routes": [
+    "/about"
+   ]
+  },
+  {
+   "text": "[From Bhini: delivery areas, charges and timelines]",
+   "routes": [
+    "/policies/shipping"
+   ]
+  },
+  {
+   "text": "[From Bhini: returns policy]",
+   "routes": [
+    "/policies/shipping"
+   ]
+  },
+  {
+   "text": "[From Bhini: privacy policy]",
+   "routes": [
+    "/policies/privacy"
+   ]
+  },
+  {
+   "text": "[From Bhini: terms and conditions]",
+   "routes": [
+    "/policies/terms"
+   ]
+  },
+  {
+   "text": "[From Bhini: refund policy]",
+   "routes": [
+    "/policies/refund"
+   ]
+  },
+  {
+   "text": "[From Bhini: question]",
+   "routes": [
+    "/policies/faqs"
+   ]
+  },
+  {
+   "text": "[From Bhini: customer quote 1]",
+   "routes": [
+    "/policies/testimonials"
+   ]
+  },
+  {
+   "text": "[From Bhini: customer quote 2]",
+   "routes": [
+    "/policies/testimonials"
+   ]
+  },
+  {
+   "text": "[From Bhini: customer quote 3]",
+   "routes": [
+    "/policies/testimonials"
+   ]
+  }
+ ],
+ "notes": [
+  "customer / bracket text [Brand story from Amrita]",
+  "customer / outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer / outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer / outside link https://g.page/r/example/review \"Review Us ↗\"",
+  "customer / outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /shop outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /shop outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /shop outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "billing / outside link http://localhost:5000/ \"Open staff system (opens in a new tab)\"",
+  "owner / outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "staff / outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "billing /shop outside link http://localhost:5000/ \"Open staff system (opens in a new tab)\"",
+  "staff /orders outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /shop?cat=soaps outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /shop?cat=soaps outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /shop?cat=soaps outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "owner /orders outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /shop?cat=lips outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /shop?cat=lips outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /shop?cat=lips outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "staff /customers outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /customers outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /shop?cat=face-body outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /shop?cat=face-body outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /shop?cat=face-body outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "staff /customers/b686fba9-8cc3-489c-938f-d7d3330d5f75 outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /customers/b686fba9-8cc3-489c-938f-d7d3330d5f75 outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "staff /market-events outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /shop?cat=hair-dye outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /shop?cat=hair-dye outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /shop?cat=hair-dye outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "owner /market-events outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "staff /payments outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /shop?cat=hair-care outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /shop?cat=hair-care outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /shop?cat=hair-care outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "owner /payments outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "staff /products outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /shop?cat=bamboo outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /shop?cat=bamboo outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /shop?cat=bamboo outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "owner /products outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /batches outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "staff /batches outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /shop?q=henna outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /shop?q=henna outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /shop?q=henna outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "owner /batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "staff /batches/bulk/d2db539c-47d8-4e59-9d66-f6dbe3c2a5dd outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /shop?q=zzzz outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /shop?q=zzzz outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /shop?q=zzzz outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "staff /stock outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /shop?wish=1 outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /shop?wish=1 outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /shop?wish=1 outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "owner /stock outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "staff /stock-movements outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /stock-movements outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /shop?stock=1&sort=low outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /shop?stock=1&sort=low outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /shop?stock=1&sort=low outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "staff /stock/import outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /stock/import outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /p/charcoal outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/charcoal outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/charcoal outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "staff /packaging outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /packaging outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /p/coconut-delight outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/coconut-delight outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/coconut-delight outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "staff /dispatch outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /dispatch outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /p/haldi-chandan outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/haldi-chandan outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/haldi-chandan outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "staff /invoices outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /invoices outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /p/minty-salt-bar outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/minty-salt-bar outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/minty-salt-bar outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "staff /reports outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /reports outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "staff /activity outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /p/neem-oatmilk outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/neem-oatmilk outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/neem-oatmilk outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "owner /activity outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "staff /activity/summary outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /p/papaya-ricemilk outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/papaya-ricemilk outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/papaya-ricemilk outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "owner /activity/summary outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "staff /users outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /users outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /p/lip-balm-guava outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/lip-balm-guava outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/lip-balm-guava outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "staff /settings outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /settings outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /p/lip-balm-rose outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/lip-balm-rose outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/lip-balm-rose outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "staff /reports?report=daily-summary outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "owner /reports?report=daily-summary outside link http://localhost:5100/ \"View website (opens in a new tab)\"",
+  "customer /p/lipstick-nude outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/lipstick-nude outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/lipstick-nude outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /p/lipstick-rosewood outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/lipstick-rosewood outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/lipstick-rosewood outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /p/face-body-lotion outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/face-body-lotion outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/face-body-lotion outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /p/rose-water outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/rose-water outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/rose-water outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /p/henna-with-herbs outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/henna-with-herbs outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/henna-with-herbs outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /p/indigo outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/indigo outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/indigo outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /p/conditioner-bar outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/conditioner-bar outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/conditioner-bar outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /p/hair-oil outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/hair-oil outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/hair-oil outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /p/hair-pack-powder outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/hair-pack-powder outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/hair-pack-powder outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /p/bamboo-toothbrush outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/bamboo-toothbrush outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/bamboo-toothbrush outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /p/kids-bamboo-toothbrush outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/kids-bamboo-toothbrush outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/kids-bamboo-toothbrush outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /p/natural-loofah outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /p/natural-loofah outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /p/natural-loofah outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /account outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /account outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /account outside link https://g.page/r/example/review \"Review Us ↗\"",
+  "customer /account outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /staff/login outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /staff/login outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /staff/login outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /about outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /about outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /about outside link https://g.page/r/example/review \"Review Us ↗\"",
+  "customer /about outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /contact outside link https://wa.me/919000000000 \"WhatsApp us\"",
+  "customer /contact outside link https://maps.example.com/?q=Bhini+Naturals+Pune \"Open map\"",
+  "customer /contact outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /contact outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /contact outside link https://g.page/r/example/review \"Review Us ↗\"",
+  "customer /contact outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /policies/shipping outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /policies/shipping outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /policies/shipping outside link https://g.page/r/example/review \"Review Us ↗\"",
+  "customer /policies/shipping outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /policies/privacy outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /policies/privacy outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /policies/privacy outside link https://g.page/r/example/review \"Review Us ↗\"",
+  "customer /policies/privacy outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /policies/terms outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /policies/terms outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /policies/terms outside link https://g.page/r/example/review \"Review Us ↗\"",
+  "customer /policies/terms outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /policies/refund outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /policies/refund outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /policies/refund outside link https://g.page/r/example/review \"Review Us ↗\"",
+  "customer /policies/refund outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /policies/faqs outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /policies/faqs outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /policies/faqs outside link https://g.page/r/example/review \"Review Us ↗\"",
+  "customer /policies/faqs outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /policies/testimonials outside link https://g.page/r/example/review \"Review us on Google ↗\"",
+  "customer /policies/testimonials outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /policies/testimonials outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /policies/testimonials outside link https://g.page/r/example/review \"Review Us ↗\"",
+  "customer /policies/testimonials outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /order/ab79311f-e061-4c88-8712-9fc14e887f63 outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /order/ab79311f-e061-4c88-8712-9fc14e887f63 outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /order/ab79311f-e061-4c88-8712-9fc14e887f63 outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\"",
+  "customer /order/15a9d5b1-e577-4952-8912-615e14c81403 outside link https://instagram.com/example \"Bhini Naturals on Instagram (opens in a \"",
+  "customer /order/15a9d5b1-e577-4952-8912-615e14c81403 outside link https://facebook.com/example \"Bhini Naturals on Facebook (opens in a n\"",
+  "customer /order/15a9d5b1-e577-4952-8912-615e14c81403 outside link https://wa.me/919000000000 \"Chat with us on WhatsApp (opens in a new\""
+ ],
+ "links": 81
+}

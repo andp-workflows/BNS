@@ -1,0 +1,16 @@
+﻿
+21:09:29 testing 82f42fe
+21:09:31 install 0
+21:09:50 api build 0
+21:10:03 web build (test copy) 0
+21:10:14 shop typecheck 0
+21:10:35 shop lint and palette 0
+21:10:38 shop unit 0 ℹ tests 43 ℹ pass 43 ℹ fail 0
+21:10:55 shop build 0
+21:11:29 stack up 0
+21:12:20 market e2e 1 6/7 passed
+21:20:23 crawl 0 visits 172 clicks 735 links 81 findings 8 placeholders 8
+21:20:27 stack down 0
+21:29:25 shop e2e 0 33/33 passed
+21:42:35 sweep 0 C-SWEEP FAIL 120 page views (20 routes x 390/834/1440 x owner/staff); failing 120
+22:00:14 regression finished

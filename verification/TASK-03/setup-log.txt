@@ -1,0 +1,9 @@
+TASK-03 verification setup (synthetic + provisional data)
+bootstrap:owner exit 0
+POST /users staff.one 201
+prisma db seed exit 0: Seeded 104 products
+POST /products TEST-OIL-25G 201
+POST /products TEST-OIL-50G 201
+POST /products TEST-OIL-100G 201
+POST /products TEST-MIST-100ML 201
+GET /products → 108 products (104 BN-, 108 PROVISIONAL)
