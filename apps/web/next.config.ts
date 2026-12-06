@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          // TASK-25: the staff system is never indexed by search engines.
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
         ],
       },
     ];

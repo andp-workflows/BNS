@@ -220,7 +220,8 @@
   .bx-dock{--bx-float-bottom:calc(76px + env(safe-area-inset-bottom))}
   .bx-page:has(.bx-bagbar) .bx-dock{--bx-float-bottom:calc(142px + env(safe-area-inset-bottom))}
   .bx-page:has(.bx-sticky-bar) .bx-dock{--bx-float-bottom:calc(96px + env(safe-area-inset-bottom))}
-  .bx-page:has(.bx-bagbar) .bx-social,.bx-page:has(.bx-sticky-bar) .bx-social{display:none}
+  /* TASK-25: the round Instagram/Facebook pair covered page text at the left edge; on phones and tablets the footer has them */
+  .bx-social{display:none}
   .bx-chat{padding:0;width:52px;justify-content:center}
   .bx-chat span{position:absolute !important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .bx-reviews{padding:12px 6px;min-height:84px;font-size:12px}
@@ -228,6 +229,7 @@
 /* tablets: above the tab bar (72 px) and the bag bar (+66 px) */
 @container bx (min-width: 601px) and (max-width: 1024px){
   .bx-dock{--bx-float-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .bx-social{display:none}
   .bx-page:has(.bx-bagbar) .bx-dock{--bx-float-bottom:calc(152px + env(safe-area-inset-bottom))}
   .bx-page:has(.bx-sticky-bar) .bx-dock{--bx-float-bottom:calc(104px + env(safe-area-inset-bottom))}
 }
