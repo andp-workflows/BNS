@@ -48,6 +48,11 @@ const { seed } = await import('../demo/seed.mjs');
 const url = L.dbUrl('bhini_staging'); // the guard again
 
 const step = (t) => console.log(`- ${t}`);
+// TASK-25: a fresh clone has no dependencies yet; install them (pnpm on PATH, or the bundled one: L.pnpmPath).
+if (!existsSync(join(ROOT, 'apps', 'api', 'node_modules', 'prisma', 'build', 'index.js'))) {
+  step(`installing dependencies with ${L.pnpmPath()} (once)`);
+  L.pnpm(['install', '--frozen-lockfile']);
+}
 step('waking the staging API (the free plan sleeps; up to 2 minutes)');
 for (let i = 0; ; i++) {
   try {

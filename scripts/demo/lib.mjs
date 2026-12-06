@@ -2,7 +2,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = fileURLToPath(new URL('../..', import.meta.url));
@@ -62,8 +62,25 @@ export function dropDb() {
   prisma(['db', 'execute', '--url', adminUrl(), '--stdin'], { input: `DROP DATABASE IF EXISTS ${DB} WITH (FORCE);` });
 }
 
+/**
+ * TASK-25: pnpm on PATH; else BHINI_PNPM; else a pnpm that ships next to this Node (a bundled runtime's
+ * dependencies/bin/fallback/pnpm.cmd), so the scripts also run where pnpm was never installed.
+ */
+let pnpmCmd;
+export function pnpmPath() {
+  if (pnpmCmd) return pnpmCmd;
+  if (spawnSync('pnpm --version', { encoding: 'utf8', shell: true }).status === 0) return (pnpmCmd = 'pnpm');
+  const bin = dirname(process.execPath);
+  for (const c of [process.env.BHINI_PNPM, join(bin, '..', '..', 'bin', 'fallback', 'pnpm.cmd'), join(bin, 'pnpm.cmd'), join(bin, 'pnpm')])
+    if (c && existsSync(c)) return (pnpmCmd = `"${c}"`);
+  throw new Error('pnpm was not found: install it (npm i -g pnpm) or set BHINI_PNPM to its full path.');
+}
+
 export function pnpm(args, env = {}) {
-  const r = spawnSync(`pnpm ${args.join(' ')}`, { cwd: ROOT, env: { ...process.env, ...env }, encoding: 'utf8', shell: true });
+  // This Node first on PATH, so a bundled pnpm finds it.
+  const key = Object.keys(process.env).find((k) => k.toUpperCase() === 'PATH') ?? 'PATH';
+  const path = `${dirname(process.execPath)}${process.platform === 'win32' ? ';' : ':'}${process.env[key] ?? ''}`;
+  const r = spawnSync(`${pnpmPath()} ${args.join(' ')}`, { cwd: ROOT, env: { ...process.env, [key]: path, ...env }, encoding: 'utf8', shell: true });
   if (r.status !== 0) throw new Error(`pnpm ${args.join(' ')} failed:\n${mask((r.stdout ?? '') + (r.stderr ?? '')).slice(-2500)}`);
   return r.stdout;
 }
