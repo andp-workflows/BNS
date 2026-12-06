@@ -53,6 +53,9 @@ if (!existsSync(join(ROOT, 'apps', 'api', 'node_modules', 'prisma', 'build', 'in
   step(`installing dependencies with ${L.pnpmPath()} (once)`);
   L.pnpm(['install', '--frozen-lockfile']);
 }
+// The Owner bootstrap imports the generated Prisma client (UserRole); a fresh install has none yet.
+step('generating the Prisma client');
+L.pnpm(['--filter', 'api', 'exec', 'prisma', 'generate']);
 step('waking the staging API (the free plan sleeps; up to 2 minutes)');
 for (let i = 0; ; i++) {
   try {
