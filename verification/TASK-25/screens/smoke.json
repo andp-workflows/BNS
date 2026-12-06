@@ -1,0 +1,404 @@
+[
+ {
+  "area": "API",
+  "check": "/health is 200",
+  "ok": true,
+  "note": "200"
+ },
+ {
+  "area": "API",
+  "check": "bad login gets 401",
+  "ok": true,
+  "note": "401"
+ },
+ {
+  "area": "API",
+  "check": "Owner login gets 200",
+  "ok": true,
+  "note": "200"
+ },
+ {
+  "area": "API",
+  "check": "Swagger is off (/api/docs not served)",
+  "ok": true,
+  "note": "404"
+ },
+ {
+  "area": "Website",
+  "check": "home at 1440",
+  "ok": true,
+  "note": "8 product cards"
+ },
+ {
+  "area": "Website",
+  "check": "shop at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "our-story at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "contact at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "faqs at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "policy-shipping at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "policy-privacy at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "policy-terms at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "policy-refund at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "home at 390",
+  "ok": true,
+  "note": "8 product cards"
+ },
+ {
+  "area": "Website",
+  "check": "shop at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "our-story at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "contact at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "faqs at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "policy-shipping at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "policy-privacy at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "policy-terms at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "policy-refund at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "search \"oil\" finds products",
+  "ok": true,
+  "note": "1 results"
+ },
+ {
+  "area": "Website",
+  "check": "filter (Hair Care, in stock) and sort (price low to high)",
+  "ok": true,
+  "note": "3 cards"
+ },
+ {
+  "area": "Website",
+  "check": "product page: sizes, stock, add to bag",
+  "ok": true,
+  "note": "In stock Best before Aug 2027"
+ },
+ {
+  "area": "Website",
+  "check": "Contact dialog opens (footer)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Website",
+  "check": "demo order: bag → checkout → demo payment → confirmation",
+  "ok": true,
+  "note": "order 6f2e3994 total ₹235"
+ },
+ {
+  "area": "Website",
+  "check": "track order (Login: mobile + order)",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "Owner login at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "products at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "batches at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "stock at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "farmers-market at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "orders at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "payments at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "invoices at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "reports at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "settings at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "customers at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "dispatch at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "activity at 1440",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "Owner login at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "products at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "batches at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "stock at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "farmers-market at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "orders at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "payments at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "invoices at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "reports at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "settings at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "customers at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "dispatch at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "activity at 390",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Staff system",
+  "check": "website order shows as WEBSITE, PAID",
+  "ok": true,
+  "note": "WEBSITE PAID ₹235"
+ },
+ {
+  "area": "Staff system",
+  "check": "pack the order: stock goes down, website stock line updates",
+  "ok": true,
+  "note": "Hair Oil 90 g: stock 22 → 21"
+ },
+ {
+  "area": "Staff system",
+  "check": "Farmers Market: 3-tap cash sale on today's market day",
+  "ok": true,
+  "note": "Aundh Market (LOCKED)"
+ },
+ {
+  "area": "Staff system",
+  "check": "Invoices: PDF opens",
+  "ok": true,
+  "note": "invoice-INV-2026-0002.pdf"
+ },
+ {
+  "area": "Staff system",
+  "check": "Reports: Excel download",
+  "ok": true,
+  "note": "bhini-daily-summary-2026-12-06.xlsx"
+ },
+ {
+  "area": "Staff system",
+  "check": "\"View website\" opens the shop",
+  "ok": true,
+  "note": "https://bns-shop.vercel.app"
+ },
+ {
+  "area": "Staff system",
+  "check": "Staff login → staff dashboard; Owner pages hidden or blocked",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Quality",
+  "check": "Website: X-Robots-Tag noindex",
+  "ok": true,
+  "note": "noindex, nofollow"
+ },
+ {
+  "area": "Quality",
+  "check": "Website: favicon and title",
+  "ok": true,
+  "note": "\"Bhini Naturals | Small-batch care, made fresh in Pune\", icon /icon.svg, og:image https://bns-shop.vercel.app/og.png"
+ },
+ {
+  "area": "Quality",
+  "check": "Staff system: X-Robots-Tag noindex",
+  "ok": true,
+  "note": "noindex, nofollow"
+ },
+ {
+  "area": "Quality",
+  "check": "Staff system: favicon and title",
+  "ok": true,
+  "note": "\"Bhini Naturals | Operations\", icon /favicon.ico?favicon.3fpu2ql9ns1a0.ico, no og:image"
+ },
+ {
+  "area": "Quality",
+  "check": "Website robots.txt disallows all",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "area": "Quality",
+  "check": "no console, CORS or CSP errors (K1 401 excluded)",
+  "ok": true,
+  "note": ""
+ }
+]

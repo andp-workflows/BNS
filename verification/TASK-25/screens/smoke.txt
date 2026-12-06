@@ -1,0 +1,70 @@
+PASS | API | /health is 200 | 200
+PASS | API | bad login gets 401 | 401
+PASS | API | Owner login gets 200 | 200
+PASS | API | Swagger is off (/api/docs not served) | 404
+PASS | Website | home at 1440 | 8 product cards
+PASS | Website | shop at 1440
+PASS | Website | our-story at 1440
+PASS | Website | contact at 1440
+PASS | Website | faqs at 1440
+PASS | Website | policy-shipping at 1440
+PASS | Website | policy-privacy at 1440
+PASS | Website | policy-terms at 1440
+PASS | Website | policy-refund at 1440
+PASS | Website | home at 390 | 8 product cards
+PASS | Website | shop at 390
+PASS | Website | our-story at 390
+PASS | Website | contact at 390
+PASS | Website | faqs at 390
+PASS | Website | policy-shipping at 390
+PASS | Website | policy-privacy at 390
+PASS | Website | policy-terms at 390
+PASS | Website | policy-refund at 390
+PASS | Website | search "oil" finds products | 1 results
+PASS | Website | filter (Hair Care, in stock) and sort (price low to high) | 3 cards
+PASS | Website | product page: sizes, stock, add to bag | In stock Best before Aug 2027
+PASS | Website | Contact dialog opens (footer)
+PASS | Website | demo order: bag → checkout → demo payment → confirmation | order 6f2e3994 total ₹235
+PASS | Website | track order (Login: mobile + order)
+PASS | Staff system | Owner login at 1440
+PASS | Staff system | products at 1440
+PASS | Staff system | batches at 1440
+PASS | Staff system | stock at 1440
+PASS | Staff system | farmers-market at 1440
+PASS | Staff system | orders at 1440
+PASS | Staff system | payments at 1440
+PASS | Staff system | invoices at 1440
+PASS | Staff system | reports at 1440
+PASS | Staff system | settings at 1440
+PASS | Staff system | customers at 1440
+PASS | Staff system | dispatch at 1440
+PASS | Staff system | activity at 1440
+PASS | Staff system | Owner login at 390
+PASS | Staff system | products at 390
+PASS | Staff system | batches at 390
+PASS | Staff system | stock at 390
+PASS | Staff system | farmers-market at 390
+PASS | Staff system | orders at 390
+PASS | Staff system | payments at 390
+PASS | Staff system | invoices at 390
+PASS | Staff system | reports at 390
+PASS | Staff system | settings at 390
+PASS | Staff system | customers at 390
+PASS | Staff system | dispatch at 390
+PASS | Staff system | activity at 390
+PASS | Staff system | website order shows as WEBSITE, PAID | WEBSITE PAID ₹235
+PASS | Staff system | pack the order: stock goes down, website stock line updates | Hair Oil 90 g: stock 22 → 21
+PASS | Staff system | Farmers Market: 3-tap cash sale on today's market day | Aundh Market (LOCKED)
+PASS | Staff system | Invoices: PDF opens | invoice-INV-2026-0002.pdf
+PASS | Staff system | Reports: Excel download | bhini-daily-summary-2026-12-06.xlsx
+PASS | Staff system | "View website" opens the shop | https://bns-shop.vercel.app
+PASS | Staff system | Staff login → staff dashboard; Owner pages hidden or blocked
+PASS | Quality | Website: X-Robots-Tag noindex | noindex, nofollow
+PASS | Quality | Website: favicon and title | "Bhini Naturals | Small-batch care, made fresh in Pune", icon /icon.svg, og:image https://bns-shop.vercel.app/og.png
+PASS | Quality | Staff system: X-Robots-Tag noindex | noindex, nofollow
+PASS | Quality | Staff system: favicon and title | "Bhini Naturals | Operations", icon /favicon.ico?favicon.3fpu2ql9ns1a0.ico, no og:image
+PASS | Quality | Website robots.txt disallows all
+PASS | Quality | no console, CORS or CSP errors (K1 401 excluded)
+
+67/67 passed
+Console:
