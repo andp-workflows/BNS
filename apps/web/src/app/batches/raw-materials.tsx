@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import api from "@/lib/api";
 import { StackTable } from "@bhini/ui";
@@ -14,24 +15,29 @@ interface Ref {
   createdBy: { fullName: string; role: string };
 }
 
+const UNIT: Record<string, string> = { KG: "kg", G: "g", L: "L", ML: "ml", PCS: "pcs" };
 const input = "rounded-lg border border-line bg-white px-2 py-1.5 text-sm";
 
-/** TASK-10 R1 (BRD 10.17): raw materials used for a stock lot or a bulk batch. Reference only — never stock. */
+/** TASK-10 R1 (BRD 10.17): raw materials used for a stock lot or a bulk batch. Lowers raw materials on hand (TASK-26), never product stock. */
 export default function RawMaterials({ batchId, bulkBatchId }: { batchId?: string; bulkBatchId?: string }) {
   const [refs, setRefs] = useState<Ref[]>([]);
   const [names, setNames] = useState<string[]>([]);
+  const [units, setUnits] = useState<Record<string, string>>({});
+  const [warning, setWarning] = useState("");
   const [form, setForm] = useState({ materialName: "", quantity: "", unit: "", note: "" });
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const listId = `rm-names-${batchId ?? bulkBatchId}`;
 
   const load = useCallback(async () => {
-    const [r, n] = await Promise.all([
+    const [r, n, m] = await Promise.all([
       api.get("/raw-material-references", { params: batchId ? { batchId } : { bulkBatchId } }),
       api.get("/raw-material-references/materials"),
+      api.get("/raw-materials"),
     ]);
     setRefs(r.data?.data ?? []);
     setNames(n.data?.data ?? []);
+    setUnits(Object.fromEntries((m.data?.data ?? []).map((x: { name: string; unit: string }) => [x.name.toLowerCase(), UNIT[x.unit]])));
   }, [batchId, bulkBatchId]);
 
   useEffect(() => {
@@ -49,14 +55,16 @@ export default function RawMaterials({ batchId, bulkBatchId }: { batchId?: strin
     event.preventDefault();
     setError("");
     setNotice("");
+    setWarning("");
     try {
-      await api.post("/raw-material-references", {
+      const saved = await api.post("/raw-material-references", {
         ...(batchId ? { batchId } : { bulkBatchId }),
         materialName: form.materialName.trim(),
         ...(form.quantity ? { quantity: Number(form.quantity) } : {}),
         ...(form.unit.trim() ? { unit: form.unit.trim() } : {}),
         ...(form.note.trim() ? { note: form.note.trim() } : {}),
       });
+      setWarning(saved.data?.data?.warning ?? "");
       setNotice(`Recorded ${form.materialName.trim()}.`);
       setForm({ materialName: "", quantity: "", unit: "", note: "" });
       await load();
@@ -70,21 +78,26 @@ export default function RawMaterials({ batchId, bulkBatchId }: { batchId?: strin
     <section data-testid="raw-materials" className="rounded-xl border border-line bg-white p-4 shadow-sm">
       <h3 className="font-semibold text-ink">Raw materials</h3>
       <p className="mt-1 text-xs text-grey-600">
-        What went into this batch. A record only — it does not change any stock. To correct an entry, add a new one with a note.
+        What went into this batch. It lowers the quantity on hand in <Link href="/raw-materials" className="underline">Raw Materials</Link>, never product stock.
+        To correct an entry, add a new one with a minus quantity (for example -2) and a note.
       </p>
       {error && <p role="alert" className="bh-error mt-2">{error}</p>}
       {notice && <p className="mt-2 rounded border border-leaf-200 bg-leaf-100 px-3 py-2 text-sm text-leaf-700">{notice}</p>}
+      {warning && <p role="status" data-testid="material-warning" className="mt-2 rounded border border-sand-200 bg-sand-100 px-3 py-2 text-sm text-ink">{warning}</p>}
       <form onSubmit={save} className="mt-3 flex flex-wrap items-end gap-2">
         <input aria-label="Material" required list={listId} placeholder="Material" value={form.materialName}
-          onChange={(e) => setForm({ ...form, materialName: e.target.value })} className={`${input} w-48`} />
+          onChange={(e) => setForm({ ...form, materialName: e.target.value, unit: units[e.target.value.trim().toLowerCase()] ?? form.unit })} className={`${input} w-48`} />
         <datalist id={listId}>
           {names.map((n) => <option key={n} value={n} />)}
         </datalist>
-        <input aria-label="Material quantity" type="number" min="0" step="0.01" placeholder="Qty" value={form.quantity}
+        <input aria-label="Material quantity" type="number" step="0.01" placeholder="Qty" value={form.quantity}
           onChange={(e) => setForm({ ...form, quantity: e.target.value })} className={`${input} w-24`} />
-        <input aria-label="Material unit" placeholder="Unit (kg, L…)" value={form.unit}
+        <input aria-label="Material unit" required={Boolean(form.quantity)} list={`${listId}-units`} placeholder="Unit (kg, L…)" value={form.unit}
           onChange={(e) => setForm({ ...form, unit: e.target.value })} className={`${input} w-28`} />
-        <input aria-label="Material note" placeholder="Note (optional)" value={form.note}
+        <datalist id={`${listId}-units`}>
+          {Object.values(UNIT).map((u) => <option key={u} value={u} />)}
+        </datalist>
+        <input aria-label="Material note" required={Number(form.quantity) < 0} placeholder="Note (optional)" value={form.note}
           onChange={(e) => setForm({ ...form, note: e.target.value })} className={`${input} w-56`} />
         <button type="submit" className="rounded-lg bg-sand-500 px-3 py-1.5 text-xs font-semibold text-ink">Add</button>
       </form>

@@ -8,11 +8,14 @@ import {
   PackUnit,
   formatDate,
   formatQty,
+  formulationKey,
   getErrorMessage,
+  unitLabel,
 } from "./batch-utils";
 import { BulkProgress } from "./bulk-progress";
 import LotProduction from "./lot-production";
 import BatchCard from "./batch-card";
+import { packFamilies } from "./no-sizes";
 import { StackTable, StatusPill } from "@bhini/ui";
 
 interface Product {
@@ -21,6 +24,8 @@ interface Product {
   productName: string;
   variantOrSize: string;
   isActive: boolean;
+  packWeightValue: string | number | null;
+  packWeightUnit: PackUnit | null;
 }
 
 interface Batch {
@@ -160,6 +165,12 @@ export default function BatchesPage() {
     }
   }
 
+  // TASK-26: a bulk batch can only be packed into products with the same name and unit. Say so while typing.
+  const families = packFamilies(products.filter((p) => p.isActive));
+  const typed = formulationKey(bulkForm.formulationName);
+  const named = families.filter((f) => formulationKey(f.name) === typed);
+  const packsInto = named.find((f) => f.unit === bulkForm.unit);
+
   const productById = new Map(products.map((p) => [p.id, p]));
 
   return (
@@ -251,10 +262,28 @@ export default function BatchesPage() {
                     className={`${inputClass} uppercase`} placeholder="HO2-26" />
                 </div>
                 <div>
-                  <label htmlFor="bulk-formulation" className={labelClass}>Formulation</label>
-                  <input id="bulk-formulation" required value={bulkForm.formulationName}
-                    onChange={(e) => setBulkForm({ ...bulkForm, formulationName: e.target.value })}
+                  <label htmlFor="bulk-formulation" className={labelClass}>Formulation (product name)</label>
+                  <input id="bulk-formulation" required list="bulk-products" autoComplete="off"
+                    aria-describedby="bulk-formulation-help" value={bulkForm.formulationName}
+                    onChange={(e) => {
+                      const name = e.target.value;
+                      const only = families.filter((f) => formulationKey(f.name) === formulationKey(name));
+                      // The product decides the unit when all its sizes use one.
+                      setBulkForm({ ...bulkForm, formulationName: name, ...(only.length === 1 ? { unit: only[0].unit } : {}) });
+                    }}
                     className={inputClass} placeholder="Hair Oil" />
+                  <datalist id="bulk-products">
+                    {[...new Set(families.map((f) => f.name))].map((name) => <option key={name} value={name} />)}
+                  </datalist>
+                  <p id="bulk-formulation-help" data-testid="bulk-formulation-help" className="mt-1.5 text-xs text-grey-700">
+                    {!typed
+                      ? "Choose the product name from the list, so the batch can be packed into its sizes."
+                      : packsInto
+                        ? `Can be packed into: ${packsInto.sizes.join(", ")}.`
+                        : named.length > 0
+                          ? `${named[0].name} sizes are in ${unitLabel(named[0].unit)}. Choose the same unit, or it cannot be packed.`
+                          : "No active product with this name has a pack weight. You can save the batch, but it cannot be packed until the sizes are added in Products."}
+                  </p>
                 </div>
                 <div className="grid grid-cols-[1fr_auto] gap-2">
                   <div>

@@ -11,7 +11,7 @@ interface UserOption {
   fullName: string;
 }
 
-const ENTITY_TYPES = ["", "User", "Product", "Customer", "BulkBatch", "Batch"];
+const ENTITY_TYPES = ["", "User", "Product", "Customer", "BulkBatch", "Batch", "RawMaterialReceipt"];
 const PAGE_SIZE = 50;
 
 export default function ActivityPage() {

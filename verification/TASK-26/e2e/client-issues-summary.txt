@@ -1,0 +1,20 @@
+PASS C1 Invoice: a new order is listed as not ready; the screen says to confirm it and links to the order
+PASS C2 Order detail: confirm there; the next step is a payment, with a link that has the order chosen
+PASS C3 Payments: PENDING saves (nothing collected); the invoice still waits for a payment
+PASS C4 The same payment record opens; UPI is saved; the order says "Create invoice" and the invoice is made (not packed yet) — INV-2026-0003
+PASS C5 A paid website order can be invoiced the same way
+PASS C6 Demo data: the seeded bulk batch offers its three sizes
+PASS C7 New bulk batch: product names are suggested, and a name that matches nothing is explained at once
+PASS C8 That batch says why nothing can be packed; the Owner corrects the product and the sizes appear
+PASS C9 Pack 10 × 45 g and 5 × 90 g on screen: two stock lots with the batch expiry, 900 g used
+PASS C10 One packed packet sells at the market and leaves stock
+PASS C11 Wrong unit: the batch in ml is explained while typing and on its page
+PASS C12 Staff see the reason too, without the Owner-only correction
+PASS C13 Add packet size on the pack screen: a new product line gets two sizes there and packs into stock
+PASS C14 Raw Materials is in the Make menu; seeded materials show what is on hand
+PASS C15 Add material, then Receive it from its row; the receipt is listed
+PASS C16 A batch that uses material lowers on hand; using more than is there warns but saves
+PASS C17 Receipts: filter by material and download Excel; then import a filled template
+PASS C18 Staff on a phone: receive a new material inline; no sideways scroll at 390 or 834; Activity shows it to the Owner
+
+18/18 passed

@@ -43,11 +43,13 @@ model User {
 
   refreshSessions RefreshSession[]
 
-  bulkBatchesCreated BulkBatch[]   @relation("BulkBatchCreatedBy")
-  packingRuns        PackingRun[]  @relation("PackingRunPackedBy")
-  bulkWastages       BulkWastage[] @relation("BulkWastageRecordedBy")
-  auditLogs          AuditLog[]    @relation("AuditLogActor")
-  rawMaterialRefs    RawMaterialReference[]
+  bulkBatchesCreated  BulkBatch[]            @relation("BulkBatchCreatedBy")
+  packingRuns         PackingRun[]           @relation("PackingRunPackedBy")
+  bulkWastages        BulkWastage[]          @relation("BulkWastageRecordedBy")
+  auditLogs           AuditLog[]             @relation("AuditLogActor")
+  rawMaterialRefs     RawMaterialReference[]
+  rawMaterials        RawMaterial[]
+  rawMaterialReceipts RawMaterialReceipt[]
 
   createdBy    User?  @relation("UserCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
   createdUsers User[] @relation("UserCreatedBy")
@@ -295,7 +297,7 @@ model Batch {
 
   productions BatchProduction[]
 
-  bulkBatch       BulkBatch?       @relation(fields: [bulkBatchId], references: [id])
+  bulkBatch       BulkBatch?             @relation(fields: [bulkBatchId], references: [id])
   packingRunLines PackingRunLine[]
   rawMaterialRefs RawMaterialReference[]
 
@@ -674,10 +676,10 @@ model BulkBatch {
   createdAt            DateTime @default(now())
   updatedAt            DateTime @updatedAt
 
-  createdBy   User          @relation("BulkBatchCreatedBy", fields: [createdById], references: [id])
-  packingRuns PackingRun[]
-  wastages    BulkWastage[]
-  skuBatches  Batch[]
+  createdBy       User                   @relation("BulkBatchCreatedBy", fields: [createdById], references: [id])
+  packingRuns     PackingRun[]
+  wastages        BulkWastage[]
+  skuBatches      Batch[]
   rawMaterialRefs RawMaterialReference[]
 
   @@index([createdById])
@@ -757,7 +759,7 @@ model AuditLog {
   @@map("audit_logs")
 }
 
-/// BRD 10.17: which raw materials went into a batch — a reference only, never stock.
+/// BRD 10.17: which raw materials went into a batch. Never product stock; TASK-26 subtracts it from RawMaterial on hand.
 /// Exactly one of batchId / bulkBatchId is set (checked in the API).
 model RawMaterialReference {
   id           String   @id @default(uuid())
@@ -778,6 +780,52 @@ model RawMaterialReference {
   @@index([bulkBatchId])
   @@index([createdById])
   @@map("raw_material_references")
+}
+
+enum RawMaterialUnit {
+  KG
+  G
+  L
+  ML
+  PCS
+}
+
+/// TASK-26 (D108): a raw material Bhini buys. On hand is computed: receipts − RawMaterialReference
+/// entries with the same name (nameKey), units converted. No costs or prices.
+model RawMaterial {
+  id          String          @id @default(uuid())
+  name        String
+  nameKey     String          @unique
+  unit        RawMaterialUnit
+  createdById String
+  createdAt   DateTime        @default(now())
+
+  createdBy User                 @relation(fields: [createdById], references: [id])
+  receipts  RawMaterialReceipt[]
+
+  @@index([createdById])
+  @@map("raw_materials")
+}
+
+/// TASK-26: one arrival. Never edited; a correction is a new entry (minus quantity) with a note.
+model RawMaterialReceipt {
+  id          String          @id @default(uuid())
+  materialId  String
+  quantity    Decimal         @db.Decimal(12, 2)
+  unit        RawMaterialUnit
+  receivedOn  DateTime        @db.Date
+  supplier    String?
+  note        String?
+  createdById String
+  createdAt   DateTime        @default(now())
+
+  material  RawMaterial @relation(fields: [materialId], references: [id])
+  createdBy User        @relation(fields: [createdById], references: [id])
+
+  @@index([materialId])
+  @@index([receivedOn])
+  @@index([createdById])
+  @@map("raw_material_receipts")
 }
 
 /// TASK-13 WP-D (BRD 10.15): Owner-editable settings, one row per key.

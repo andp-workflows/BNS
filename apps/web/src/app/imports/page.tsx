@@ -14,7 +14,7 @@ import { StackTable } from "@bhini/ui";
  * row and column, downloadable as .xlsx); nothing is saved until "Import". Running the same file
  * again adds nothing new. Opening stock and products are Owner only, as on their own screens.
  */
-type Kind = "products" | "opening-stock" | "customers" | "pre-orders";
+type Kind = "products" | "opening-stock" | "customers" | "pre-orders" | "raw-materials";
 interface Line {
   row: number;
   status: "NEW" | "UPDATE" | "SAME" | "ERROR";
@@ -74,6 +74,17 @@ const KINDS: { kind: Kind; title: string; ownerOnly: boolean; what: string; fill
     fill: [
       "One row per product a customer ordered: name, phone, SKU (pick from the list) and quantity.",
       "A customer who already has a pre-order on that day is skipped.",
+    ],
+  },
+  {
+    kind: "raw-materials",
+    title: "Raw materials",
+    ownerOnly: false,
+    what: "Raw materials that arrived, one row per arrival. New material names are added to the list.",
+    fill: [
+      "Material, quantity, unit and the date received are required. Supplier and note are optional.",
+      "Units: kg, g, L, ml or pcs (pick from the list).",
+      "An arrival that is already recorded is skipped, so uploading the same file twice adds nothing.",
     ],
   },
 ];

@@ -64,7 +64,7 @@ export class ImportsController {
   @Get(':kind/template')
   @ApiOperation({
     summary:
-      'Excel template: opening-stock and products (Owner), customers and pre-orders (Staff and Owner)',
+      'Excel template: opening-stock and products (Owner), customers, pre-orders and raw-materials (Staff and Owner)',
   })
   async template(
     @Param('kind') kind: string,

@@ -16,6 +16,8 @@ import {
 } from "../../batch-utils";
 import { BulkProgress } from "../../bulk-progress";
 import RawMaterials from "../../raw-materials";
+import NoSizes from "../../no-sizes";
+import AddSize from "../../add-size";
 import { StackTable } from "@bhini/ui";
 
 interface Product {
@@ -23,6 +25,7 @@ interface Product {
   sku: string;
   productName: string;
   variantOrSize: string;
+  category: string | null;
   isActive: boolean;
   packWeightValue: string | number | null;
   packWeightUnit: PackUnit | null;
@@ -134,6 +137,9 @@ export default function BulkBatchDetailPage() {
       ),
     [products, unit, formulation],
   );
+  // TASK-26: why nothing can be packed, in plain words, instead of an empty list.
+  const sameName = products.filter((p) => formulationKey(p.productName) === formulationKey(formulation));
+  const noWeight = sameName.filter((p) => !p.packWeightUnit || !(Number(p.packWeightValue ?? 0) > 0));
   const byId = useMemo(() => new Map(packable.map((p) => [p.id, p])), [packable]);
 
   const lineUse = rows.map((r) => {
@@ -174,6 +180,32 @@ export default function BulkBatchDetailPage() {
     } finally {
       setBusy(false);
     }
+  }
+
+  /** TASK-26: the batch was recorded under a name or unit no product has; point it at the right product. */
+  async function fixProduct(name: string, newUnit: PackUnit) {
+    setBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      await api.patch(`/bulk-batches/${id}`, { formulationName: name, unit: newUnit });
+      setNotice(`This batch is now ${name}, in ${unitLabel(newUnit)}. Choose the sizes to pack.`);
+      await load();
+    } catch (err) {
+      setError(getErrorMessage(err, "Could not change the product."));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** TASK-26: a size added on this screen is chosen in the first empty row. */
+  async function sizeAdded(productId: string, label: string) {
+    await load();
+    setRows((all) => {
+      const empty = all.findIndex((r) => !r.productId);
+      return empty < 0 ? [...all, { ...newRow(), productId }] : all.map((r, i) => (i === empty ? { ...r, productId } : r));
+    });
+    setNotice(`${label} added. Type how many packets to pack.`);
   }
 
   async function submitWastage(event: FormEvent<HTMLFormElement>) {
@@ -313,7 +345,30 @@ export default function BulkBatchDetailPage() {
         <p className="mt-1 text-sm text-grey-600">
           Only active {formulation} sizes sold in {unitLabel(unit)} with a pack weight are listed.
         </p>
-        <form onSubmit={submitPack} className="mt-4 space-y-3">
+        {packable.length === 0 && (
+          <NoSizes
+            formulation={formulation}
+            unit={bulk.unit}
+            quantity={formatQty(summary.manufactured, bulk.unit)}
+            products={products}
+            sameName={sameName}
+            noWeight={noWeight}
+            canFix={isOwner && detail.runs.length === 0}
+            canAdd={isOwner}
+            busy={busy}
+            onFix={fixProduct}
+          />
+        )}
+        {isOwner && (
+          <AddSize
+            formulation={sameName[0]?.productName ?? formulation}
+            unit={bulk.unit}
+            category={sameName[0]?.category ?? null}
+            skus={products.map((p) => p.sku)}
+            onAdded={sizeAdded}
+          />
+        )}
+        {packable.length > 0 && <form onSubmit={submitPack} className="mt-4 space-y-3">
           {rows.map((row, index) => (
             <div key={row.key} className="grid gap-2 sm:grid-cols-[1fr_140px_140px_auto]">
               <select aria-label={`Product ${index + 1}`} value={row.productId}
@@ -362,7 +417,7 @@ export default function BulkBatchDetailPage() {
             className="rounded-lg bg-sand-500 px-4 py-2 text-sm font-medium text-ink hover:bg-sand-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40">
             {busy ? "Packing…" : "Pack into stock"}
           </button>
-        </form>
+        </form>}
       </section>
 
       <section className="rounded-xl border border-line bg-white shadow-sm">

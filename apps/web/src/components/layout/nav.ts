@@ -3,6 +3,7 @@ import {
   Boxes,
   ChartColumn,
   ClipboardList,
+  Droplets,
   FileSpreadsheet,
   FileText,
   HandCoins,
@@ -53,6 +54,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: "Products", short: "Products", href: "/products", icon: Package },
       { label: "Batches", short: "Batches", href: "/batches", icon: Layers },
+      { label: "Raw Materials", short: "Raw", href: "/raw-materials", icon: Droplets },
       { label: "Stock", short: "Stock", href: "/stock", icon: Boxes },
       { label: "Stock Movements", short: "Moves", href: "/stock-movements", icon: ArrowLeftRight },
       { label: "Excel imports", short: "Imports", href: "/imports", icon: FileSpreadsheet },

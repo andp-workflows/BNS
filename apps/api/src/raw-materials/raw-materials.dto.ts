@@ -33,11 +33,14 @@ export class CreateRawMaterialReferenceDto {
   @MaxLength(120)
   materialName!: string;
 
-  @ApiPropertyOptional({ example: 2.5 })
+  @ApiPropertyOptional({
+    example: 2.5,
+    description: 'A minus quantity is a correction and needs a note.',
+  })
   @IsOptional()
   @Type(() => Number)
   @IsNumber({ maxDecimalPlaces: 2 })
-  @Min(0)
+  @Min(-9_999_999)
   quantity?: number;
 
   @ApiPropertyOptional({ example: 'kg' })

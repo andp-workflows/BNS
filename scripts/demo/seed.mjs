@@ -68,7 +68,18 @@ export async function seed() {
   }
   // A second batch of one product: two tiles on the billing pad (nothing is picked for you).
   await lot(bySku['HAIR-OIL-90'], 'HO-2614', '2027-10-31', onStall['HO-2614']);
-  await post('/bulk-batches', { code: 'BULK-HO-26', formulationName: 'Hair oil base (demo)', unit: 'G', manufacturedQuantity: 5000, manufacturedAt: day(-3), expiryDate: '2027-11-30' }, staff);
+  const bulk = await post('/bulk-batches', { code: 'BULK-HO-26', formulationName: 'Hair Oil', unit: 'G', manufacturedQuantity: 5000, manufacturedAt: day(-3), expiryDate: '2027-11-30' }, staff);
+
+  // TASK-26: raw materials that arrived (synthetic suppliers), and what the bulk batch used.
+  for (const [materialName, quantity, unit, ago, supplier, note] of [
+    ['Coconut oil', 20, 'KG', 12, 'Synthetic Oils Pune', 'first drum'],
+    ['Coconut oil', 5000, 'G', 4, 'Synthetic Oils Pune'],
+    ['Beeswax', 3, 'KG', 9, 'Synthetic Hive Traders'],
+    ['Rose water', 5, 'L', 6, 'Synthetic Botanicals'],
+    ['Glass bottles 50 ml', 200, 'PCS', 6, 'Synthetic Packaging'],
+  ]) await post('/raw-materials/receipts', { materialName, quantity, unit, receivedOn: day(-ago), supplier, ...(note ? { note } : {}) }, staff);
+  await post('/raw-material-references', { bulkBatchId: bulk.id, materialName: 'Coconut oil', quantity: 4.5, unit: 'kg' }, staff);
+  await post('/raw-material-references', { bulkBatchId: bulk.id, materialName: 'Beeswax', quantity: 250, unit: 'g' }, staff);
 
   // Yesterday's market, closed.
   const gone = await post('/farmer-market/market-days', { marketDate: day(-1), venue: 'Baner Tuesday Market' }, owner);

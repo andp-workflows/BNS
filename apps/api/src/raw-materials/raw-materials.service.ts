@@ -4,6 +4,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 
+import { Prisma } from '@prisma/client';
+
 import { AuditService } from '../audit/audit.service';
 import { dateRange } from '../common/date-range';
 import { PrismaService } from '../prisma/prisma.service';
@@ -11,6 +13,8 @@ import {
   CreateRawMaterialReferenceDto,
   ListRawMaterialReferencesDto,
 } from './raw-materials.dto';
+import { MaterialsService } from './materials.service';
+import { convertUnit, materialKey, parseUnit, UNIT_LABEL } from './units';
 
 const INCLUDE = {
   createdBy: { select: { id: true, fullName: true, role: true } },
@@ -18,17 +22,26 @@ const INCLUDE = {
 
 /**
  * R1 (BRD 10.17): raw-material references on a stock lot or a bulk batch.
- * A reference only: it never touches stock. No edit/delete — a correction is a
- * new entry with a note.
+ * It never touches product stock. TASK-26: it lowers the raw material's on hand
+ * (worked out in MaterialsService). No edit/delete — a correction is a new entry
+ * with a note, with a minus quantity when too much was recorded.
  */
 @Injectable()
 export class RawMaterialsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly materialsService: MaterialsService,
+  ) {}
 
   async create(dto: CreateRawMaterialReferenceDto, actorId: string) {
     if (Boolean(dto.batchId) === Boolean(dto.bulkBatchId)) {
       throw new BadRequestException(
         'Give exactly one of batchId or bulkBatchId',
+      );
+    }
+    if ((dto.quantity ?? 0) < 0 && !dto.note) {
+      throw new BadRequestException(
+        'A minus quantity is a correction: add a note saying what it corrects',
       );
     }
     if (dto.batchId) {
@@ -71,8 +84,25 @@ export class RawMaterialsService {
           unit: ref.unit,
         },
       );
-      return ref;
+      return { ...ref, warning: await this.warning(tx, dto) };
     });
+  }
+
+  /** A warning, never a block: more used than on hand, or a unit that cannot be counted. */
+  private async warning(
+    tx: Prisma.TransactionClient,
+    dto: CreateRawMaterialReferenceDto,
+  ): Promise<string | null> {
+    if (!dto.quantity) return null;
+    const m = await this.materialsService.byName(tx, dto.materialName);
+    if (!m) return null;
+    const unit = parseUnit(dto.unit);
+    if (!unit || convertUnit(1, unit, m.unit) === null) {
+      return `${m.name} is kept in ${UNIT_LABEL[m.unit]}, so this entry${dto.unit ? ` in "${dto.unit}"` : ' without a unit'} does not change its quantity on hand.`;
+    }
+    return dto.quantity > 0 && m.onHand < 0
+      ? `This is more ${m.name} than is on hand: now ${m.onHand} ${UNIT_LABEL[m.unit]}. Record the arrival in Raw Materials if it is missing.`
+      : null;
   }
 
   list(q: ListRawMaterialReferencesDto) {
@@ -88,13 +118,22 @@ export class RawMaterialsService {
     });
   }
 
-  /** Distinct material names used before (autocomplete). */
+  /** Material names for autocomplete: the Raw Materials list, and names used before. */
   async materials() {
-    const rows = await this.prisma.rawMaterialReference.findMany({
-      distinct: ['materialName'],
-      select: { materialName: true },
-      orderBy: { materialName: 'asc' },
-    });
-    return rows.map((r) => r.materialName);
+    const [listed, used] = await Promise.all([
+      this.prisma.rawMaterial.findMany({ select: { name: true } }),
+      this.prisma.rawMaterialReference.findMany({
+        distinct: ['materialName'],
+        select: { materialName: true },
+        orderBy: { materialName: 'asc' },
+      }),
+    ]);
+    const names = new Map<string, string>();
+    for (const n of [
+      ...listed.map((m) => m.name),
+      ...used.map((r) => r.materialName),
+    ])
+      if (!names.has(materialKey(n))) names.set(materialKey(n), n);
+    return [...names.values()].sort((a, b) => a.localeCompare(b));
   }
 }

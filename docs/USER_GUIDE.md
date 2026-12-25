@@ -38,11 +38,37 @@ Words in **bold** are the buttons or menu items you will see.
 ### Orders, from entry to delivery
 1. **Orders → Create Order**: customer and products. The price comes from the product list. "Available" shows stock minus orders not yet packed.
    - A website order for more than is available is refused. A direct order is allowed, with a warning.
-2. Record a payment (**Payments**). Change the order to **CONFIRMED**.
-3. **Invoices**: create the invoice once a payment is recorded.
+2. Open the order (**View**) and change **Status** to **CONFIRMED**. Record a payment: the **Record a payment** link under the order opens **Payments** with the order chosen.
+3. Create the invoice: **Create invoice** under the order, or **Invoices**. See "Invoices, step by step" below.
 4. **Packaging**: Staff choose the batch and quantity for each product and **Save as packed** — stock goes down at that moment.
 5. **Dispatch**: ready → dispatched → delivered. A website order is not dispatched until it is fully paid.
 6. Cancelling: before packing, anyone can cancel. After packing (not yet dispatched), only you can cancel, and the stock goes back to the same batches. A dispatched order cannot be cancelled.
+
+### Invoices, step by step (TASK-26)
+An invoice needs two things: the order is **CONFIRMED**, and **a payment is recorded** (part of the amount is enough). It does **not** have to be packed first. Business details are optional; without them those lines are left off.
+1. **Orders → View**, change **Status** to **CONFIRMED**.
+2. Next to **Invoice:** click **Record a payment**, enter the amount and mode, **Create Payment**.
+3. Back on the order click **Create invoice** (or **Invoices**, and choose the order under **Ready to invoice**), then **Create Invoice**.
+4. **PDF** in Invoice History downloads it.
+- Orders under **Not ready yet** say what is missing; choose one for a link to fix it.
+- Payment mode **PENDING** means nothing is collected yet (amount 0). The invoice still waits for a payment.
+- One invoice per order. Farmers Market stall sales have no invoice.
+
+### From a bulk batch to packets, step by step (TASK-26)
+**Once, in Products:** every packet size is its own product. Use the **same name** for all sizes (Hair Oil 45 g, Hair Oil 90 g), fill in **Pack weight** and its unit, and keep them active.
+1. **Batches → New bulk batch**: in **Formulation (product name)** choose the product from the list. The line below says which sizes it can be packed into. Enter quantity, unit and dates, **Create bulk batch**.
+2. Click the batch code. Under **Pack now** choose the size and the **Units** (number of packets). **+ Add size** for another size.
+3. Check "This run uses … Remaining after …", then **Pack into stock**. Each size becomes a stock lot with the batch's expiry date.
+- **No packet sizes are set up for this batch** means the name, unit or pack weight does not match a product. The reason is on the screen. For a new product or size the Owner clicks **Add packet size** there (weight, price; the product code is suggested). If the batch was recorded under the wrong name, the Owner chooses the right product there and clicks **Use this product** (only before the first packing).
+
+### Raw materials, step by step (TASK-26)
+**Record an arrival (Owner and Staff):** **Make → Raw Materials → Receive**. Choose the material (or **+ New material** and its name), quantity, unit and date; supplier and note are optional. **Save arrival**.
+- **On hand** = received minus used on batches. kg/g and L/ml are converted.
+- **Used in a batch:** open the bulk batch (or **Batch card** on a stock lot) → **Raw materials** → material, quantity, unit → **Add**. Using more than is on hand shows a message but is saved. Product stock never changes.
+- **Receipts:** filter by material and date, **Download Excel**. **Import from Excel** adds many arrivals from a template; the same file twice adds nothing.
+- **A mistake:** record the difference with a minus quantity and a note. Entries are never edited.
+- **Already on the shelf:** record it once with **Receive** and the note "opening stock".
+- No costs or prices.
 
 ### Dues
 - **Payments → Dues** shows every open amount (orders and market sales), by customer.
@@ -93,7 +119,7 @@ The Excel import above is the easiest way. The older CSV screen still works:
 ## Part 2 — Staff
 
 ### Logging in
-- Open the app, enter your email and password, **Login**. After ten wrong passwords in a minute you have to wait a minute.
+- Open the app, enter your email and password, **Sign in**. After ten wrong passwords in a minute you have to wait a minute.
 
 ### Packing an order
 1. **Packaging**, open the order (**View**), **Mark packed**.

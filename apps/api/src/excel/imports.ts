@@ -1,5 +1,5 @@
 import { BadRequestException, HttpException, Injectable } from '@nestjs/common';
-import { PackUnit, ProductApproval } from '@prisma/client';
+import { PackUnit, ProductApproval, RawMaterialUnit } from '@prisma/client';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
 
@@ -21,6 +21,8 @@ import {
   applyProductRules,
   ProductsService,
 } from '../products/services/products.service';
+import { MaterialsService, todayIst } from '../raw-materials/materials.service';
+import { convertUnit, materialKey, UNIT_LABEL } from '../raw-materials/units';
 import {
   buildTemplate,
   CellError,
@@ -31,11 +33,12 @@ import {
 } from './sheet';
 
 /**
- * TASK-21 WP-D: the four Excel imports. Each one: template → upload → dry run (counts and
+ * TASK-21 WP-D: the Excel imports. Each one: template → upload → dry run (counts and
  * every problem by row and column) → confirm. Confirm validates again and only writes rows
  * without problems; re-running the same file imports nothing new. The rules are the ones the
  * screens use: opening stock reuses the TASK-13 import, products the Product Master rules,
- * customers the phone matching and duplicate rules, pre-orders the market-day rules.
+ * customers the phone matching and duplicate rules, pre-orders the market-day rules,
+ * raw materials (TASK-26) the Receive rules.
  */
 
 export const IMPORT_KINDS = [
@@ -43,6 +46,7 @@ export const IMPORT_KINDS = [
   'products',
   'customers',
   'pre-orders',
+  'raw-materials',
 ] as const;
 export type ImportKind = (typeof IMPORT_KINDS)[number];
 /** Owner-only imports (the data is Owner-only today). */
@@ -139,6 +143,7 @@ export class ImportsService {
     private readonly products: ProductsService,
     private readonly customers: CustomersService,
     private readonly market: FarmerMarketService,
+    private readonly materials: MaterialsService,
   ) {}
 
   // ------------------------------------------------------------- specs
@@ -252,6 +257,74 @@ export class ImportsService {
             required: true,
             help: 'Units ordered.',
             example: 2,
+          },
+        ],
+      };
+    }
+    if (kind === 'raw-materials') {
+      const names = (await this.materials.list()).map((m) => m.name);
+      return {
+        sheet: 'Raw materials',
+        title: 'Raw materials that arrived: one row per arrival.',
+        intro: [
+          'A material that is not on the list yet is added, in the unit of its first row.',
+          'An arrival that is already recorded (same material, date, quantity, unit and supplier) is skipped, so uploading the same file again adds nothing.',
+        ],
+        columns: [
+          {
+            key: 'material',
+            header: 'Material',
+            required: true,
+            maxLength: 120,
+            suggest: names,
+            help: 'Pick from the list, or type a new name.',
+            example: 'Test coconut oil',
+            width: 28,
+          },
+          {
+            key: 'quantity',
+            header: 'Quantity',
+            type: 'number',
+            min: 0,
+            above: true,
+            required: true,
+            help: 'How much arrived.',
+            example: 25,
+          },
+          {
+            key: 'unit',
+            header: 'Unit',
+            type: 'enum',
+            options: Object.values(UNIT_LABEL),
+            required: true,
+            help: 'The unit of the quantity.',
+            example: 'kg',
+            width: 10,
+          },
+          {
+            key: 'received_on',
+            header: 'Date received',
+            type: 'date',
+            required: true,
+            help: 'The day it arrived. Not in the future.',
+            example: '2026-12-01',
+            width: 16,
+          },
+          {
+            key: 'supplier',
+            header: 'Supplier',
+            maxLength: 150,
+            help: 'Who it came from.',
+            example: 'Synthetic Supplier',
+            width: 24,
+          },
+          {
+            key: 'note',
+            header: 'Note',
+            maxLength: 500,
+            help: 'For example the bill number or the drum.',
+            example: 'second drum',
+            width: 28,
           },
         ],
       };
@@ -446,6 +519,7 @@ export class ImportsService {
       products: () => this.productRows(ok, opts),
       customers: () => this.customerRows(ok, opts),
       'pre-orders': () => this.preOrderRows(ok, opts),
+      'raw-materials': () => this.rawMaterialRows(ok, opts),
     }[kind];
     const out = await go();
     if (typeof out === 'string')
@@ -801,6 +875,90 @@ export class ImportsService {
       }
     }
     return { lines: all, imported };
+  }
+
+  private async rawMaterialRows(
+    rows: UploadRow[],
+    opts: { confirm: boolean; actorId: string },
+  ) {
+    const unitOf = new Map(
+      (await this.materials.list()).map((m) => [materialKey(m.name), m.unit]),
+    );
+    const units = Object.entries(UNIT_LABEL) as [RawMaterialUnit, string][];
+    const same = (x: {
+      material: string;
+      receivedOn: string;
+      quantity: number;
+      unit: RawMaterialUnit;
+      supplier: string | null;
+    }) =>
+      [
+        materialKey(x.material),
+        x.receivedOn,
+        x.quantity,
+        x.unit,
+        materialKey(x.supplier ?? ''),
+      ].join('|');
+    // Counted, so two equal arrivals on one day in the file are both imported the first time.
+    const recorded = new Map<string, number>();
+    for (const r of await this.materials.receipts({}))
+      recorded.set(same(r), (recorded.get(same(r)) ?? 0) + 1);
+
+    const plan: { line: ImportLine; apply?: () => Promise<unknown> }[] = [];
+    for (const r of rows) {
+      const v = r.values;
+      const item = {
+        material: str(v.material),
+        quantity: Number(v.quantity),
+        unit: units.find(([, l]) => l === v.unit)![0],
+        receivedOn: str(v.received_on),
+        supplier: str(v.supplier) || null,
+      };
+      const line: ImportLine = {
+        row: r.row,
+        status: 'NEW',
+        label: `${item.material} · ${item.quantity} ${UNIT_LABEL[item.unit]} · ${item.receivedOn}`,
+        messages: [],
+      };
+      const entry: (typeof plan)[number] = { line };
+      plan.push(entry);
+      const key = materialKey(item.material);
+      const kept = unitOf.get(key);
+      if (item.receivedOn > todayIst())
+        line.messages.push('Date received: cannot be in the future');
+      if (kept && convertUnit(1, item.unit, kept) === null)
+        line.messages.push(
+          `Unit: ${item.material} is kept in ${UNIT_LABEL[kept]}; ${UNIT_LABEL[item.unit]} cannot be converted to it`,
+        );
+      if (line.messages.length) {
+        line.status = 'ERROR';
+        continue;
+      }
+      const left = recorded.get(same(item)) ?? 0;
+      if (left > 0) {
+        recorded.set(same(item), left - 1);
+        line.status = 'SAME';
+        line.messages.push('Already recorded');
+        continue;
+      }
+      if (!kept) {
+        unitOf.set(key, item.unit);
+        line.messages.push('New material');
+      }
+      entry.apply = () =>
+        this.materials.receive(
+          {
+            materialName: item.material,
+            quantity: item.quantity,
+            unit: item.unit,
+            receivedOn: item.receivedOn,
+            supplier: item.supplier ?? undefined,
+            note: str(v.note) || undefined,
+          },
+          opts.actorId,
+        );
+    }
+    return this.applyPlan(plan, opts.confirm);
   }
 
   private async applyPlan(

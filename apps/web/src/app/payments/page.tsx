@@ -130,6 +130,7 @@ export default function PaymentsPage() {
 
       setPayments(paymentsResponse.data?.data ?? []);
       setOrders(ordersResponse.data?.data ?? []);
+      return (paymentsResponse.data?.data ?? []) as Payment[];
     } catch (err) {
       console.error("Failed to load payment data:", err);
 
@@ -141,7 +142,23 @@ export default function PaymentsPage() {
 
   useEffect(() => {
     const initialize = async () => {
-      await loadData();
+      const loaded = await loadData();
+      // From an order or the Invoices page: that order is already chosen. One order has one
+      // payment record, so an order saved as PENDING opens that record to update it.
+      const wanted = new URLSearchParams(window.location.search).get("order");
+      if (!wanted) return;
+      const existing = loaded?.find((p) => p.orderId === wanted);
+      if (existing) {
+        setEditingPaymentId(existing.id);
+        setForm({
+          orderId: wanted,
+          mode: existing.mode === "PENDING" ? "UPI" : existing.mode,
+          amount: Number(existing.amount) > 0 ? String(existing.amount) : "",
+          paymentDate: new Date().toISOString().slice(0, 16),
+        });
+      } else {
+        setForm((current) => ({ ...current, orderId: wanted }));
+      }
     };
 
     void initialize();
@@ -189,9 +206,11 @@ export default function PaymentsPage() {
       return;
     }
 
-    const amount = Number(form.amount);
+    // "Pending" means nothing collected yet: the amount is 0 (same rule as the API).
+    const pending = form.mode === "PENDING";
+    const amount = pending ? 0 : Number(form.amount);
 
-    if (!form.amount || Number.isNaN(amount) || amount <= 0) {
+    if (!pending && (!form.amount || Number.isNaN(amount) || amount <= 0)) {
       setError("Please enter a valid payment amount.");
       return;
     }
@@ -461,7 +480,8 @@ export default function PaymentsPage() {
               type="number"
               min="0"
               step="0.01"
-              value={form.amount}
+              value={form.mode === "PENDING" ? "0" : form.amount}
+              disabled={form.mode === "PENDING"}
               onChange={(event) =>
                 handleFormChange("amount", event.target.value)
               }

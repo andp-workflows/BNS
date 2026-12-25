@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
+import { invoiceBlocker } from "@/lib/invoice-ready";
 import CsvExport from "@/components/csv-export";
 import { StackTable } from "@bhini/ui";
 
@@ -29,6 +31,7 @@ interface Order {
   id: string;
   orderType: "DIRECT" | "WEBSITE";
   status: string;
+  paymentStatus?: "UNPAID" | "PARTIAL" | "PAID";
   customer?: Customer | null;
   items?: OrderItem[];
 }
@@ -141,6 +144,9 @@ export default function InvoicesPage() {
   useEffect(() => {
     const initialize = async () => {
       await loadData();
+      // From an order's "Create invoice" link: that order is already chosen.
+      const wanted = new URLSearchParams(window.location.search).get("order");
+      if (wanted) setSelectedOrderId(wanted);
     };
 
     void initialize();
@@ -233,9 +239,16 @@ export default function InvoicesPage() {
 
   const invoicedOrderIds = new Set(invoices.map((invoice) => invoice.orderId));
 
-  const availableOrders = orders.filter(
-    (order) => !invoicedOrderIds.has(order.id),
+  // TASK-26: ready orders first; the others stay listed with what is missing.
+  const openOrders = orders.filter(
+    (order) => !invoicedOrderIds.has(order.id) && order.status !== "CANCELLED",
   );
+  const readyOrders = openOrders.filter((order) => !invoiceBlocker(order));
+  const notReadyOrders = openOrders.filter((order) => invoiceBlocker(order));
+  const selectedOrder = openOrders.find((order) => order.id === selectedOrderId);
+  const blocker = selectedOrder ? invoiceBlocker(selectedOrder) : null;
+  const orderLabel = (order: Order) =>
+    `${order.customer?.customerName ?? "No customer"} — ${order.orderType} — ${order.id.slice(0, 8)}`;
 
   const totalInvoices = invoices.length;
 
@@ -292,11 +305,11 @@ export default function InvoicesPage() {
 
         <div className="rounded-2xl border border-line bg-white p-5 shadow-sm">
           <p className="text-sm text-grey-600">
-            Orders Available for Invoicing
+            Orders Ready for Invoicing
           </p>
 
           <p className="mt-2 text-2xl font-bold text-ink">
-            {availableOrders.length}
+            {readyOrders.length}
           </p>
         </div>
       </section>
@@ -309,7 +322,7 @@ export default function InvoicesPage() {
           </h2>
 
           <p className="mt-1 text-sm text-grey-600">
-            Generate an invoice for an existing order.
+            An order can be invoiced once it is confirmed and a payment is recorded. It does not have to be packed first.
           </p>
         </div>
 
@@ -330,12 +343,24 @@ export default function InvoicesPage() {
             >
               <option value="">Select an order</option>
 
-              {availableOrders.map((order) => (
-                <option key={order.id} value={order.id}>
-                  {order.customer?.customerName ?? "No customer"} —{" "}
-                  {order.orderType} — {order.id.slice(0, 8)}
-                </option>
-              ))}
+              {readyOrders.length > 0 && (
+                <optgroup label="Ready to invoice">
+                  {readyOrders.map((order) => (
+                    <option key={order.id} value={order.id}>
+                      {orderLabel(order)}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+              {notReadyOrders.length > 0 && (
+                <optgroup label="Not ready yet">
+                  {notReadyOrders.map((order) => (
+                    <option key={order.id} value={order.id}>
+                      {orderLabel(order)} ({invoiceBlocker(order)?.short})
+                    </option>
+                  ))}
+                </optgroup>
+              )}
             </select>
 
             {selectedOrderId && (
@@ -348,12 +373,26 @@ export default function InvoicesPage() {
                 )}
               </p>
             )}
+
+            {blocker && (
+              <p
+                id="invoice-blocker"
+                role="status"
+                className="mt-3 rounded-xl border border-sand-200 bg-sand-100 px-4 py-3 text-sm text-ink"
+              >
+                {blocker.text}{" "}
+                <Link href={blocker.href} className="font-semibold underline">
+                  {blocker.link}
+                </Link>
+              </p>
+            )}
           </div>
 
-          <div className="flex items-end">
+          <div className="flex items-start md:pt-7">
             <button
               type="submit"
-              disabled={saving || !selectedOrderId}
+              disabled={saving || !selectedOrderId || Boolean(blocker)}
+              aria-describedby={blocker ? "invoice-blocker" : undefined}
               className="h-12 w-full rounded-xl bg-sand-500 px-6 text-sm font-semibold text-ink transition hover:bg-sand-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-60 md:w-auto"
             >
               {saving ? "Creating..." : "Create Invoice"}

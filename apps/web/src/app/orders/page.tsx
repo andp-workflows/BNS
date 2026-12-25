@@ -4,6 +4,7 @@ import ExportButtons from "@/components/export-buttons";
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import api from "@/lib/api";
+import { invoiceBlocker } from "@/lib/invoice-ready";
 import { StackTable, StatusPill, type Tone } from "@bhini/ui";
 
 type OrderType = "DIRECT" | "WEBSITE";
@@ -108,6 +109,26 @@ const orderStatuses = [
   "CANCELLED",
 ];
 
+/** TASK-26: the way from an order to its invoice, or what has to happen first. */
+function InvoiceStep({ order }: { order: Order }) {
+  const blocker = invoiceBlocker(order);
+  // Confirming happens right here (Status above), so no link to this same screen.
+  const here = blocker?.href.startsWith("/orders");
+  return (
+    <p data-testid="invoice-step" className="mt-4 rounded-lg border border-line bg-paper px-4 py-3 text-sm text-ink">
+      <span className="font-semibold">Invoice: </span>
+      {!blocker && "ready to create. "}
+      {here && "first change Status (above) to CONFIRMED, then record a payment."}
+      {blocker && !here && `${blocker.text} `}
+      {!here && (
+        <Link href={blocker?.href ?? `/invoices?order=${order.id}`} className="font-semibold underline">
+          {blocker?.link ?? "Create invoice"}
+        </Link>
+      )}
+    </p>
+  );
+}
+
 function getErrorMessage(error: unknown) {
   if (typeof error === "object" && error !== null && "response" in error) {
     const response = (
@@ -188,7 +209,8 @@ export default function OrdersPage() {
 
       setTotal(Number(ordersResponse.headers?.["x-total-count"] ?? 0));
       setPage(targetPage);
-      setIsOwner(meResponse.data?.data?.role === "ADMIN");
+      const owner = meResponse.data?.data?.role === "ADMIN";
+      setIsOwner(owner);
 
       const orderData = ordersResponse.data?.data;
       const customerData = customersResponse.data?.data;
@@ -205,6 +227,7 @@ export default function OrdersPage() {
       );
 
       setProducts(Array.isArray(productData) ? productData : []);
+      return owner;
     } catch (err) {
       console.error("Failed to load order data:", err);
 
@@ -217,19 +240,24 @@ export default function OrdersPage() {
   // TASK-13 WP-E (P24): run-once load through a ref to the latest loadData
   // (same behaviour as before, without a stale-closure lint warning).
   const loadDataRef = useRef(loadData);
+  const viewOrderRef = useRef(handleViewOrder);
   useEffect(() => {
     loadDataRef.current = loadData;
+    viewOrderRef.current = handleViewOrder;
   });
 
   useEffect(() => {
     const initialize = async () => {
-      await loadDataRef.current();
+      const owner = await loadDataRef.current();
+      // From the Invoices page: open that order at once.
+      const wanted = new URLSearchParams(window.location.search).get("order");
+      if (wanted) await viewOrderRef.current(wanted, owner);
     };
 
     void initialize();
   }, []);
 
-  async function handleViewOrder(orderId: string) {
+  async function handleViewOrder(orderId: string, owner = isOwner) {
     setError("");
     setSuccess("");
     setDetailsLoading(true);
@@ -238,7 +266,7 @@ export default function OrdersPage() {
       const response = await api.get(`/orders/${orderId}`);
 
       setSelectedOrder(response.data?.data ?? null);
-      await loadHistory(orderId);
+      await loadHistory(orderId, owner);
     } catch (err) {
       console.error("Failed to load order details:", err);
 
@@ -249,8 +277,8 @@ export default function OrdersPage() {
   }
 
   // O5: order history — Owner only, like the other activity views.
-  async function loadHistory(orderId: string) {
-    if (!isOwner) {
+  async function loadHistory(orderId: string, owner = isOwner) {
+    if (!owner) {
       setHistory([]);
       return;
     }
@@ -1061,6 +1089,10 @@ export default function OrdersPage() {
             <Badge label="Invoice" value={selectedOrder.invoiceStatus} />
             <Badge label="Dispatch" value={selectedOrder.dispatchStatus} />
           </div>
+
+          {selectedOrder.status !== "CANCELLED" && selectedOrder.invoiceStatus !== "INVOICED" && (
+            <InvoiceStep order={selectedOrder} />
+          )}
 
           {isOwner ? (
             <div className="mt-6" data-testid="order-history">

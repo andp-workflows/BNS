@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist } from "next/font/google";
+import { Merriweather_Sans } from "next/font/google";
 import { site } from "../../content/shop.config";
 import { c } from "@/lib/c";
 import { BagProvider } from "@/components/store";
 import "./globals.css";
 
 // Self-hosted at build time (like apps/web), so the CSP stays 'self'. Swap + size-adjust: no layout shift.
-const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], axes: ["opsz"], display: "swap" });
+// TASK-26: one family for titles and text (Amrita's choice, 25 Dec 2026). Variable file, so 400–800 come from one download.
+const merriweather = Merriweather_Sans({ variable: "--font-merriweather", subsets: ["latin"], display: "swap" });
 
 const url = process.env.SHOP_PUBLIC_URL ?? "http://localhost:5100";
 
@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${geist.variable} ${bricolage.variable}`}>
+    <html lang="en-IN" className={merriweather.variable}>
       <body>
         <BagProvider>{children}</BagProvider>
       </body>
