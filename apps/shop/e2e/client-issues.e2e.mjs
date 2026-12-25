@@ -257,7 +257,8 @@ await test('C16', 'A batch that uses material lowers on hand; using more than is
   const s = p.getByTestId('raw-materials');
   const use = async (n, unit) => {
     await s.getByLabel('Material', { exact: true }).fill(wax);
-    assert.equal(await s.getByLabel('Material unit').inputValue(), 'kg');
+    // Typed before the list has loaded, the unit still fills in.
+    await p.waitForFunction(() => document.querySelector('[aria-label="Material unit"]').value === 'kg');
     await s.getByLabel('Material quantity').fill(String(n));
     await s.getByLabel('Material unit').fill(unit);
     await s.getByRole('button', { name: 'Add', exact: true }).click();

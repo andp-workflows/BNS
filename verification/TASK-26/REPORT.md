@@ -12,7 +12,9 @@ Branch `task/26-client-issues`. Decisions: D105–D109 in `docs/DECISIONS_PENDIN
 | Website font | Her choice, Option 1. | Merriweather Sans everywhere on the website; old fonts removed there. The staff system is unchanged. | `0ed5b46`, `04bda42` |
 | Landing page | — | Compared with her sketch and the meetings: `LANDING_PARITY.md`. Previews in `landing/`. | — |
 
-**How it was reproduced:** on a local copy with the same code and the same synthetic data as staging, because the staging Owner password was not available.
+**Also fixed:** on a batch, the material's unit stayed empty if the name was typed before the materials list had loaded; the clean final run caught it (`b6199f8`).
+
+**How it was reproduced:** first on a local copy with the same code and synthetic data. The packing problem was then seen on live staging too, on the demo batch, before it was fixed there on screen.
 
 **Database:** one additive migration, `20261225000000_raw_material_receipts` (two new tables). Nothing existing changes.
 
@@ -20,7 +22,7 @@ Branch `task/26-client-issues`. Decisions: D105–D109 in `docs/DECISIONS_PENDIN
 
 New: `apps/api/src/raw-materials/task26.e2e.spec.ts` (9 tests) and `apps/shop/e2e/client-issues.e2e.mjs` (18 screen tests).
 
-Full regression on `19c4475` (later commits only change documents):
+Final full regression, one clean run on `b6199f8` (later commits only change documents and screenshots):
 
 | Check | Result |
 |---|---|
@@ -29,11 +31,34 @@ Full regression on `19c4475` (later commits only change documents):
 | Shop unit / shop e2e (with axe and contrast) | 38 / 38, 31 / 31 |
 | Market e2e / client issues e2e | 7 / 7, 18 / 18 |
 | Builds, typecheck, lint, palette (api, web, shop, ui) | pass |
-| Staff-system sweep: every screen, Owner and Staff, 390 / 834 / 1440 | 132 views, 0 problems |
-| Crawl: every page and button, staff system and website | 0 findings |
+| Staff-system sweep: every screen, Owner and Staff, 390 / 834 / 1440 | 132 views, 0 problems (only the known 401 console line at sign-in) |
+| Crawl: every page and button, staff system and website | 184 visits, 801 clicks, 0 findings |
 
-The computer slept for about 2.5 hours in the middle of the run. Suites 07 and 08 and the crawl failed because of that, and all three passed when run again.
+An earlier clean run on the merge `935d11c` was stopped at 16/18 client-issue tests: it caught the empty unit described above. After the fix, everything was run again from the start, and nothing had to be repeated.
 
-## Live staging
+## Live staging, 25 Dec 2026
 
-__LIVE__
+Signed in as Owner on https://bns-ops.vercel.app; only synthetic records were used. Screenshots are in `live/`.
+
+| Check | Result | Screenshot |
+|---|---|---|
+| Render and Vercel on the new version, `/health` | UP, database CONNECTED; migration applied | |
+| Order that is not ready | Says "Confirm this order…" with a link | `owner-01` |
+| Invoice from Invoices | INV-2026-0003, order 6f2e3994, ₹235 | `owner-02` |
+| Invoice from the order page | INV-2026-0004, order 0bf930bf, ₹235 | `owner-03`, `owner-04` |
+| PENDING payment with amount 0 | Saved, order c69282c8 | `owner-05` |
+| Demo bulk batch BULK-HO-26 | Reason shown; pointed at Hair Oil; 60 g added with **Add packet size**; packed 10 × 60 g and 20 × 45 g; 3,500 g left | `owner-06` to `owner-09` |
+| Child batches in Stock | BULK-HO-26/HAIR-OIL-60 (10) and /HAIR-OIL-45 (20) | `owner-10` |
+| Batch uses 2 kg coconut oil | On hand 25 → 23 kg | `owner-11`, `owner-12` |
+| Excel import | 5 sample arrivals imported | |
+| Add material, Receive | Shea butter added, 4 kg received, on hand 4 kg | `owner-12` |
+| Receipts → Download Excel | Download started. The file's contents are checked by test C17, not opened here | `owner-13` |
+| Business details | Sample name, address, phone and email saved; GSTIN left empty | `owner-14` |
+| Website font | Merriweather Sans on every page checked at 390, 834 and 1440, bag/checkout included; no page overflow | `shop-*`, `font/` |
+| Demo website order | CD559F4C, paid with the demo payment | `live-order-390.png` |
+
+The website has no separate cart page: the bag is part of `/checkout`.
+
+**Staging data:** no reseed. The sample data was added through the screens, so **no login and no Vercel value changed**. Two customers and one Indigo bulk batch that are not from the sample data were left alone.
+
+**Known small thing:** in Activity, the filter shows the technical name "RawMaterialReceipt".

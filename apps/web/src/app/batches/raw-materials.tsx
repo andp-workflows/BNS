@@ -16,6 +16,14 @@ interface Ref {
 }
 
 const UNIT: Record<string, string> = { KG: "kg", G: "g", L: "L", ML: "ml", PCS: "pcs" };
+interface Form {
+  materialName: string;
+  quantity: string;
+  /** null: not typed, so the material's own unit. */
+  unit: string | null;
+  note: string;
+}
+const EMPTY: Form = { materialName: "", quantity: "", unit: null, note: "" };
 const input = "rounded-lg border border-line bg-white px-2 py-1.5 text-sm";
 
 /** TASK-10 R1 (BRD 10.17): raw materials used for a stock lot or a bulk batch. Lowers raw materials on hand (TASK-26), never product stock. */
@@ -24,9 +32,11 @@ export default function RawMaterials({ batchId, bulkBatchId }: { batchId?: strin
   const [names, setNames] = useState<string[]>([]);
   const [units, setUnits] = useState<Record<string, string>>({});
   const [warning, setWarning] = useState("");
-  const [form, setForm] = useState({ materialName: "", quantity: "", unit: "", note: "" });
+  const [form, setForm] = useState<Form>(EMPTY);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  // Until a unit is typed, the material's own unit is used, also when the list loads after the name was typed.
+  const unit = form.unit ?? units[form.materialName.trim().toLowerCase()] ?? "";
   const listId = `rm-names-${batchId ?? bulkBatchId}`;
 
   const load = useCallback(async () => {
@@ -61,12 +71,12 @@ export default function RawMaterials({ batchId, bulkBatchId }: { batchId?: strin
         ...(batchId ? { batchId } : { bulkBatchId }),
         materialName: form.materialName.trim(),
         ...(form.quantity ? { quantity: Number(form.quantity) } : {}),
-        ...(form.unit.trim() ? { unit: form.unit.trim() } : {}),
+        ...(unit.trim() ? { unit: unit.trim() } : {}),
         ...(form.note.trim() ? { note: form.note.trim() } : {}),
       });
       setWarning(saved.data?.data?.warning ?? "");
       setNotice(`Recorded ${form.materialName.trim()}.`);
-      setForm({ materialName: "", quantity: "", unit: "", note: "" });
+      setForm(EMPTY);
       await load();
     } catch (err) {
       const m = (err as { response?: { data?: { message?: string | string[] } } })?.response?.data?.message;
@@ -86,13 +96,13 @@ export default function RawMaterials({ batchId, bulkBatchId }: { batchId?: strin
       {warning && <p role="status" data-testid="material-warning" className="mt-2 rounded border border-sand-200 bg-sand-100 px-3 py-2 text-sm text-ink">{warning}</p>}
       <form onSubmit={save} className="mt-3 flex flex-wrap items-end gap-2">
         <input aria-label="Material" required list={listId} placeholder="Material" value={form.materialName}
-          onChange={(e) => setForm({ ...form, materialName: e.target.value, unit: units[e.target.value.trim().toLowerCase()] ?? form.unit })} className={`${input} w-48`} />
+          onChange={(e) => setForm({ ...form, materialName: e.target.value, unit: null })} className={`${input} w-48`} />
         <datalist id={listId}>
           {names.map((n) => <option key={n} value={n} />)}
         </datalist>
         <input aria-label="Material quantity" type="number" step="0.01" placeholder="Qty" value={form.quantity}
           onChange={(e) => setForm({ ...form, quantity: e.target.value })} className={`${input} w-24`} />
-        <input aria-label="Material unit" required={Boolean(form.quantity)} list={`${listId}-units`} placeholder="Unit (kg, L…)" value={form.unit}
+        <input aria-label="Material unit" required={Boolean(form.quantity)} list={`${listId}-units`} placeholder="Unit (kg, L…)" value={unit}
           onChange={(e) => setForm({ ...form, unit: e.target.value })} className={`${input} w-28`} />
         <datalist id={`${listId}-units`}>
           {Object.values(UNIT).map((u) => <option key={u} value={u} />)}
