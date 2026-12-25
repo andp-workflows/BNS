@@ -5,8 +5,8 @@
 
 @source "../../../../packages/ui/src";
 
-/* TASK-26: the website uses Merriweather Sans everywhere. OPS keeps the fonts in @bhini/ui/theme.css. */
-:root {
+/* TASK-26: the website uses Merriweather Sans everywhere. OPS sets its own fonts in its globals.css. */
+@theme {
   --font-sans: var(--font-merriweather), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-merriweather), ui-sans-serif, system-ui, sans-serif;
 }

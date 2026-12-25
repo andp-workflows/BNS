@@ -6,6 +6,12 @@
 /* Scan the shared components for class names. */
 @source "../../../../packages/ui/src";
 
+/* OPS fonts: next/font (layout.tsx) sets both variables on <html>. */
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+}
+
 * {
   box-sizing: border-box;
 }

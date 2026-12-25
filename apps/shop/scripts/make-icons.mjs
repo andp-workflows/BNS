@@ -1,4 +1,5 @@
 // Draws the leaf logo to icon.svg, the app icons and the Open Graph image (run once; the output is committed).
+// The logo changed since: the committed icons and og.png hold the official logo, so do not run this over them.
 // Playwright is not a dependency of the repo: SHOP_PW_DIR=<folder with node_modules/playwright> node scripts/make-icons.mjs
 import { createRequire } from 'node:module';
 import { writeFileSync } from 'node:fs';
@@ -20,7 +21,7 @@ for (const [name, size, svg] of [['icon-192', 192, tile(2, 5)], ['icon-512', 512
   await page.screenshot({ path: `${out}/icons/${name}.png`, omitBackground: true });
 }
 await page.setViewportSize({ width: 1200, height: 630 });
-await page.setContent(`<body style="margin:0;width:1200px;height:630px;background:#4E5E3E;display:flex;align-items:center;gap:48px;padding:0 90px;box-sizing:border-box;font-family:'Segoe UI',sans-serif">
+await page.setContent(`<link href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:wght@400;700;800&display=swap" rel="stylesheet"><body style="margin:0;width:1200px;height:630px;background:#4E5E3E;display:flex;align-items:center;gap:48px;padding:0 90px;box-sizing:border-box;font-family:'Merriweather Sans',sans-serif">
 <div style="width:260px;height:260px;border-radius:64px;background:#F6F1E7;display:grid;place-items:center;flex:none"><svg width="190" height="190" viewBox="0 0 24 24">${leaf}</svg></div>
 <div><div style="font-size:128px;font-weight:800;letter-spacing:-.04em;color:#FFFFFF;line-height:1">bhini</div><div style="font-size:34px;font-weight:700;letter-spacing:.28em;color:#DDE4CF;text-transform:uppercase">naturals</div><div style="font-size:38px;color:#EDF0E4;margin-top:28px">Small-batch care, made fresh in Pune.</div></div></body>`);
 await page.screenshot({ path: `${out}/og.png` });

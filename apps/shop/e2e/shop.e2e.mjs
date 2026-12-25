@@ -1,7 +1,9 @@
 // TASK-17 shop end-to-end tests on a fresh disposable database (run through e2e/run.mjs, never by hand on bhini_demo).
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { call, DB, login, OWNER, SHOP, sleep, STAFF, start, stop } from '../../../scripts/demo/lib.mjs';
+import { checkFonts, STALE } from './fonts.mjs';
 import { AxeBuilder, ctxFor, launch } from './pw.mjs';
 
 if (!/^bhini_t17_/.test(DB)) throw new Error('the shop e2e runs only on bhini_t17_* databases');
@@ -852,6 +854,14 @@ await test('E37', 'Billing is gone from the website: /staff goes to the OPS sign
     assert.equal((await p.request.post(SHOP + path, { data: {} })).status(), 404, path);
   }
   assert.ok(!(await (await p.request.get(`${SHOP}/robots.txt`)).text()).includes('/staff'));
+});
+
+await test('E50', 'One font everywhere: the built CSS has no old font; pages, sheets and dialogs are Merriweather Sans, nothing cut', async () => {
+  const dir = fileURLToPath(new URL('../.next/static', import.meta.url));
+  const css = readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.css'));
+  assert.ok(css.length, 'the build has CSS');
+  for (const f of css) assert.doesNotMatch(readFileSync(`${dir}/${f}`, 'utf8'), STALE, f);
+  return checkFonts(visitor, SHOP, `${OUT}/font-fix`);
 });
 
 await b.close();

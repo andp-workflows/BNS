@@ -40,7 +40,7 @@ export function StatusPill({ status, tone, children, size = "md", className }: {
   );
 }
 
-/** Big Bricolage number + label (+ an optional word, never a coloured arrow). */
+/** Big display-face number + label (+ an optional word, never a coloured arrow). */
 export function StatTile({ label, value, hint, trend, tone = "white", testId, className }: { label: ReactNode; value: ReactNode; hint?: ReactNode; trend?: ReactNode; tone?: "white" | "sand" | "leaf" | "ink"; testId?: string; className?: string }) {
   const bg = { white: "bg-white border-line", sand: "bg-sand-100 border-sand-200", leaf: "bg-leaf-100 border-leaf-200", ink: "bg-ink border-ink text-white" }[tone];
   const sub = tone === "ink" ? "text-grey-300" : tone === "white" ? "text-grey-600" : "text-grey-700";

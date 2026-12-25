@@ -62,3 +62,13 @@ The website has no separate cart page: the bag is part of `/checkout`.
 **Staging data:** no reseed. The sample data was added through the screens, so **no login and no Vercel value changed**. Two customers and one Indigo bulk batch that are not from the sample data were left alone.
 
 **Known small thing:** in Activity, the filter shows the technical name "RawMaterialReceipt".
+
+## Correction: website font (after the first deploy)
+
+The first live check missed the phone Filter and Sort sheets: `.bx-sheet` still asked for the removed Geist font, so they showed the device's own font. Fixed in `39309c6`:
+
+- `.bx-sheet` uses the website font. The shared theme no longer names any font; OPS sets its own, unchanged, in `apps/web/src/app/globals.css`.
+- The tagline in the share image (`og.png`) was in Segoe UI; it is now Merriweather Sans. The logo is unchanged.
+- Test E50 (`apps/shop/e2e/fonts.mjs`) fails if the built CSS names an old font, or if any text on any page, sheet or dialog is not Merriweather Sans or is cut, at 390 and 1440. It failed on the live site before the fix.
+
+Screenshots of the fixed build: `font-fix/`. `apps/shop/e2e/design.mjs` still names the old fonts on purpose: it only redraws the old approved mock-up for comparison and is not part of the website.

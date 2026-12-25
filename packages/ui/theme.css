@@ -20,9 +20,7 @@
   --color-line: #ded8cc;
   --color-line-dark: #3a3733;
 
-  /* Fonts: next/font/google sets --font-geist and --font-bricolage on <html>. */
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  /* Fonts: each app sets --font-sans and --font-display in its own globals.css (OPS and the website differ). */
 
   --radius-sm: 12px;
   --radius-md: 16px;
@@ -94,7 +92,7 @@
   .tabular-nums, table {
     font-variant-numeric: tabular-nums;
   }
-  /* Page and card titles use the display face (Bricolage Grotesque). */
+  /* Page and card titles use the display face. */
   h1, h2 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
