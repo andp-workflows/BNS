@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { StackTable } from "@bhini/ui";
+import { StackTable, dmy } from "@bhini/ui";
 
 import api from "@/lib/api";
 import { downloadExport } from "@/lib/download";
@@ -38,8 +38,7 @@ interface Receipt {
 const NEW = "new";
 const today = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
 const qty = (n: number, unit: Unit) => `${n.toLocaleString("en-IN", { maximumFractionDigits: 3 })} ${UNITS[unit]}`;
-const showDate = (d: string) =>
-  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+const showDate = (d: string) => dmy(d);
 const errorText = (err: unknown) => {
   const m = (err as { response?: { data?: { message?: string | string[] } } })?.response?.data?.message;
   return Array.isArray(m) ? m.join(", ") : m || "Something went wrong. Please try again.";

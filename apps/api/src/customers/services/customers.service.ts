@@ -1,3 +1,4 @@
+import { orderTotal } from '../../payment/dues';
 import {
   BadRequestException,
   ConflictException,
@@ -59,6 +60,7 @@ export class CustomersService {
       phoneNormalized,
       email: dto.email,
       address: dto.address,
+      paysAfterDelivery: dto.paysAfterDelivery,
       notes,
       createdById: userId ?? null,
     });
@@ -141,6 +143,7 @@ export class CustomersService {
       address: dto.address,
       notes: dto.notes,
       isActive: dto.isActive,
+      paysAfterDelivery: dto.paysAfterDelivery,
       updatedById: userId ?? null,
     };
 
@@ -244,15 +247,7 @@ export class CustomersService {
 
     const liveOrderValue = data.liveOrders
       .filter((o) => o.status !== 'CANCELLED')
-      .reduce(
-        (sum, o) =>
-          sum +
-          o.items.reduce(
-            (s, i) => s + Number(i.quantity) * Number(i.unitPrice),
-            0,
-          ),
-        0,
-      );
+      .reduce((sum, o) => sum + orderTotal(o), 0);
 
     // TASK-08 P1: one dues rule — order dues (total − collected) + market sale dues.
     const liveDues = (await this.customerRepository.dues([id])).totalDue;

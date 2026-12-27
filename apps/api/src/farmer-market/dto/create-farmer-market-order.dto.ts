@@ -1,5 +1,12 @@
 import { ApiProperty } from '@nestjs/swagger';
+import { Transform } from 'class-transformer';
 import { IsEnum, IsOptional, IsString, IsUUID, Matches } from 'class-validator';
+
+import { normalizePhone } from '../../customers/phone';
+
+/** "+91 90000 00077" and "090000 00077" are the same number as "9000000077". */
+export const cleanPhone = ({ value }: { value: unknown }) =>
+  typeof value === 'string' ? (normalizePhone(value) ?? value.trim()) : value;
 
 enum FarmerMarketOrderTypeDto {
   PRE_ORDER = 'PRE_ORDER',
@@ -35,9 +42,14 @@ export class CreateFarmerMarketOrderDto {
     required: false,
   })
   @IsOptional()
+  @Transform(cleanPhone)
   @IsString()
   @Matches(/^[0-9]{10}$/, {
-    message: 'customerPhone must be a valid 10-digit phone number',
+    message: 'Mobile number: customerPhone needs 10 digits, like 9876543210',
   })
   customerPhone?: string;
+
+  @IsOptional()
+  @IsUUID()
+  pickupPointId?: string;
 }

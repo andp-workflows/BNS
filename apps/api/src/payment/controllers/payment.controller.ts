@@ -14,6 +14,7 @@ import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 
 import { createCsv } from '../../reports/utils/csv.util';
 import { CreatePaymentDto } from '../dto/create-payment.dto';
+import { RecordPaymentDto } from '../dto/record-payment.dto';
 import { DuesQueryDto } from '../dto/dues-query.dto';
 import { PaymentService } from '../services/payment.service';
 import { UpdatePaymentDto } from '../dto/update-payment.dto';
@@ -48,6 +49,18 @@ export class PaymentController {
     @Req() request: AuthenticatedRequest,
   ) {
     return this.paymentService.createPayment(dto, request.user);
+  }
+
+  @Post('record')
+  @ApiOperation({
+    summary:
+      'Record payment: received (added to what was collected) or not received yet (stays due), with an optional shipping charge',
+  })
+  async record(
+    @Body() dto: RecordPaymentDto,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return this.paymentService.record(dto, request.user);
   }
 
   @Get()

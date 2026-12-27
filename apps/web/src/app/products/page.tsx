@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import api from "@/lib/api";
 import AuditHistory from "@/components/AuditHistory";
+import { ProductPhotos } from "@/components/website/home";
 import { StackTable, StatusPill } from "@bhini/ui";
 
 type PackUnit = "G" | "ML" | "PCS";
@@ -16,6 +17,8 @@ interface Product {
   variantOrSize: string;
   category: string | null;
   description: string | null;
+  ingredients: string | null;
+  howToUse: string | null;
   packWeightValue: string | number | null;
   packWeightUnit: PackUnit | null;
   sellingPrice: string | number;
@@ -30,6 +33,8 @@ interface ProductForm {
   variantOrSize: string;
   category: string;
   description: string;
+  ingredients: string;
+  howToUse: string;
   packWeightValue: string;
   packWeightUnit: "" | PackUnit;
   sellingPrice: string;
@@ -44,6 +49,8 @@ const emptyForm: ProductForm = {
   variantOrSize: "",
   category: "",
   description: "",
+  ingredients: "",
+  howToUse: "",
   packWeightValue: "",
   packWeightUnit: "",
   sellingPrice: "",
@@ -74,9 +81,9 @@ const packWeight = (p: Product) =>
 
 function ApprovalBadge({ status }: { status: Approval }) {
   return status === "APPROVED" ? (
-    <StatusPill tone="success" size="sm">APPROVED</StatusPill>
+    <StatusPill tone="success" size="sm">Approved</StatusPill>
   ) : (
-    <StatusPill tone="warning" size="sm">PROVISIONAL</StatusPill>
+    <StatusPill tone="warning" size="sm">Waiting for approval</StatusPill>
   );
 }
 
@@ -134,6 +141,8 @@ export default function ProductsPage() {
       variantOrSize: p.variantOrSize,
       category: p.category ?? "",
       description: p.description ?? "",
+      ingredients: p.ingredients ?? "",
+      howToUse: p.howToUse ?? "",
       packWeightValue: p.packWeightValue === null ? "" : String(Number(p.packWeightValue)),
       packWeightUnit: p.packWeightUnit ?? "",
       sellingPrice: String(Number(p.sellingPrice)),
@@ -148,17 +157,25 @@ export default function ProductsPage() {
     event.preventDefault();
     setError("");
     setSuccess("");
+    const weight = form.packWeightValue && form.packWeightUnit ? `${Number(form.packWeightValue)} ${form.packWeightUnit.toLowerCase()}` : "";
+    const size = form.variantOrSize.trim() || weight;
+    if (!size) {
+      setError("Write a size name (e.g. Small) or the weight of one packet (e.g. 50 g).");
+      return;
+    }
     setSaving(true);
     const payload: Record<string, unknown> = {
       sku: form.sku.trim(),
       productName: form.productName,
-      variantOrSize: form.variantOrSize,
+      variantOrSize: size,
       sellingPrice: Number(form.sellingPrice),
       approvalStatus: form.approvalStatus,
       isActive: form.isActive,
       isWebsiteAvailable: form.isWebsiteAvailable,
       ...(form.category.trim() ? { category: form.category } : {}),
-      ...(form.description.trim() ? { description: form.description } : {}),
+      ...(editing || form.description.trim() ? { description: form.description.trim() } : {}),
+      ...(editing || form.ingredients.trim() ? { ingredients: form.ingredients.trim() } : {}),
+      ...(editing || form.howToUse.trim() ? { howToUse: form.howToUse.trim() } : {}),
       ...(form.packWeightValue && form.packWeightUnit
         ? { packWeightValue: Number(form.packWeightValue), packWeightUnit: form.packWeightUnit }
         : {}),
@@ -166,10 +183,10 @@ export default function ProductsPage() {
     try {
       if (editing) {
         await api.patch(`/products/${editing.id}`, payload);
-        setSuccess(`Saved ${form.productName} ${form.variantOrSize}.`);
+        setSuccess(`Saved ${form.productName} ${size}.`);
       } else {
         await api.post("/products", payload);
-        setSuccess(`Created ${form.productName} ${form.variantOrSize}.`);
+        setSuccess(`Created ${form.productName} ${size}.`);
       }
       setShowForm(false);
       setEditing(null);
@@ -222,8 +239,8 @@ export default function ProductsPage() {
           </h2>
           <form onSubmit={save} className="mt-5 grid gap-4 md:grid-cols-4">
             <div>
-              <label htmlFor="sku" className={labelClass}>SKU</label>
-              <input id="sku" required pattern="[A-Z0-9\-]{3,40}" value={form.sku}
+              <label htmlFor="sku" className={labelClass}>Product code (SKU), the same for every batch of this product, e.g. AN</label>
+              <input id="sku" required pattern="[A-Z0-9\-]{2,40}" title="2 to 40 characters: capital letters, digits and -" value={form.sku}
                 onChange={(e) => setForm({ ...form, sku: e.target.value.toUpperCase() })} className={inputClass} />
             </div>
             <div>
@@ -232,8 +249,8 @@ export default function ProductsPage() {
                 onChange={(e) => setForm({ ...form, productName: e.target.value })} className={inputClass} />
             </div>
             <div>
-              <label htmlFor="variantOrSize" className={labelClass}>Variant / size</label>
-              <input id="variantOrSize" required value={form.variantOrSize}
+              <label htmlFor="variantOrSize" className={labelClass}>Size name (optional), e.g. Small / Medium / Large</label>
+              <input id="variantOrSize" value={form.variantOrSize}
                 onChange={(e) => setForm({ ...form, variantOrSize: e.target.value })} className={inputClass} />
             </div>
             <div>
@@ -242,7 +259,7 @@ export default function ProductsPage() {
                 onChange={(e) => setForm({ ...form, category: e.target.value })} className={inputClass} />
             </div>
             <div>
-              <label htmlFor="packWeightValue" className={labelClass}>Pack weight</label>
+              <label htmlFor="packWeightValue" className={labelClass}>Weight or volume of one packet, e.g. 50 g</label>
               <div className="flex gap-2">
                 <input id="packWeightValue" type="number" min="0.01" step="0.01" value={form.packWeightValue}
                   onChange={(e) => setForm({ ...form, packWeightValue: e.target.value })} className={inputClass} />
@@ -273,7 +290,7 @@ export default function ProductsPage() {
                   });
                 }}
                 className={inputClass}>
-                <option value="PROVISIONAL">Provisional</option>
+                <option value="PROVISIONAL">Waiting for approval</option>
                 <option value="APPROVED">Approved</option>
               </select>
             </div>
@@ -296,9 +313,19 @@ export default function ProductsPage() {
               </label>
             </div>
             <div className="md:col-span-4">
-              <label htmlFor="description" className={labelClass}>Description</label>
-              <textarea id="description" rows={2} value={form.description}
+              <label htmlFor="description" className={labelClass}>Description (on the website: About this product)</label>
+              <textarea id="description" rows={2} maxLength={1000} placeholder="What it is and who it is for" value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })} className={inputClass} />
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="ingredients" className={labelClass}>Ingredients (on the website)</label>
+              <textarea id="ingredients" rows={3} maxLength={2000} placeholder="For example: coconut oil, shea butter, turmeric" value={form.ingredients}
+                onChange={(e) => setForm({ ...form, ingredients: e.target.value })} className={inputClass} />
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="howToUse" className={labelClass}>How to use (on the website)</label>
+              <textarea id="howToUse" rows={3} maxLength={2000} placeholder="For example: lather with water, rinse, keep the bar dry" value={form.howToUse}
+                onChange={(e) => setForm({ ...form, howToUse: e.target.value })} className={inputClass} />
             </div>
             <div className="flex gap-2 md:col-span-4">
               <button type="submit" disabled={saving}
@@ -311,6 +338,13 @@ export default function ProductsPage() {
               </button>
             </div>
           </form>
+        </section>
+      )}
+
+      {isOwner && showForm && editing && (
+        <section id="photos" className="scroll-mt-24 rounded-xl border border-line bg-white p-6 shadow-sm">
+          <h2 className="mb-3 font-semibold text-ink">Photos of {editing.productName} {editing.variantOrSize}</h2>
+          <ProductPhotos key={editing.id} productId={editing.id} name={`${editing.productName} ${editing.variantOrSize}`} />
         </section>
       )}
 
@@ -378,6 +412,7 @@ export default function ProductsPage() {
               ))}
             </tbody>
           </table></StackTable>
+          {!loading && products.length === 0 && <p className="px-4 py-6 text-base text-grey-700">{isOwner ? "No products yet. Add the first one, or load the product list with Excel imports." : "No products yet. Ask the Owner to add them."}</p>}
         </div>
       </section>
     </div>

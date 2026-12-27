@@ -132,7 +132,7 @@ describeDatabase('TASK-18 audit (e2e)', () => {
     const r = await get('/settings', staff);
     expect(r.status).toBe(200);
     expect(body<object>(r)).toMatchObject({
-      paymentModes: ['CASH', 'UPI', 'HDFC', 'PENDING'],
+      paymentModes: ['UPI', 'BANK_TRANSFER', 'HDFC', 'CASH', 'PENDING'],
       roles: [
         { role: 'ADMIN', label: 'Owner' },
         { role: 'EMPLOYEE', label: 'Staff' },

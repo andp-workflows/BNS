@@ -1,0 +1,9 @@
+PASS W1 Plan: cars, pickup points, products
+PASS W2 Import the form again on Tuesday: only the 2 new answers are added; low stock says what to take off the form
+PASS W3 Check & share
+PASS W4 Load both cars, start the market
+PASS W5 Staff phone at two stops: hand over with UPI, walk-in with cash
+PASS W6 Close Car 1 on the phone, Car 2 and the day as Owner; the tally and the report
+PASS W7 An order with shipping, invoiced before payment, not received yet by UPI, then received
+
+7/7 passed

@@ -552,7 +552,7 @@ describeDatabase('TASK-07 Orders (e2e)', () => {
     );
     expect(viaOrder.status).toBe(409);
     expect(message(viaOrder)).toBe(
-      'Website orders must be paid before dispatch',
+      'Website orders must be paid before dispatch: record the payment first',
     );
     const viaDispatch = await call(
       'E7',

@@ -10,6 +10,8 @@ const PRODUCT_AUDIT_FIELDS = [
   'variantOrSize',
   'category',
   'description',
+  'ingredients',
+  'howToUse',
   'packWeightValue',
   'packWeightUnit',
   'sellingPrice',

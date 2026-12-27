@@ -565,7 +565,7 @@ describeDatabase('TASK-12 Production readiness (e2e)', () => {
       dispatchTo(dId, 'DISPATCHED'),
     );
     expect(message(blocked)).toBe(
-      'Website orders must be paid before dispatch',
+      'Website orders must be paid before dispatch: record the payment first',
     );
     await call('E6', 'POST /payments ₹300 (full)', 201, pay(id.web, 300));
     await call(

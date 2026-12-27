@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { applyFilters, bestBeforeByProduct, buildCatalogue, defaultVariant, filterQuery, freshPicks, noFilters, packSizes, priceLines, readFilters, related, type OpsProduct } from "../src/lib/catalogue.ts";
+import { applyFilters, bestBeforeByProduct, buildCatalogue, carouselItems, carouselPick, defaultVariant, filterQuery, freshPicks, noFilters, packSizes, priceLines, readFilters, related, withPhotos, type OpsProduct } from "../src/lib/catalogue.ts";
+import { photosFor } from "../src/lib/photos.ts";
 import { bestBeforeText, inr, todayIst } from "../src/lib/format.ts";
 import { deliveryFor, orderNumber, orderNumberKey, parseBag, phoneDigits, pincodeDigits, stockState, stockText, validateCheckout } from "../src/lib/rules.ts";
 
@@ -80,7 +81,7 @@ test("card shows the first size in stock", () => {
 test("best before: nearest batch with stock, not expired", () => {
   const b = (expiryDate: string, currentQuantity: number) => ({ productId: "a", expiryDate, currentQuantity });
   assert.equal(bestBeforeByProduct([b("2027-05-01T00:00:00Z", 3), b("2027-02-01T00:00:00Z", 1), b("2027-01-01T00:00:00Z", 0), b("2026-11-01T00:00:00Z", 9)], "2026-11-25").get("a"), "2027-02-01");
-  assert.equal(bestBeforeText("2027-08-01"), "Best before Aug 2027");
+  assert.equal(bestBeforeText("2027-08-01"), "Best before 01-08-2027");
   assert.equal(bestBeforeText("2099-12-31"), "No expiry");
   assert.equal(bestBeforeText(null), "");
 });
@@ -108,6 +109,24 @@ test("filters in the address survive a round trip and ignore nonsense", () => {
   assert.equal(filterQuery(noFilters), "");
 });
 
+test("the carousel has every product once, what is sold out last, and starts with what Fresh this week does not show", () => {
+  const list = carouselItems(cat);
+  assert.equal(list.length, cat.length);
+  assert.equal(new Set(list.map((x) => x.slug)).size, cat.length);
+  const stock = list.map((x) => x.variants.some((v) => v.available > 0));
+  assert.deepEqual(stock, [...stock].sort((a, b) => Number(b) - Number(a)));
+  if (cat.length >= 16) assert.ok(!freshPicks(cat, 8).some((x) => x.slug === list[0].slug));
+  assert.equal(carouselItems(cat.slice(0, 1)).length, 1);
+  assert.deepEqual(carouselItems([]), []);
+});
+
+test("photos: the product's own files only, in order", () => {
+  const files = ["hair-oil-2.jpg", "hair-oil.webp", "hair-oil-pro.jpg", "README.md", "hair-oil-3.PNG"];
+  assert.deepEqual(photosFor(files, "hair-oil"), ["/products/hair-oil.webp", "/products/hair-oil-2.jpg", "/products/hair-oil-3.PNG"]);
+  assert.deepEqual(photosFor(files, "hair"), []);
+  assert.deepEqual(photosFor([], "hair-oil"), []);
+});
+
 test("fresh picks take a turn per category; related stays in the category first; bag prices come from the list", () => {
   assert.equal(new Set(freshPicks(cat, 6).map((x) => x.cat)).size, 6);
   assert.equal(related(cat, find("Haldi Chandan"))[0].name, "Coconut Delight");
@@ -119,4 +138,22 @@ test("fresh picks take a turn per category; related stays in the category first;
 test("formats", () => {
   assert.deepEqual([inr(150), inr(1420), inr(99.5)], ["₹150", "₹1,420", "₹99.50"]);
   assert.equal(todayIst(Date.parse("2026-11-24T18:40:00Z")), "2026-11-25");
+});
+
+/** TASK-30: the Owner's photos and choice of moving products. */
+test("photos: every size of a product together, main first, no repeats; else the files; else none", () => {
+  const p = cat.find((x) => x.variants.length > 1)!;
+  const [a, b] = p.variants;
+  const got = withPhotos(cat, { [b.id]: [{ id: "2", alt: "two" }, { id: "1", alt: "again" }], [a.id]: [{ id: "1", alt: "one" }] }, (slug) => (slug === cat.find((x) => x !== p)!.slug ? ["/products/x.jpg", "/products/x-2.jpg"] : []));
+  assert.deepEqual(got.find((x) => x.slug === p.slug)!.photos, [{ src: "/media/1", alt: "one" }, { src: "/media/2", alt: "two" }]);
+  assert.equal(got.find((x) => x.slug === cat.find((y) => y !== p)!.slug)!.photos[1].alt, `${cat.find((y) => y !== p)!.name}, picture 2`);
+  assert.ok(got.some((x) => x.photos.length === 0));
+});
+test("moving products: picked ones in her order, one per product; nothing picked or sold off = automatic; newest first", () => {
+  const [a, b] = [cat[cat.length - 1], cat[0]];
+  assert.deepEqual(carouselPick(cat, "featured", [a.variants[0].id, b.variants[0].id, a.variants[0].id, "gone"]).map((x) => x.slug), [a.slug, b.slug]);
+  const auto = carouselPick(cat, "auto", []).map((x) => x.slug);
+  assert.deepEqual(carouselPick(cat, "featured", ["gone"]).map((x) => x.slug), auto);
+  const dated = cat.map((x, i) => ({ ...x, addedAt: `2026-01-${10 + i}`, variants: x.variants.map((v) => ({ ...v, available: 1 })) }));
+  assert.equal(carouselPick(dated, "newest", [])[0].slug, dated[dated.length - 1].slug);
 });

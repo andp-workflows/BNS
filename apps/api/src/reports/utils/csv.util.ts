@@ -1,3 +1,5 @@
+import { Prisma } from '@prisma/client';
+
 export function escapeCsvValue(value: unknown): string {
   if (value === null || value === undefined) {
     return '';
@@ -15,6 +17,9 @@ export function escapeCsvValue(value: unknown): string {
     stringValue = value.toString();
   } else if (value instanceof Date) {
     stringValue = value.toISOString();
+  } else if (Prisma.Decimal.isDecimal(value)) {
+    // JSON.stringify would put the number in quotes, and Excel would show them.
+    stringValue = value.toString();
   } else {
     stringValue = JSON.stringify(value) ?? '';
   }

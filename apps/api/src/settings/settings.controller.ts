@@ -34,7 +34,7 @@ export class SettingsController {
     return {
       ...effective,
       stored,
-      paymentModes: ['CASH', 'UPI', 'HDFC', 'PENDING'],
+      paymentModes: ['UPI', 'BANK_TRANSFER', 'HDFC', 'CASH', 'PENDING'],
       roles: [
         { role: 'ADMIN', label: 'Owner' },
         { role: 'EMPLOYEE', label: 'Staff' },

@@ -1,8 +1,10 @@
 "use client";
 
+import { word } from "@/lib/words";
 import { FormEvent, useEffect, useState } from "react";
 import api from "@/lib/api";
-import { StackTable } from "@bhini/ui";
+import { PackUnit, sizeLabel } from "../batches/batch-utils";
+import { StackTable, dmyTime } from "@bhini/ui";
 
 type MovementType =
   | "IN"
@@ -18,6 +20,8 @@ interface Product {
   productName: string;
   variantOrSize: string | null;
   isActive: boolean;
+  packWeightValue: string | number | null;
+  packWeightUnit: PackUnit | null;
 }
 
 interface Batch {
@@ -107,6 +111,7 @@ export default function StockMovementsPage() {
   const [form, setForm] = useState<MovementForm>(emptyForm);
 
   const [loading, setLoading] = useState(true);
+  const [oldestFirst, setOldestFirst] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const [error, setError] = useState("");
@@ -162,10 +167,8 @@ export default function StockMovementsPage() {
   }
 
   function getProductName(productId: string) {
-    return (
-      products.find((product) => product.id === productId)?.productName ??
-      productId
-    );
+    const product = products.find((p) => p.id === productId);
+    return product ? `${product.productName} ${sizeLabel(product)}` : productId;
   }
 
   function getBatch(batchId: string) {
@@ -179,7 +182,7 @@ export default function StockMovementsPage() {
     setSuccess("");
 
     if (!currentUser?.id) {
-      setError("Current user could not be identified. Please login again.");
+      setError("Your sign-in has ended. Sign in again.");
       return;
     }
 
@@ -203,7 +206,7 @@ export default function StockMovementsPage() {
     const selectedBatch = getBatch(form.batchId);
 
     if (!selectedBatch) {
-      setError("Selected batch could not be found.");
+      setError("This batch is no longer in the list. Refresh the page and choose again.");
       return;
     }
 
@@ -341,7 +344,7 @@ export default function StockMovementsPage() {
                 .filter((type) => type !== "IN" || currentUser?.role === "ADMIN")
                 .map((type) => (
                 <option key={type} value={type}>
-                  {type}
+                  {word(type)}
                 </option>
               ))}
             </select>
@@ -396,7 +399,7 @@ export default function StockMovementsPage() {
               <p className="text-xs text-grey-600">Logged in as</p>
 
               <p className="text-sm font-medium text-ink">
-                {currentUser?.fullName ?? "Loading user..."}
+                {currentUser?.fullName ?? (loading ? "Loading…" : "Not known. Refresh the page.")}
               </p>
             </div>
 
@@ -418,6 +421,14 @@ export default function StockMovementsPage() {
           <p className="mt-1 text-xs text-grey-600">
             Latest inventory movement records.
           </p>
+          <label className="mt-3 flex items-center gap-2 text-sm">
+            Show first
+            <select value={oldestFirst ? "oldest" : "latest"} onChange={(e) => setOldestFirst(e.target.value === "oldest")}
+              className="min-h-[44px] rounded-lg border border-line bg-white px-3">
+              <option value="latest">Latest</option>
+              <option value="oldest">Oldest</option>
+            </select>
+          </label>
         </div>
 
         {loading ? (
@@ -466,7 +477,7 @@ export default function StockMovementsPage() {
               </thead>
 
               <tbody>
-                {movements.map((movement) => {
+                {(oldestFirst ? [...movements].reverse() : movements).map((movement) => {
                   const batch = getBatch(movement.batchId);
 
                   return (
@@ -474,8 +485,8 @@ export default function StockMovementsPage() {
                       key={movement.id}
                       className="border-b border-line last:border-b-0"
                     >
-                      <td className="px-5 py-4 text-sm text-grey-700">
-                        {new Date(movement.createdAt).toLocaleString("en-IN")}
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-grey-700">
+                        {dmyTime(movement.createdAt)}
                       </td>
 
                       <td className="px-5 py-4 text-sm font-medium text-ink">
@@ -488,7 +499,7 @@ export default function StockMovementsPage() {
 
                       <td className="px-5 py-4">
                         <span className="rounded-full bg-paper px-2.5 py-1 text-xs font-medium text-ink">
-                          {movement.movementType}
+                          {word(movement.movementType)}
                         </span>
                       </td>
 

@@ -1,3 +1,4 @@
+import { orderTotal } from '../../payment/dues';
 import { Injectable } from '@nestjs/common';
 import { ReportsRepository } from '../repositories/reports.repository';
 import { createCsv } from '../utils/csv.util';
@@ -141,9 +142,11 @@ export class ReportsExportService {
         'Unit Price',
         'Notes',
         'Created At',
+        'Shipping Charge',
+        'Order Total',
       ],
       orders.flatMap((order) =>
-        order.items.map((item) => ({
+        order.items.map((item, i) => ({
           'Order ID': order.id,
           'Order Type': order.orderType,
           'Order Status': order.status,
@@ -161,6 +164,9 @@ export class ReportsExportService {
           'Unit Price': item.unitPrice,
           Notes: order.notes,
           'Created At': order.createdAt.toISOString(),
+          // Once per order, on its first line, so the column adds up.
+          'Shipping Charge': i ? '' : order.shippingCharge,
+          'Order Total': i ? '' : orderTotal(order),
         })),
       ),
     );
@@ -179,6 +185,9 @@ export class ReportsExportService {
         'Amount',
         'Payment Date',
         'Created At',
+        'Expected Amount',
+        'Expected Mode',
+        'Reference',
       ],
       payments.map((payment) => ({
         'Payment ID': payment.id,
@@ -189,6 +198,9 @@ export class ReportsExportService {
         Amount: payment.amount,
         'Payment Date': payment.paymentDate.toISOString(),
         'Created At': payment.createdAt.toISOString(),
+        'Expected Amount': payment.pendingAmount ?? '',
+        'Expected Mode': payment.pendingMode ?? '',
+        Reference: payment.reference ?? '',
       })),
     );
   }
@@ -366,9 +378,11 @@ export class ReportsExportService {
         'Unit Price',
         'Notes',
         'Created At',
+        'Shipping Charge',
+        'Order Total',
       ],
       orders.flatMap((order) =>
-        order.items.map((item) => [
+        order.items.map((item, i) => [
           order.id,
           order.orderType,
           order.status,
@@ -386,6 +400,8 @@ export class ReportsExportService {
           Number(item.unitPrice),
           order.notes,
           order.createdAt.toISOString(),
+          i ? '' : Number(order.shippingCharge),
+          i ? '' : orderTotal(order),
         ]),
       ),
     );

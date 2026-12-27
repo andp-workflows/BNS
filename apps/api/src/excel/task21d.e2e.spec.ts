@@ -2,6 +2,8 @@ import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { PrismaClient } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import ExcelJS from 'exceljs';
 import request from 'supertest';
 import { App } from 'supertest/types';
@@ -34,6 +36,7 @@ const binary = (res: Res, cb: (e: Error | null, b: Buffer) => void) => {
 interface Result {
   dryRun: boolean;
   fatal: string | null;
+  notes: string[];
   summary: {
     rows: number;
     new: number;
@@ -424,8 +427,66 @@ describeDatabase('TASK-21 WP-D Excel imports and exports (e2e)', () => {
       staff,
     );
     expect(locked.fatal).toBe(
-      'Pre-orders can only be added while the market day is DRAFT (it is LOCKED).',
+      'This market has started, so it takes no new pre-orders. Sell as a walk-in, or tap “Back to planning” on the market day.',
     );
+  });
+
+  it('A-TPL docs/templates/product-master.xlsx loads through the Products import; what has no place yet is said', async () => {
+    const file = readFileSync(
+      join(__dirname, '../../../../docs/templates/product-master.xlsx'),
+    );
+    const dry = await upload('products', file, false);
+    expect([dry.fatal, dry.errors, dry.summary]).toMatchObject([
+      null,
+      [],
+      { rows: 2, new: 2, errors: 0 },
+    ]);
+    expect(dry.notes).toEqual([
+      'Not imported: Price at Aundh, Price at Baner. OPS has one price per product for now. Prices per market come after the price types are decided; keep them in your file.',
+      'Not imported: Batch naming format, Ingredients / raw materials, Special features, Shelf life (months). OPS has no place for these yet; keep them in your file.',
+    ]);
+    expect((await upload('products', file, true)).summary.imported).toBe(2);
+    const p = await prisma.product.findUniqueOrThrow({
+      where: { sku: 'SAMPLE-AN-80' },
+    });
+    expect([
+      p.productName,
+      p.variantOrSize,
+      Number(p.sellingPrice),
+      Number(p.packWeightValue),
+      p.packWeightUnit,
+      p.isWebsiteAvailable,
+    ]).toEqual(['Sample Anantmool Soap', '80 g', 150, 80, 'G', false]);
+    expect((await upload('products', file, true)).summary).toMatchObject({
+      unchanged: 2,
+      imported: 0,
+    });
+  });
+
+  it('A-XLS a pre-order file asking for more than is left is flagged at the check and saves no half order', async () => {
+    const d = await api()
+      .post('/farmer-market/market-days')
+      .set(as(owner))
+      .send({ marketDate: '2031-11-09', venue: 'Synthetic Venue 21D-2' });
+    const day = { marketDayId: body<{ id: string }>(d).id };
+    const file = await fill(await template('pre-orders', staff), [
+      ['Synthetic Greedy', '9000002309', 'TEST-T21D-SOAP', 1],
+      ['Synthetic Greedy', '9000002309', 'TEST-T21D-OIL', 99999],
+      ['Synthetic Modest', '9000002310', 'TEST-T21D-SOAP', 1],
+    ]);
+    const dry = await upload('pre-orders', file, false, day, staff);
+    expect(dry.summary).toMatchObject({ new: 1, errors: 2 });
+    expect(dry.lines[0].messages[0]).toMatch(
+      /^Only \d+ of TEST-T21D-OIL left\. Lower the quantity, or pack more first\.$/,
+    );
+    await upload('pre-orders', file, true, day, staff);
+    expect(
+      (
+        await prisma.farmerMarketOrder.findMany({
+          where: { marketDayId: day.marketDayId },
+        })
+      ).map((o) => o.customerName),
+    ).toEqual(['Synthetic Modest']);
   });
 
   it('D5 the upload limits: a file above the size limit and a non-spreadsheet are refused in plain words', async () => {

@@ -22,7 +22,7 @@ export class UpdateProductDto {
   @Transform(trimString)
   @IsString()
   @Matches(SKU_PATTERN, {
-    message: 'sku must be 3-40 characters: A-Z, 0-9 and "-"',
+    message: 'sku must be 2-40 characters: A-Z, 0-9 and "-"',
   })
   sku?: string;
 
@@ -55,6 +55,16 @@ export class UpdateProductDto {
   @IsString()
   @MaxLength(1000)
   description?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  ingredients?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  howToUse?: string;
 
   @IsOptional()
   @IsNumber({ maxDecimalPlaces: 2 })

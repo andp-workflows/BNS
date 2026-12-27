@@ -130,9 +130,16 @@ export function SearchField({
   return (
     <form
       role="search"
+      aria-label={label}
       onSubmit={(e) => {
         e.preventDefault();
-        onSearch?.();
+        const input = e.currentTarget.querySelector("input");
+        if (onSearch) return onSearch();
+        if (!value.trim()) return input?.focus();
+        // The list already filters while you type: the button closes the phone's keyboard and shows the results.
+        input?.blur();
+        const results = e.currentTarget.nextElementSibling ?? e.currentTarget.parentElement?.nextElementSibling;
+        results?.scrollIntoView({ block: "nearest", behavior: "smooth" });
       }}
       className={cx("flex min-h-11 items-center gap-1 rounded-full border border-line bg-white pl-4 pr-1", className)}
     >

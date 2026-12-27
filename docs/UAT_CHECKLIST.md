@@ -139,3 +139,20 @@ Sign-off: Amrita ____________ date ________   Parth ____________ date ________
 - [ ] Every report and list has **Download Excel (.xlsx)** (main) and **CSV**; the Excel file opens with the same rows, numbers as numbers, dates as dd-mm-yyyy and a frozen header.
 - [ ] **Excel imports**: for Products, Opening stock, Customers and Pre-orders: download the template (drop-down lists, grey example row, "How to fill" sheet), fill it, **Check file** shows New / Updated / No change / Problems with every problem by row and column, **Download problems (.xlsx)** works, **Import** saves only the good rows, and uploading the same file again adds nothing.
 - [ ] Staff see only the Customers and Pre-orders imports; Products and Opening stock are Owner only.
+
+## TASK-23 (Settings → Website)
+- [ ] Owner: **Settings → Website** shows nine cards (Brand and contact, Social and review links, Top band, Our Story, Founders, Gallery, Reviews, FAQs, Policies). Staff do not see Settings at all.
+- [ ] Each card has its own **Save**, shows "Saved", marks "Unsaved changes" while edited, warns before leaving the page with unsaved changes, and **View on website ↗** opens the matching page.
+- [ ] A wrong email, a WhatsApp number with letters or a map link without `https://` shows a plain message and is not saved.
+- [ ] A handle like `@bhininaturals` becomes an Instagram link (the card shows where it opens); an empty link hides that button on the website (dock, footer, Contact).
+- [ ] Top band: add, edit, hide, delete and reorder messages (80 characters each, 1 to 8), change the speed; the preview in OPS moves; within a minute the website band shows the same. It stops when the mouse is on it, when you tab to its button, and with the pause button.
+- [ ] With Windows "Animation effects" off (or iPhone "Reduce Motion"), the band shows one message at a time, changing every 4 seconds.
+- [ ] Our Story: title, intro, story and "how we make" text with **bold**, *italic*, a link and paragraphs; the preview matches the website.
+- [ ] Founders: add up to 6 people with photo, bio (word count shown), quote; reorder; hide one. One visible person → "Meet the founder"; more → "Meet the founders" side by side (stacked on a phone); your own heading wins.
+- [ ] Gallery: upload a JPG, PNG and WebP (a 6 MB file or an SVG is refused with a clear message); alt text is required; reorder; delete asks first. Pictures show on Our Story and, when switched on, as "From our workshop" on Home.
+- [ ] Reviews: add one by hand (stars, product, date, source), import several with the Excel template (Check file first, then Import), export to Excel. The average and count use visible reviews only; at most 6 can be featured on Home.
+- [ ] Website: "What customers say" on Home, the **Reviews** tab opens the panel (Esc closes; a bottom sheet on a phone), a product's page shows its own reviews and average, "Write a review on Google ↗" opens Google.
+- [ ] FAQs and the four policies (with "Last updated") change on the website after saving.
+- [ ] Typing "market" or "stall" anywhere shows "Check the wording"; the save still works (D101).
+- [ ] Activity log: Record type **Website** lists every change as "Updated Website", with the area (for example Website → Top band).
+- [ ] Real content in place (no square brackets): contact, social links, story, founders with photos, first reviews (with the customers' OK), gallery photos.

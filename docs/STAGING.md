@@ -100,6 +100,15 @@ Remove-Item env:STAGING_DATABASE_URL
 - Paste those two into Vercel → `bns-shop` → Settings → Environment Variables, then redeploy `bns-shop`. Until then the website shows "We're restocking the shelves".
 - Delete `apps/shop/.demo/bhini_staging*.json` once the values are in the dashboards.
 
+### Website content step (TASK-23, once after the deploy that adds it)
+The TASK-23 deploy adds the website tables (the migration runs when the API starts) with the `shop.config.ts` placeholders, so nothing changes on screen. To add the synthetic demo content (two founders, three pattern pictures, nine synthetic reviews) **without wiping anything**, run once:
+```powershell
+$env:STAGING_DATABASE_URL = '<External Database URL>'
+$env:STAGING_API_URL = 'https://<api>.onrender.com'
+node scripts/staging/seed.mjs --content-only
+```
+It does nothing if the content is already there. A full reseed (above) includes this step.
+
 ## Redeploy
 - Code: push to source `in-progress`, then sync to BNS `main` (above). Render and Vercel build it.
 - Settings only: Render → service → Manual Deploy; Vercel → Deployments → ⋯ → Redeploy (or push a sync to BNS `main`).
@@ -111,5 +120,5 @@ Remove-Item env:STAGING_DATABASE_URL
   ```
   While it wakes, the shop waits up to 60 s (and tries a page once more) and otherwise shows "We're restocking the shelves, try again in a minute"; the OPS login button shows "Connecting to server…".
 - **Render's free database expires 30 days after it is created.** `bhini-staging-db` was created with the staging setup on **4 Dec 2026**, so it expires on about **3 Jan 2027** (confirm the date on its Render page). Before then, either upgrade it, or delete it, recreate it from the Blueprint and reseed (the data is synthetic, so nothing is lost).
-- Render free: 750 instance hours a month, ephemeral disk (uploads are read in memory; nothing must survive a restart). Vercel Hobby: non-commercial use, function time limits (a slow first page can take about a minute).
+- Render free: 750 instance hours a month, ephemeral disk (uploads are read in memory; nothing must survive a restart). Website pictures are stored in the database for this reason (D95); they count towards its 1 GB. Vercel Hobby: non-commercial use, function time limits (a slow first page can take about a minute).
 - Payments are demo only: the pay page says **"Demo payment, no money moves"**.

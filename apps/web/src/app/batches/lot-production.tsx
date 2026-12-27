@@ -43,7 +43,7 @@ export default function LotProduction({
       const res = await api.get(`/batches/${batchId}/production`);
       setRows(res.data?.data ?? []);
     } catch (err) {
-      setError(getErrorMessage(err, "Unable to load production entries."));
+      setError(getErrorMessage(err, "Could not load production entries. Refresh the page and try again."));
     }
   }, [batchId]);
 
@@ -141,7 +141,7 @@ export default function LotProduction({
             const tooMuch = amount > remaining;
             return (
               <tr key={r.id}>
-                <td className="px-3 py-2">{formatDateTime(r.createdAt)}</td>
+                <td className="whitespace-nowrap px-3 py-2">{formatDateTime(r.createdAt)}</td>
                 <td className="px-3 py-2 text-right">{Number(r.manufacturedQuantity)}</td>
                 <td className="px-3 py-2 text-right">{Number(r.packedQuantity)}</td>
                 <td className="px-3 py-2 text-right font-semibold">{remaining}</td>

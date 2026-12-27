@@ -1,5 +1,6 @@
 "use client";
 
+import { word } from "@/lib/words";
 import ExportButtons from "@/components/export-buttons";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
@@ -37,7 +38,7 @@ export default function CsvExport({
         <select aria-label="Export status" value={status} onChange={(e) => setStatus(e.target.value)} className={input}>
           <option value="">All statuses</option>
           {statuses.map((s) => (
-            <option key={s} value={s}>{s}</option>
+            <option key={s} value={s}>{s === "PENDING" && endpoint.includes("dispatch") ? "Not packed yet" : word(s)}</option>
           ))}
         </select>
       )}

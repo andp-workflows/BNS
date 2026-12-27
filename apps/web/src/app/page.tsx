@@ -4,8 +4,9 @@ import ExportButtons from "@/components/export-buttons";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
+import { DAY_STATUS } from "@/lib/market";
 import { AlertTriangle, Clock } from "lucide-react";
-import { StackTable, StatusPill as Pill, Icon } from "@bhini/ui";
+import { StackTable, StatusPill as Pill, Icon, dmy } from "@bhini/ui";
 
 /**
  * TASK-11 D1 (BRD 10.1): Owner dashboard, built only from existing endpoints:
@@ -27,7 +28,7 @@ const DISPATCH_STATUSES = ["PENDING", "READY", "DISPATCHED", "DELIVERED"] as con
 const DAY = 864e5;
 const rupees = (v: number) => `₹${v.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const dayLabel = (d: MarketDay) =>
-  `${new Date(d.marketDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })} · ${d.venue}`;
+  `${dmy(d.marketDate)} · ${d.venue}`;
 const list = <T,>(r: { data?: { data?: unknown } }): T[] => (Array.isArray(r.data?.data) ? (r.data!.data as T[]) : []);
 
 /** Same rule as the Stock page: expired before now; expiring within 30 days. */
@@ -61,9 +62,10 @@ function Card({ title, children, testId }: { title: string; children: React.Reac
   );
 }
 
-/** Market-day status: same words as before (DRAFT / LOCKED / CLOSED), shared pill look. */
-function StatusPill({ status }: { status: string }) {
-  return <Pill status={status} size="sm">{status}</Pill>;
+/** Market-day status in the words of the Farmers Market screen. */
+function StatusPill({ status }: { status: MarketDay["status"] }) {
+  const s = DAY_STATUS[status];
+  return <Pill tone={s.tone} size="sm">{s.label}</Pill>;
 }
 
 export default function DashboardPage() {
@@ -128,7 +130,7 @@ export default function DashboardPage() {
           setLatest({ day: lastClosed, lines: list<Line>(lines), pending: Number(pending.data?.data?.totalDue ?? 0) });
         }
       } catch {
-        setError("Unable to load the dashboard.");
+        setError("Could not load the dashboard. Refresh the page and try again.");
         setRole((current) => current ?? "");
       }
     }
@@ -206,12 +208,12 @@ export default function DashboardPage() {
             {sellingNow ? (
               <>
                 <p className="text-sm"><span className="font-medium">{dayLabel(sellingNow)}</span> <StatusPill status={sellingNow.status} /></p>
-                <Link href="/market-events" className="mt-3 inline-flex min-h-11 items-center rounded-full bg-sand-500 px-4 text-sm font-semibold text-ink">Open market billing →</Link>
+                <Link href={`/market-events/${sellingNow.id}`} className="mt-3 inline-flex min-h-11 items-center rounded-full bg-sand-500 px-4 text-sm font-semibold text-ink">Open today’s market →</Link>
               </>
             ) : next ? (
               <>
                 <p className="text-sm text-grey-700">No market selling today. Next:</p>
-                <p className="mt-1 text-sm"><Link href="/market-events" className="font-medium underline">{dayLabel(next)}</Link> <StatusPill status={next.status} /></p>
+                <p className="mt-1 text-sm"><Link href={`/market-events/${next.id}`} className="font-medium underline">{dayLabel(next)}</Link> <StatusPill status={next.status} /></p>
               </>
             ) : <p className="text-sm text-grey-600">No upcoming market day.</p>}
           </Card>
@@ -236,7 +238,7 @@ export default function DashboardPage() {
               <tbody className="divide-y divide-line">
                 {upcoming.map((d) => (
                   <tr key={d.id}>
-                    <td className="py-1.5 pr-3">{dayLabel(d)}</td>
+                    <td className="py-1.5 pr-3"><Link href={`/market-events/${d.id}`} className="underline">{dayLabel(d)}</Link></td>
                     <td className="py-1.5"><StatusPill status={d.status} /></td>
                   </tr>
                 ))}
@@ -297,9 +299,9 @@ export default function DashboardPage() {
               {[...upcoming.map((d) => ({ d, when: "Next" })), ...past.map((d) => ({ d, when: "Last" }))].map(({ d, when }) => (
                 <tr key={d.id}>
                   <td className="py-1.5 pr-3 text-xs text-grey-600">{when}</td>
-                  <td className="py-1.5 pr-3">{dayLabel(d)}</td>
+                  <td className="py-1.5 pr-3"><Link href={`/market-events/${d.id}`} className="underline">{dayLabel(d)}</Link></td>
                   <td className="py-1.5"><StatusPill status={d.status} /></td>
-                  <td className="py-1.5 text-xs">{closedUnaccounted.has(d.id) && <span className="rounded bg-sand-100 px-1.5 py-0.5 text-sand-700">closed with unaccounted stock</span>}</td>
+                  <td className="py-1.5 text-xs">{closedUnaccounted.has(d.id) && <span className="rounded bg-sand-100 px-1.5 py-0.5 text-sand-700">closed with a difference</span>}</td>
                 </tr>
               ))}
               {days.length === 0 && <tr><td className="py-2 text-grey-600">No market days.</td></tr>}
@@ -316,7 +318,7 @@ export default function DashboardPage() {
                 ))}
               </dl>
               <p className="mt-2 text-sm">
-                Unaccounted lines: <b data-testid="latest-unaccounted">{latest.lines.filter((l) => l.unaccounted).length}</b> · Pending at this market: <b data-testid="latest-pending">{rupees(latest.pending)}</b>
+                Lines with a difference: <b data-testid="latest-unaccounted">{latest.lines.filter((l) => l.unaccounted).length}</b> · Pending at this market: <b data-testid="latest-pending">{rupees(latest.pending)}</b>
               </p>
               <p className="mt-1 text-sm">
                 Extra carried (sent beyond pre-orders): <b data-testid="latest-extra">{extraCarried ?? "—"}</b>

@@ -10,13 +10,15 @@ export const STATE = join(ROOT, 'apps', 'shop', '.demo'); // gitignored
 export const DB = process.env.DEMO_DB ?? 'bhini_demo';
 export const PORTS = { api: Number(process.env.DEMO_API_PORT ?? 4000), web: Number(process.env.DEMO_WEB_PORT ?? 5000), shop: Number(process.env.DEMO_SHOP_PORT ?? 5100) };
 // TASK-22: the staging seed points the tools at the staging API (scripts/staging/seed.mjs).
-export const API = (process.env.DEMO_API_URL ?? `http://localhost:${PORTS.api}`).replace(/\/+$/, '');
-export const SHOP = `http://localhost:${PORTS.shop}`;
-export const WEB = `http://localhost:${PORTS.web}`;
+// TASK-29: DEMO_HOST = this laptop's address in the Wi-Fi, so a phone can open the demo (scripts/demo/lan.ps1).
+const HOST = process.env.DEMO_HOST || 'localhost';
+export const API = (process.env.DEMO_API_URL ?? `http://${HOST}:${PORTS.api}`).replace(/\/+$/, '');
+export const SHOP = `http://${HOST}:${PORTS.shop}`;
+export const WEB = `http://${HOST}:${PORTS.web}`;
 
 /** The allow list: the demo database, the staging database (TASK-22) and the shop's throw-away test databases. Everything else is refused. */
 export function assertDemoDb(name) {
-  if (!/^bhini_(demo|staging|t17_[a-z0-9_]+)$/.test(name)) throw new Error(`demo scripts refused: "${name}" is not bhini_demo, bhini_staging or bhini_t17_*`);
+  if (!/^bhini_(demo|staging|golive_rehearsal|t17_[a-z0-9_]+)$/.test(name)) throw new Error(`demo scripts refused: "${name}" is not bhini_demo, bhini_staging, bhini_golive_rehearsal or bhini_t17_*`);
   if (process.env.BHINI_ALLOW_LIVE_DB) throw new Error('demo scripts refused: BHINI_ALLOW_LIVE_DB is set');
 }
 
@@ -113,8 +115,8 @@ const jobs = {
     return {
       cwd: join(ROOT, 'apps', 'shop'), args: [next('shop'), 'start', '-p', String(PORTS.shop)],
       env: {
-        NODE_ENV: 'production', SHOP_OPS_API_URL: API, SHOP_OPS_EMAIL: SERVICE.email, SHOP_OPS_PASSWORD: s.servicePassword, SHOP_SESSION_SECRET: s.sessionSecret,
-        SHOP_PAYMENT_PROVIDER: process.env.DEMO_PAYMENT ?? 'demo', SHOP_DEMO: '1', SHOP_PUBLIC_URL: SHOP, SHOP_OPS_WEB_URL: WEB, SHOP_COOKIE_SECURE: '1', SHOP_FORWARD_CLIENT_IP: '1',
+        NODE_ENV: 'production', SHOP_OPS_API_URL: process.env.DEMO_HOST ? `http://localhost:${PORTS.api}` : API, SHOP_OPS_EMAIL: SERVICE.email, SHOP_OPS_PASSWORD: s.servicePassword, SHOP_SESSION_SECRET: s.sessionSecret,
+        SHOP_PAYMENT_PROVIDER: process.env.DEMO_PAYMENT ?? 'demo', SHOP_DEMO: process.env.DEMO_PAYMENT === 'none' ? '' : '1', SHOP_PUBLIC_URL: SHOP, SHOP_OPS_WEB_URL: WEB, SHOP_COOKIE_SECURE: process.env.DEMO_HOST ? '0' : '1', SHOP_FORWARD_CLIENT_IP: '1',
       },
     };
   },

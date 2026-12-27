@@ -20,6 +20,7 @@ interface StatusSource {
     quantity: Prisma.Decimal | number | string;
     unitPrice: Prisma.Decimal | number | string;
   }[];
+  shippingCharge?: Prisma.Decimal | number | string | null;
   payment?: { mode: string; amount: Prisma.Decimal | number | string } | null;
   invoice?: unknown;
   dispatch?: { status: string } | null;
@@ -65,7 +66,11 @@ export function canDispatch(order: StatusSource): {
     return { ok: false, reason: 'A cancelled order cannot be dispatched' };
   }
   if (order.orderType === 'WEBSITE' && paymentStatusOf(order) !== 'PAID') {
-    return { ok: false, reason: 'Website orders must be paid before dispatch' };
+    return {
+      ok: false,
+      reason:
+        'Website orders must be paid before dispatch: record the payment first',
+    };
   }
   return { ok: true };
 }

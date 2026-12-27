@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
@@ -57,7 +58,7 @@ const card: React.CSSProperties = { background: c.white, border: `1px solid ${c.
 export function CheckoutView({ provider, gateway }: { provider: string; gateway: string }) {
   const router = useRouter();
   const { lines, count, total, priced, setQty, applyStock, clear, say, refresh } = useBag();
-  const [form, setForm] = useState<CheckoutForm>({ phone: "", name: "", address: "", pincode: "", city: "Pune", method: "UPI" });
+  const [form, setForm] = useState<Omit<CheckoutForm, "method"> & { method: CheckoutForm["method"] | "" }>({ phone: "", name: "", address: "", pincode: "", city: "Pune", method: "" });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -72,7 +73,7 @@ export function CheckoutView({ provider, gateway }: { provider: string; gateway:
     setErrors((e) => ({ ...e, [k]: undefined }));
   };
   const focusFirst = () => requestAnimationFrame(() => {
-    const el = formRef.current?.querySelector<HTMLElement>("[aria-invalid=true]");
+    const el = formRef.current?.querySelector<HTMLElement>("[aria-invalid=true], [data-invalid=true]");
     el?.focus();
     el?.scrollIntoView({ block: "center" });
   });
@@ -117,10 +118,10 @@ export function CheckoutView({ provider, gateway }: { provider: string; gateway:
     window.scrollTo({ top: 0 });
   }
 
-  const method = payOptions.find((p) => p.id === form.method)!;
+  const method = payOptions.find((p) => p.id === form.method);
   const d = deliveryFor(form.pincode);
   const charge = d.ok ? d.charge : 0;
-  const payText = busy ? "Placing your order…" : provider === "none" ? `Place order · ${inr(total)}` : `Pay ${inr(total)} with ${method.label}`;
+  const payText = busy ? "Placing your order…" : provider === "none" ? `Place order · ${inr(total)}` : `Pay ${inr(total)}${method ? ` with ${method.label}` : ""}`;
   const payButton = (wide: boolean) => (
     <button type="submit" form="checkout" disabled={busy || !priced} className={wide ? "bx-wide bx-press" : "bx-press"} data-testid={wide ? "pay" : "pay-bar"} style={{ width: "100%", height: 56, borderRadius: 999, border: 0, background: c.leaf7, color: c.white, font: "inherit", fontWeight: 800, fontSize: 17, opacity: busy ? 0.8 : 1 }}>{payText}</button>
   );
@@ -171,11 +172,11 @@ export function CheckoutView({ provider, gateway }: { provider: string; gateway:
             <section style={{ ...card, gap: 10 }} aria-labelledby="h-pay">
               <h2 id="h-pay" style={{ margin: 0, fontSize: 16, fontWeight: 700, fontFamily: "inherit" }}>Pay with</h2>
               <div role="radiogroup" aria-labelledby="h-pay" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                {payOptions.map((p) => {
+                {payOptions.map((p, i) => {
                   const on = p.id === form.method;
                   return (
                     <label key={p.id} className="bx-field" style={{ display: "flex", alignItems: "center", gap: 12, border: on ? `2px solid ${c.leaf7}` : `1px solid ${c.line}`, background: on ? c.leaf1 : c.white, borderRadius: 16, padding: "0 16px", minHeight: 56, fontSize: 15, fontWeight: 700, color: c.ink, cursor: "pointer" }}>
-                      <input type="radio" name="method" value={p.id} checked={on} onChange={() => set("method")(p.id)} className="bx-sr" />
+                      <input type="radio" name="method" value={p.id} checked={on} data-invalid={i === 0 && errors.method ? true : undefined} onChange={() => set("method")(p.id)} className="bx-sr" />
                       <span aria-hidden="true" style={{ width: 20, height: 20, borderRadius: 999, border: `2px solid ${c.leaf7}`, display: "grid", placeItems: "center", flex: "none" }}><span style={{ width: 10, height: 10, borderRadius: 999, background: on ? c.leaf7 : "transparent" }} /></span>
                       {p.label}
                       <span style={{ marginLeft: "auto", fontSize: 12, fontWeight: 600, color: on ? c.grey7 : c.grey6, textAlign: "right" }}>{p.hint}</span>
@@ -195,8 +196,8 @@ export function CheckoutView({ provider, gateway }: { provider: string; gateway:
             </div>
             {lines.map((l) => (
               <div key={l.id} data-testid={`line-${l.slug}`} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-                <span className={patOf(l.index)} style={{ width: 56, height: 56, borderRadius: 14, backgroundColor: toneOf(l.index)[0], display: "grid", placeItems: "center", flex: "none" }}>
-                  {l.kind ? <Art kind={l.kind} name={l.name} tone={packTone(l.index)} scale={l.kind === "bottle" || l.kind === "stick" ? 0.34 : 0.4} decorative /> : <span aria-hidden="true" className="bx-display" style={{ fontWeight: 800, fontSize: 22, color: toneOf(l.index)[1] }}>{l.name.charAt(0)}</span>}
+                <span className={patOf(l.index)} style={{ position: "relative", overflow: "hidden", width: 56, height: 56, borderRadius: 14, backgroundColor: toneOf(l.index)[0], display: "grid", placeItems: "center", flex: "none" }}>
+                  {l.photo ? <Image src={l.photo} alt="" fill sizes="56px" className="bx-photo" /> : l.kind ? <Art kind={l.kind} name={l.name} tone={packTone(l.index)} scale={l.kind === "bottle" || l.kind === "stick" ? 0.34 : 0.4} decorative /> : <span aria-hidden="true" className="bx-display" style={{ fontWeight: 800, fontSize: 22, color: toneOf(l.index)[1] }}>{l.name.charAt(0)}</span>}
                 </span>
                 <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 2, fontSize: 14, minWidth: 0 }}>
                   <b>{l.name} · {l.size}</b>

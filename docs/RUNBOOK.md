@@ -185,6 +185,16 @@ Migration 25 adds `unitPrice` to `sales` and `farmer_market_order_items` (nullab
 5. Open the copy in a test API: Reports → Sales by Product and the Daily Business Summary show a market value; Payments → Dues total equals before.
 6. Only then run steps 1–5 of §13 on the live database, and run step 4 above against it once more (read-only) after the migration. Drop the rehearsal copy when done.
 
+### 13b. Migration 26, `20261227000000_website_content` (TASK-23)
+
+Additive only: it creates `site_content`, `media_assets`, `founders`, `gallery_images`, `reviews` and `faqs` and inserts the website defaults (today's `shop.config.ts` text with its `[From Bhini: …]` placeholders, one placeholder founder and four FAQs), so the website looks the same until the Owner edits it. No existing row changes; it follows the §13 steps. After it, open **Settings → Website** as the Owner.
+
+**Pictures** (D95) are stored in the database (`media_assets.bytes`), so the §9 backups include them, a dump grows by the pictures' size (at most about 30 × 5 MB for the gallery plus 6 portraits), and nothing is kept on the server's disk. Serve through the API (`/public/media/:id`, cached a year) and the shop's `/media/:id`. If the volume grows, move them to object storage (S3/Cloudinary) before it matters.
+
+### 13c. Migration `20261228000000_website_all_content` (TASK-30)
+
+Additive only: `products.ingredients`, `products.howToUse`, `founders.morePhotoIds` and the empty table `product_photos`. No existing row changes and nothing has to be filled in: the website shows its defaults until the Owner saves a card. Apply and verify as in §13.
+
 ## 14. Customer website (shop, TASK-17)
 
 A separate app; OPS runs without it. Do this after OPS is live (§4, §12).

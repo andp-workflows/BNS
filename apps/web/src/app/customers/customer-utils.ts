@@ -1,3 +1,4 @@
+import { dmy } from "@bhini/ui";
 export function formatInr(value: number | string | null | undefined) {
   const amount = Number(value ?? 0);
   return `₹${(Number.isFinite(amount) ? amount : 0).toLocaleString("en-IN", {
@@ -6,16 +7,7 @@ export function formatInr(value: number | string | null | undefined) {
   })}`;
 }
 
-export function formatDate(value: string | null | undefined) {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-}
+export const formatDate = (value: string | null | undefined) => dmy(value);
 
 export interface ExistingCustomerRef {
   id: string;

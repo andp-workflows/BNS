@@ -25,6 +25,7 @@ export class CustomerRepository {
     phoneNormalized?: string | null;
     email?: string;
     address?: string;
+    paysAfterDelivery?: boolean;
     notes?: string | null;
     createdById?: string | null;
   }) {
@@ -36,6 +37,7 @@ export class CustomerRepository {
           phoneNormalized: data.phoneNormalized ?? null,
           email: data.email,
           address: data.address,
+          paysAfterDelivery: data.paysAfterDelivery,
           notes: data.notes ?? null,
           createdById: data.createdById ?? null,
         },
@@ -204,6 +206,7 @@ export class CustomerRepository {
       address?: string;
       notes?: string | null;
       isActive?: boolean;
+      paysAfterDelivery?: boolean;
       updatedById?: string | null;
     },
   ) {

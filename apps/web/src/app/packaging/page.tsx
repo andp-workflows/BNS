@@ -1,11 +1,12 @@
 "use client";
 
+import { word } from "@/lib/words";
 import { FormEvent, useEffect, useState } from "react";
 
 import api from "@/lib/api";
 
 import PackPanel from "./pack-panel";
-import { StackTable, StatusPill } from "@bhini/ui";
+import { StackTable, StatusPill, dmy, dmyTime } from "@bhini/ui";
 
 type PackagingStatus = "PENDING" | "PACKED";
 
@@ -73,25 +74,8 @@ function getErrorMessage(error: unknown) {
   return "Something went wrong. Please try again.";
 }
 
-function formatDate(date?: string | null) {
-  if (!date) {
-    return "—";
-  }
-
-  return new Date(date).toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-}
-
-function formatDateTime(date?: string | null) {
-  if (!date) {
-    return "—";
-  }
-
-  return new Date(date).toLocaleString("en-IN");
-}
+const formatDate = (date?: string | null) => dmy(date);
+const formatDateTime = (date?: string | null) => dmyTime(date);
 
 
 export default function PackagingPage() {
@@ -284,7 +268,7 @@ export default function PackagingPage() {
                   <option key={order.id} value={order.id}>
                     #{order.id.slice(0, 8)} —{" "}
                     {order.customer?.customerName ?? order.customerId} —{" "}
-                    {order.status}
+                    {word(order.status)}
                   </option>
                 ))}
               </select>
@@ -401,10 +385,10 @@ export default function PackagingPage() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <StatusPill status={packaging.status}>{packaging.status}</StatusPill>
+                      <StatusPill status={packaging.status}>{packaging.status === "PENDING" ? "Not packed yet" : word(packaging.status)}</StatusPill>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-grey-700">
+                    <td className="whitespace-nowrap px-5 py-4 text-sm text-grey-700">
                       {formatDate(packaging.packagingDate)}
                     </td>
 
@@ -477,14 +461,14 @@ export default function PackagingPage() {
             <div className="rounded-lg bg-paper p-4">
               <p className="text-xs text-grey-600">Status</p>
 
-              <StatusPill status={selectedPackaging.status} className="mt-1">{selectedPackaging.status}</StatusPill>
+              <StatusPill status={selectedPackaging.status} className="mt-1">{selectedPackaging.status === "PENDING" ? "Not packed yet" : word(selectedPackaging.status)}</StatusPill>
               {selectedPackaging.status === "PENDING" &&
                 selectedPackaging.order?.status === "CONFIRMED" &&
                 !packing && (
                   <button
                     type="button"
                     onClick={() => setPacking(true)}
-                    className="mt-2 block rounded-lg bg-sand-500 px-3 py-1.5 text-xs font-semibold text-ink"
+                    className="mt-2 block rounded-lg border border-leaf-700 bg-white text-leaf-700 hover:bg-leaf-100 px-3 py-1.5 text-xs font-semibold"
                   >
                     Mark packed
                   </button>

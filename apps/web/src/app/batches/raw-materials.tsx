@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useCallback, useEffect, useState } from "react";
 import api from "@/lib/api";
-import { StackTable } from "@bhini/ui";
+import { StackTable, dmyTime } from "@bhini/ui";
 
 interface Ref {
   id: string;
@@ -55,7 +55,7 @@ export default function RawMaterials({ batchId, bulkBatchId }: { batchId?: strin
       try {
         await load();
       } catch {
-        setError("Unable to load raw materials.");
+        setError("Could not load raw materials. Refresh the page and try again.");
       }
     }
     run();
@@ -109,7 +109,7 @@ export default function RawMaterials({ batchId, bulkBatchId }: { batchId?: strin
         </datalist>
         <input aria-label="Material note" required={Number(form.quantity) < 0} placeholder="Note (optional)" value={form.note}
           onChange={(e) => setForm({ ...form, note: e.target.value })} className={`${input} w-56`} />
-        <button type="submit" className="rounded-lg bg-sand-500 px-3 py-1.5 text-xs font-semibold text-ink">Add</button>
+        <button type="submit" className="rounded-lg border border-leaf-700 bg-white text-leaf-700 hover:bg-leaf-100 px-3 py-1.5 text-xs font-semibold">Add</button>
       </form>
       <StackTable><table className="mt-3 w-full text-left text-sm">
         <thead className="text-xs uppercase text-grey-600">
@@ -122,7 +122,7 @@ export default function RawMaterials({ batchId, bulkBatchId }: { batchId?: strin
               <td className="py-1.5 font-medium">{r.materialName}</td>
               <td className="py-1.5">{r.quantity === null ? "—" : `${Number(r.quantity)} ${r.unit ?? ""}`}</td>
               <td className="py-1.5 text-grey-700">{r.note ?? ""}</td>
-              <td className="py-1.5 text-grey-700">{r.createdBy.fullName} · {new Date(r.createdAt).toLocaleString("en-IN")}</td>
+              <td className="py-1.5 text-grey-700">{r.createdBy.fullName} · {dmyTime(r.createdAt)}</td>
             </tr>
           ))}
         </tbody>

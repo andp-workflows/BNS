@@ -2,7 +2,7 @@ import { PrismaClient } from '@prisma/client';
 
 import { dateRange } from '../common/date-range';
 import { marketDayLines } from '../farmer-market/market-stock';
-import { loadDues, money } from '../payment/dues';
+import { loadDues, money, orderTotal } from '../payment/dues';
 import { activitySummary } from './activity-summary';
 
 /**
@@ -32,7 +32,7 @@ const DAY_MS = 864e5;
 
 // ---------------------------------------------------------------- daily
 
-const PAYMENT_MODES = ['CASH', 'UPI', 'HDFC'] as const;
+const PAYMENT_MODES = ['CASH', 'UPI', 'HDFC', 'BANK_TRANSFER'] as const;
 
 export async function dailySummary(db: Db, date: string) {
   const day = dateRange(date, date)!;
@@ -43,6 +43,7 @@ export async function dailySummary(db: Db, date: string) {
         select: {
           orderType: true,
           items: { select: { quantity: true, unitPrice: true } },
+          shippingCharge: true,
         },
       }),
       db.auditLog.findMany({
@@ -82,9 +83,7 @@ export async function dailySummary(db: Db, date: string) {
   for (const o of orders) {
     const t = created[o.orderType];
     t.count += 1;
-    t.value = money(
-      t.value + o.items.reduce((s, i) => s + n(i.quantity) * n(i.unitPrice), 0),
-    );
+    t.value = money(t.value + orderTotal(o));
   }
   const reached = (status: string) =>
     new Set(
@@ -468,6 +467,7 @@ export async function customerHistory(db: Db, from?: string, to?: string) {
         customerId: true,
         createdAt: true,
         items: { select: { quantity: true, unitPrice: true } },
+        shippingCharge: true,
         payment: { select: { mode: true, amount: true } },
       },
     }),
@@ -542,10 +542,7 @@ export async function customerHistory(db: Db, from?: string, to?: string) {
   for (const o of orders) {
     const r = get(o.customerId);
     r.orders += 1;
-    r.orderValue = money(
-      r.orderValue +
-        o.items.reduce((s, i) => s + n(i.quantity) * n(i.unitPrice), 0),
-    );
+    r.orderValue = money(r.orderValue + orderTotal(o));
     r.collected = money(
       r.collected +
         (o.payment && o.payment.mode !== 'PENDING' ? n(o.payment.amount) : 0),

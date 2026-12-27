@@ -17,14 +17,14 @@ import {
 export const trimString = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim() : value;
 
-export const SKU_PATTERN = /^[A-Z0-9-]{3,40}$/;
+export const SKU_PATTERN = /^[A-Z0-9-]{2,40}$/;
 
 export class CreateProductDto {
   @ApiProperty({ example: 'BN-OIL-HAIR-0100ML' })
   @Transform(trimString)
   @IsString()
   @Matches(SKU_PATTERN, {
-    message: 'sku must be 3-40 characters: A-Z, 0-9 and "-"',
+    message: 'sku must be 2-40 characters: A-Z, 0-9 and "-"',
   })
   sku!: string;
 
@@ -59,6 +59,18 @@ export class CreateProductDto {
   @IsString()
   @MaxLength(1000)
   description?: string;
+
+  @ApiProperty({ required: false, description: 'Shown on the product page' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  ingredients?: string;
+
+  @ApiProperty({ required: false, description: 'Shown on the product page' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  howToUse?: string;
 
   @ApiProperty({
     required: false,

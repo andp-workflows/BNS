@@ -1,5 +1,7 @@
 "use client";
 
+import { dmy } from "@bhini/ui";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import api from "@/lib/api";
@@ -29,8 +31,7 @@ interface Line {
   quantity: string;
 }
 
-const day = (d: string) =>
-  new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+const day = (d: string) => dmy(d);
 
 function errorText(err: unknown) {
   const m = (err as { response?: { data?: { message?: string | string[] } } })?.response?.data?.message;
@@ -122,7 +123,7 @@ export default function PackPanel({
                   </p>
                 </div>
                 {p.batches.length === 0 && (
-                  <p className="bh-error mt-2">No unexpired batch with stock for this product.</p>
+                  <p className="bh-error mt-2">No batch of this product has stock that is still good. <Link href="/batches" className="font-semibold underline">Open Batches</Link> to pack more.</p>
                 )}
                 {lines
                   .filter((l) => l.productId === p.productId)

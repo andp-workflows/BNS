@@ -19,3 +19,22 @@
 html {
   min-height: 100%;
 }
+
+/* TASK-27: links too; a class on the link (block, flex) still decides its layout. */
+@layer base {
+  main a[href] {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+/* TASK-27: every control is at least 44 px high, so it can be tapped with a thumb. */
+main :is(button, select, textarea, summary, input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"])):is(:not([class*="min-h-1"]), [class*="min-h-10"]) {
+  min-height: 44px;
+}
+
+/* TASK-27: the farmers market screens are read on a phone at a stall: nothing under 16 px. */
+.bh-read :is(.text-xs, .text-sm, [class*="text-[11px]"], [class*="text-[13px]"], [class*="text-[15px]"]) {
+  font-size: 1rem;
+  line-height: 1.4;
+}

@@ -70,4 +70,16 @@ export class WalkInDto {
   @ValidateNested()
   @Type(() => WalkInPaymentDto)
   payment!: WalkInPaymentDto;
+
+  @ApiProperty({
+    required: false,
+    description: 'The car (first car when left out)',
+  })
+  @IsOptional()
+  @IsUUID()
+  routeId?: string;
+
+  @IsOptional()
+  @IsUUID()
+  pickupPointId?: string;
 }

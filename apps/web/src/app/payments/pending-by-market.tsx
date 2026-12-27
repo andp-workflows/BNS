@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
-import { StackTable } from "@bhini/ui";
+import { StackTable, dmy } from "@bhini/ui";
 
 interface MarketDayOption {
   id: string;
@@ -24,8 +24,7 @@ interface PendingSale {
 }
 
 const rupees = (v: number | string) => `₹${Number(v || 0).toFixed(2)}`;
-const day = (d: string) =>
-  new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+const day = (d: string) => dmy(d);
 
 /** F8: pending payments (GET /sales/pending-payments) with a market-day filter. */
 export default function PendingByMarket() {
@@ -50,7 +49,7 @@ export default function PendingByMarket() {
         setTotal(Number(r.data?.data?.totalPendingAmount ?? 0));
         setError("");
       })
-      .catch(() => setError("Unable to load pending payments."));
+      .catch(() => setError("Could not load pending payments. Refresh the page and try again."));
   }, [marketDayId]);
 
   return (
@@ -92,7 +91,7 @@ export default function PendingByMarket() {
             )}
             {records.map((s) => (
               <tr key={s.id}>
-                <td className="px-3 py-2">{day(s.createdAt)}</td>
+                <td className="whitespace-nowrap px-3 py-2">{day(s.createdAt)}</td>
                 <td className="px-3 py-2 text-grey-700">
                   {s.farmerMarketOrder?.marketDay
                     ? `${day(s.farmerMarketOrder.marketDay.marketDate)} · ${s.farmerMarketOrder.marketDay.venue}`

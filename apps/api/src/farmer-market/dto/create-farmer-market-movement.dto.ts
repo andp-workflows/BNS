@@ -40,4 +40,12 @@ export class CreateFarmerMarketMovementDto {
   @IsOptional()
   @IsString()
   note?: string;
+
+  @ApiProperty({
+    required: false,
+    description: 'The car (first car when left out)',
+  })
+  @IsOptional()
+  @IsUUID()
+  routeId?: string;
 }

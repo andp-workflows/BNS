@@ -1,6 +1,6 @@
 /** Pure catalogue rules: OPS products → shop items, and the filters. Used by the bridge and the browser. */
 import { categories, routines } from "../../content/shop.config.ts";
-import type { PricedLine, ShopItem, Variant } from "./types.ts";
+import type { Photo, PricedLine, ShopItem, Variant } from "./types.ts";
 
 export interface OpsProduct {
   id: string;
@@ -9,6 +9,9 @@ export interface OpsProduct {
   variantOrSize: string;
   category: string | null;
   description?: string | null;
+  ingredients?: string | null;
+  howToUse?: string | null;
+  createdAt?: string;
   sellingPrice: string | number;
   isActive: boolean;
   isWebsiteAvailable: boolean;
@@ -71,13 +74,16 @@ export function buildCatalogue(products: OpsProduct[], availability: OpsAvailabi
       g = {
         item: {
           slug: slugify(p.productName), name: p.productName.trim(), cat: cat?.slug ?? "other", catLabel: cat?.chip ?? "Other",
-          kind: cat ? cat.kind(p.productName) : null, description: p.description?.trim() || null, variants: [], index: 0,
+          kind: cat ? cat.kind(p.productName) : null, description: p.description?.trim() || null, variants: [], photos: [], ingredients: null, howToUse: null, addedAt: "", index: 0,
         },
         ranked: [],
       };
       groups.set(key, g);
     }
     g.item.description ??= p.description?.trim() || null;
+    g.item.ingredients ??= p.ingredients?.trim() || null;
+    g.item.howToUse ??= p.howToUse?.trim() || null;
+    if ((p.createdAt ?? "") > g.item.addedAt) g.item.addedAt = p.createdAt!;
     g.ranked.push({
       v: { id: p.id, sku: p.sku, size: p.variantOrSize, price, available: avail.get(p.id) ?? 0, bestBefore: bb.get(p.id) ?? null },
       rank: sizeRank(p.variantOrSize, p.packWeightValue),
@@ -101,6 +107,34 @@ export function buildCatalogue(products: OpsProduct[], availability: OpsAvailabi
 export const defaultVariant = (item: ShopItem, pick?: (v: Variant) => boolean): Variant =>
   (pick && (item.variants.find((v) => pick(v) && v.available > 0) ?? item.variants.find(pick))) ||
   (item.variants.find((v) => v.available > 0) ?? item.variants[0]);
+
+/** Keeps the order, with what can be bought now in front. */
+export const inStockFirst = (list: ShopItem[]) => [...list].sort((a, b) => Number(b.variants.some((v) => v.available > 0)) - Number(a.variants.some((v) => v.available > 0)));
+
+/** "Our products": the whole shop, a turn per category, in stock first; what "Fresh this week" shows further down comes last. */
+export function carouselItems(list: ShopItem[]): ShopItem[] {
+  const all = freshPicks(list, list.length);
+  return inStockFirst([...all.slice(8), ...all.slice(0, 8)]);
+}
+
+/** The photos of every size of a product, in size order, without repeats; the files of public/products when there are none. */
+export function withPhotos(list: ShopItem[], byProduct: Record<string, { id: string; alt: string }[]>, files: (slug: string) => string[]): ShopItem[] {
+  return list.map((p) => {
+    const own = new Map<string, Photo>();
+    for (const v of p.variants) for (const x of byProduct[v.id] ?? []) if (!own.has(x.id)) own.set(x.id, { src: `/media/${x.id}`, alt: x.alt });
+    return { ...p, photos: own.size ? [...own.values()] : files(p.slug).map((src, i) => ({ src, alt: i ? `${p.name}, picture ${i + 1}` : p.name })) };
+  });
+}
+
+/** What moves on Home: the Owner's choice (Settings → Website). Picked products keep her order; none left on sale = automatic. */
+export function carouselPick(list: ShopItem[], how: "auto" | "newest" | "featured", ids: string[]): ShopItem[] {
+  if (how === "newest") return inStockFirst([...list].sort((a, b) => b.addedAt.localeCompare(a.addedAt)));
+  if (how === "featured") {
+    const picked = new Set(ids.flatMap((id) => list.find((p) => p.variants.some((v) => v.id === id)) ?? []));
+    if (picked.size) return [...picked];
+  }
+  return carouselItems(list);
+}
 
 /** "Fresh this week": one product per category in turn, in-stock first; a fixed, repeatable order. */
 export function freshPicks(list: ShopItem[], n: number): ShopItem[] {
@@ -218,13 +252,13 @@ export function priceLines(list: ShopItem[], ids: Iterable<string>): PricedLine[
   for (const item of list)
     for (const v of item.variants)
       if (want.has(v.id))
-        out.push({ id: v.id, slug: item.slug, name: item.name, size: v.size, price: v.price, available: v.available, kind: item.kind, cat: item.cat, index: item.index });
+        out.push({ id: v.id, slug: item.slug, name: item.name, size: v.size, price: v.price, available: v.available, kind: item.kind, cat: item.cat, index: item.index, photo: item.photos[0]?.src });
   return out;
 }
 
 /** "Goes well with": same category first, then the rest; never the product itself. */
 export function related(list: ShopItem[], item: ShopItem, n = 4): ShopItem[] {
-  const others = list.filter((p) => p.slug !== item.slug);
+  const others = inStockFirst(list.filter((p) => p.slug !== item.slug));
   const same = others.filter((p) => p.cat === item.cat);
   return [...same, ...others.filter((p) => p.cat !== item.cat)].slice(0, n);
 }

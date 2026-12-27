@@ -4,6 +4,14 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { PrismaService } from '../../prisma/prisma.service';
 import { FarmerMarketRepository } from './farmer-market.repository';
 
+// The shared-stock rule has its own tests on a real database (task27.e2e.spec.ts, A-RES).
+jest.mock('../../common/shared-stock', () => ({
+  ...jest.requireActual<object>('../../common/shared-stock'),
+  lockProducts: jest.fn(),
+  withSharedStock: (_tx: unknown, _wanted: unknown, change: () => unknown) =>
+    change(),
+}));
+
 describe('FarmerMarketRepository', () => {
   let repository: FarmerMarketRepository;
 
@@ -20,9 +28,11 @@ describe('FarmerMarketRepository', () => {
     },
     batch: {
       findFirst: jest.fn(),
+      aggregate: jest.fn().mockResolvedValue({ _sum: { currentQuantity: 9 } }),
       updateMany: jest.fn(),
       findUnique: jest.fn().mockResolvedValue({ batchNumber: 'B-1' }),
     },
+    marketPickupPoint: { findFirst: jest.fn().mockResolvedValue(null) },
     marketStock: {
       create: jest.fn(),
       aggregate: jest.fn(),
@@ -130,6 +140,7 @@ describe('FarmerMarketRepository', () => {
         productId: 'product-1',
         userId: 'user-1',
         marketDayId: 'market-day-1',
+        marketRouteId: null,
         movementType: 'OUT',
         quantity: 5,
         note: 'Stock sent to farmer market. Market Day ID: market-day-1',
@@ -189,6 +200,7 @@ describe('FarmerMarketRepository', () => {
     expect(tx.stockMovement.create).toHaveBeenCalledWith({
       data: {
         marketDayId: 'market-day-1',
+        marketRouteId: null,
         productId: 'product-1',
         batchId: 'batch-1',
         userId: 'user-1',

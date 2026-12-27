@@ -9,7 +9,7 @@ import { Prisma } from '@prisma/client';
 import { CreateInvoiceDto } from '../dto/create-invoice.dto';
 import { InvoiceRepository } from '../repositories/invoice.repository';
 
-/** I2: an invoice is raised once the order is confirmed (or already shipped). */
+/** I2: an invoice is raised once the order is confirmed (or already shipped); TASK-27: paid or not. */
 const INVOICEABLE = ['CONFIRMED', 'DISPATCHED', 'DELIVERED'];
 const MAX_ATTEMPTS = 4; // first try + 3 retries on a number collision
 
@@ -46,19 +46,9 @@ export class InvoiceService {
 
     if (!INVOICEABLE.includes(order.status)) {
       throw new BadRequestException(
-        'Invoice can only be created for a CONFIRMED, DISPATCHED or DELIVERED order',
-      );
-    }
-
-    if (!order.payment) {
-      throw new BadRequestException(
-        'Payment is required before creating an invoice',
-      );
-    }
-
-    if (Number(order.payment.amount) <= 0) {
-      throw new BadRequestException(
-        'Invoice cannot be created for a zero or negative payment amount',
+        order.status === 'CANCELLED'
+          ? 'This order is cancelled, so it can’t have an invoice.'
+          : 'Confirm this order first, then create its invoice.',
       );
     }
 

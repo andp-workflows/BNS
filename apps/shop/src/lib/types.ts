@@ -12,6 +12,11 @@ export interface Variant {
 }
 
 /** A shop product: all sizes of one name in one category (D71 grouping rule). */
+export interface Photo {
+  src: string;
+  alt: string;
+}
+
 export interface ShopItem {
   slug: string;
   name: string;
@@ -20,6 +25,12 @@ export interface ShopItem {
   kind: Kind | null;
   description: string | null;
   variants: Variant[];
+  /** Photos, main one first (OPS → Products → Photos, else files in public/products). Empty: the illustration. */
+  photos: Photo[];
+  ingredients: string | null;
+  howToUse: string | null;
+  /** When its newest size was added in OPS. */
+  addedAt: string;
   /** Position in the catalogue, used for the repeating tints and patterns. */
   index: number;
 }
@@ -41,6 +52,7 @@ export interface PricedLine {
   kind: Kind | null;
   cat: string;
   index: number;
+  photo?: string;
 }
 
 export interface OrderView {

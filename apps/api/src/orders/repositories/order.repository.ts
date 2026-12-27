@@ -13,7 +13,9 @@ import {
 import { applyStockMovement } from '../../inventory/repositories/inventory.repository';
 
 import { AuditService } from '../../audit/audit.service';
+import { lockProducts, sharedStock } from '../../common/shared-stock';
 import { PrismaService } from '../../prisma/prisma.service';
+import { setShipping } from '../shipping';
 import { ORDER_INCLUDE, OrderFilters, orderWhere } from '../order-status';
 
 @Injectable()
@@ -32,6 +34,7 @@ export class OrderRepository {
     orderType: OrderType;
     notes?: string;
     status: OrderStatus;
+    shippingCharge?: number;
     actorId?: string;
     items: {
       productId: string;
@@ -75,6 +78,7 @@ export class OrderRepository {
           orderType: data.orderType,
           notes: data.notes,
           status: data.status,
+          shippingCharge: data.shippingCharge ?? 0,
           items: {
             create: data.items.map((item) => ({
               productId: item.productId,
@@ -97,9 +101,33 @@ export class OrderRepository {
           status: order.status,
           orderType: order.orderType,
           customerId: order.customerId,
+          ...(data.shippingCharge
+            ? { shippingCharge: data.shippingCharge }
+            : {}),
         },
       );
+      if (order.status === OrderStatus.CONFIRMED)
+        await AuditService.record(
+          tx,
+          data.actorId,
+          'order.status',
+          'Order',
+          order.id,
+          { status: OrderStatus.PENDING },
+          { status: OrderStatus.CONFIRMED },
+        );
       return order;
+    });
+  }
+
+  async setShipping(
+    id: string,
+    amount: number,
+    opts: { actorId?: string; updateInvoice?: boolean },
+  ) {
+    await this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "public"."orders" WHERE id = ${id} FOR UPDATE`;
+      await setShipping(tx, id, amount, opts);
     });
   }
 
@@ -138,51 +166,22 @@ export class OrderRepository {
     productIds: string[],
     db: Prisma.TransactionClient = this.prisma,
   ) {
-    const [stock, open] = await Promise.all([
-      db.batch.groupBy({
-        by: ['productId'],
-        where: {
-          productId: { in: productIds },
-          expiryDate: { gte: new Date() },
-        },
-        _sum: { currentQuantity: true },
-      }),
-      db.orderItem.groupBy({
-        by: ['productId'],
-        where: {
-          productId: { in: productIds },
-          order: {
-            status: { in: [OrderStatus.PENDING, OrderStatus.CONFIRMED] },
-            OR: [
-              { packaging: { is: null } },
-              { packaging: { is: { status: 'PENDING' } } },
-            ],
-          },
-        },
-        _sum: { quantity: true },
-      }),
-    ]);
+    // TASK-27: market pre-orders are held back too, so nothing is sold twice.
+    const shared = await sharedStock(db, productIds);
     return productIds.map((productId) => {
-      const saleableStock = Number(
-        stock.find((s) => s.productId === productId)?._sum.currentQuantity ?? 0,
-      );
-      const committed = Number(
-        open.find((o) => o.productId === productId)?._sum.quantity ?? 0,
-      );
+      const s = shared.get(productId)!;
       return {
         productId,
-        saleableStock,
-        committed,
-        available: Math.max(Number((saleableStock - committed).toFixed(2)), 0),
+        saleableStock: s.inStock,
+        committed: s.orders,
+        available: Math.max(s.free, 0),
       };
     });
   }
 
   /** Serialises website orders per product until the transaction ends. */
   async lockProducts(tx: Prisma.TransactionClient, productIds: string[]) {
-    for (const id of [...new Set(productIds)].sort()) {
-      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${id}))::text AS locked`;
-    }
+    await lockProducts(tx, productIds);
   }
 
   /** TASK-13 WP-A: the batches and quantities this order was packed from. */

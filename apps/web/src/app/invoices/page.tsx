@@ -1,11 +1,14 @@
 "use client";
 
+import { word } from "@/lib/words";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
 import { invoiceBlocker } from "@/lib/invoice-ready";
+import { sendInvoice } from "@/lib/invoice-pdf";
+import { apiError as getErrorMessage, MODE_LABEL, ORDER_VS_INVOICE, orderMoney, rupees as formatAmount } from "@/lib/money";
 import CsvExport from "@/components/csv-export";
-import { StackTable } from "@bhini/ui";
+import { StackTable, dmyTime } from "@bhini/ui";
 
 interface Customer {
   id: string;
@@ -32,15 +35,10 @@ interface Order {
   orderType: "DIRECT" | "WEBSITE";
   status: string;
   paymentStatus?: "UNPAID" | "PARTIAL" | "PAID";
-  customer?: Customer | null;
+  customer?: (Customer & { paysAfterDelivery?: boolean }) | null;
+  shippingCharge?: string;
+  payment?: { mode: string; amount: string } | null;
   items?: OrderItem[];
-}
-
-interface Payment {
-  id: string;
-  mode: string;
-  amount: string;
-  paymentDate: string;
 }
 
 interface Invoice {
@@ -49,61 +47,11 @@ interface Invoice {
   invoiceDate: string;
   orderId: string;
   order?: Order | null;
-  payment?: Payment | null;
   createdAt?: string;
   updatedAt?: string;
 }
 
-function getErrorMessage(error: unknown, fallback: string) {
-  const responseData = (
-    error as {
-      response?: {
-        data?: {
-          message?: string | string[];
-        };
-      };
-    }
-  )?.response?.data;
-
-  if (Array.isArray(responseData?.message)) {
-    return responseData.message.join(", ");
-  }
-
-  if (typeof responseData?.message === "string") {
-    return responseData.message;
-  }
-
-  return fallback;
-}
-
-function formatDate(value: string) {
-  if (!value) {
-    return "-";
-  }
-
-  return new Date(value).toLocaleString();
-}
-
-function formatAmount(value: string | number) {
-  const amount = Number(value);
-
-  if (Number.isNaN(amount)) {
-    return "₹0.00";
-  }
-
-  return `₹${amount.toFixed(2)}`;
-}
-
-function getOrderTotal(order?: Order | null) {
-  if (!order?.items) {
-    return 0;
-  }
-
-  return order.items.reduce(
-    (total, item) => total + Number(item.quantity) * Number(item.unitPrice),
-    0,
-  );
-}
+const formatDate = (value: string) => dmyTime(value);
 
 export default function InvoicesPage() {
   const [invoices, setInvoices] = useState<Invoice[]>([]);
@@ -166,11 +114,11 @@ export default function InvoicesPage() {
     setSaving(true);
 
     try {
-      await api.post("/invoices", {
+      const made = await api.post("/invoices", {
         orderId: selectedOrderId,
       });
 
-      setSuccess("Invoice created successfully.");
+      setSuccess(`Invoice ${made.data.data.invoiceNumber} is ready. Download the PDF below and send it.`);
       setSelectedOrderId("");
 
       await loadData();
@@ -207,27 +155,8 @@ export default function InvoicesPage() {
     setPdfLoadingId(invoice.id);
 
     try {
-      const response = await api.get(`/invoices/${invoice.id}/pdf`, {
-        responseType: "blob",
-      });
-
-      const blob = new Blob([response.data], {
-        type: "application/pdf",
-      });
-
-      const url = window.URL.createObjectURL(blob);
-
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `invoice-${invoice.invoiceNumber}.pdf`;
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      window.URL.revokeObjectURL(url);
-
-      setSuccess("Invoice PDF generated successfully.");
+      await sendInvoice(invoice);
+      setSuccess("Invoice PDF downloaded.");
     } catch (err) {
       console.error("Invoice PDF generation failed:", err);
 
@@ -248,17 +177,17 @@ export default function InvoicesPage() {
   const selectedOrder = openOrders.find((order) => order.id === selectedOrderId);
   const blocker = selectedOrder ? invoiceBlocker(selectedOrder) : null;
   const orderLabel = (order: Order) =>
-    `${order.customer?.customerName ?? "No customer"} — ${order.orderType} — ${order.id.slice(0, 8)}`;
+    `${order.customer?.customerName ?? "No customer"}, ${formatAmount(orderMoney(order).total)} (#${order.id.slice(0, 8)})`;
 
   const totalInvoices = invoices.length;
 
   const totalInvoiceAmount = invoices.reduce(
-    (total, invoice) => total + getOrderTotal(invoice.order),
+    (total, invoice) => total + orderMoney(invoice.order).total,
     0,
   );
 
   return (
-    <main className="space-y-6">
+    <div className="space-y-6">
       {/* HEADER */}
       <section>
         <p className="text-sm font-medium text-grey-600">Finance</p>
@@ -268,7 +197,7 @@ export default function InvoicesPage() {
         </h1>
 
         <p className="mt-2 text-sm text-grey-600">
-          Create invoices, view invoice details and generate invoice PDFs.
+          {ORDER_VS_INVOICE}
         </p>
       </section>
 
@@ -322,7 +251,7 @@ export default function InvoicesPage() {
           </h2>
 
           <p className="mt-1 text-sm text-grey-600">
-            An order can be invoiced once it is confirmed and a payment is recorded. It does not have to be packed first.
+            Every confirmed order can be invoiced, paid or not. The invoice shows what is still due.
           </p>
         </div>
 
@@ -366,17 +295,13 @@ export default function InvoicesPage() {
             {selectedOrderId && (
               <p className="mt-2 text-xs text-grey-600">
                 Order total:{" "}
-                {formatAmount(
-                  getOrderTotal(
-                    orders.find((order) => order.id === selectedOrderId),
-                  ),
-                )}
+                {formatAmount(orderMoney(selectedOrder).total)}
               </p>
             )}
 
             {blocker && (
               <p
-                id="invoice-blocker"
+                id="invoice-blocker" data-testid="invoice-blocker"
                 role="status"
                 className="mt-3 rounded-xl border border-sand-200 bg-sand-100 px-4 py-3 text-sm text-ink"
               >
@@ -410,7 +335,7 @@ export default function InvoicesPage() {
             </h2>
 
             <p className="mt-1 text-sm text-grey-600">
-              All invoice records from the backend.
+              Newest first.
             </p>
           </div>
 
@@ -434,7 +359,8 @@ export default function InvoicesPage() {
           </div>
         ) : invoices.length === 0 ? (
           <div className="p-8 text-center text-sm text-grey-600">
-            No invoices found.
+            No invoices yet.{" "}
+            <Link href="/orders" className="font-semibold text-ink underline">Open Orders</Link>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -463,9 +389,6 @@ export default function InvoicesPage() {
                         {invoice.invoiceNumber}
                       </p>
 
-                      <p className="mt-1 text-xs text-grey-600">
-                        {invoice.id.slice(0, 8)}
-                      </p>
                     </td>
 
                     <td className="px-6 py-4 text-ink">
@@ -473,20 +396,20 @@ export default function InvoicesPage() {
                     </td>
 
                     <td className="px-6 py-4">
-                      <p className="font-medium text-ink">
-                        {invoice.orderId.slice(0, 8)}
-                      </p>
+                      <Link href={`/orders/${invoice.orderId}`} className="font-medium text-ink underline">
+                        #{invoice.orderId.slice(0, 8)}
+                      </Link>
 
                       <p className="text-xs text-grey-600">
-                        {invoice.order?.orderType ?? "-"}
+                        {word(invoice.order?.orderType ?? "-")}
                       </p>
                     </td>
 
                     <td className="px-6 py-4 font-semibold text-ink">
-                      {formatAmount(getOrderTotal(invoice.order))}
+                      {formatAmount(orderMoney(invoice.order).total)}
                     </td>
 
-                    <td className="px-6 py-4 text-grey-700">
+                    <td className="whitespace-nowrap px-6 py-4 text-grey-700">
                       {formatDate(invoice.invoiceDate)}
                     </td>
 
@@ -508,7 +431,7 @@ export default function InvoicesPage() {
                             void handleDownloadPdf(invoice);
                           }}
                           disabled={pdfLoadingId === invoice.id}
-                          className="rounded-lg bg-sand-500 px-3 py-2 text-xs font-semibold text-ink transition hover:bg-sand-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+                          className="rounded-lg border border-leaf-700 bg-white text-leaf-700 hover:bg-leaf-100 px-3 py-2 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {pdfLoadingId === invoice.id
                             ? "Generating..."
@@ -572,7 +495,7 @@ export default function InvoicesPage() {
                   <p className="text-xs text-grey-600">Order Type</p>
 
                   <p className="mt-1 text-sm font-semibold text-ink">
-                    {selectedInvoice.order?.orderType ?? "-"}
+                    {word(selectedInvoice.order?.orderType ?? "-")}
                   </p>
                 </div>
 
@@ -644,41 +567,37 @@ export default function InvoicesPage() {
                 )}
               </div>
 
-              {/* PAYMENT */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl bg-paper p-4">
-                  <p className="text-xs text-grey-600">Payment Mode</p>
-
-                  <p className="mt-1 text-sm font-semibold text-ink">
-                    {selectedInvoice.payment?.mode ?? "-"}
+              {/* TOTALS */}
+              <dl className="ml-auto w-full max-w-sm space-y-2 border-t border-line pt-5 text-sm" data-testid="invoice-totals">
+                {(
+                  [
+                    ["Items", orderMoney(selectedInvoice.order).items],
+                    ["Shipping", orderMoney(selectedInvoice.order).shipping],
+                    ["Total", orderMoney(selectedInvoice.order).total],
+                    [`Paid${selectedInvoice.order?.payment && selectedInvoice.order.payment.mode !== "PENDING" ? ` (${MODE_LABEL[selectedInvoice.order.payment.mode]})` : ""}`, orderMoney(selectedInvoice.order).paid],
+                    ["Balance due", orderMoney(selectedInvoice.order).due],
+                  ] as const
+                )
+                  .filter(([label, value]) => label !== "Shipping" || value > 0)
+                  .map(([label, value]) => (
+                    <div key={label} className={`flex justify-between ${/Total|Balance/.test(label) ? "text-base font-bold" : ""}`}>
+                      <dt>{label}</dt>
+                      <dd className="tabular-nums">{formatAmount(value)}</dd>
+                    </div>
+                  ))}
+                {orderMoney(selectedInvoice.order).due > 0 && (
+                  <p className="font-medium text-sand-700">
+                    {selectedInvoice.order?.customer?.paysAfterDelivery ? "Payment due after delivery" : "Payment due"}
                   </p>
-                </div>
-
-                <div className="rounded-xl bg-paper p-4">
-                  <p className="text-xs text-grey-600">Payment Amount</p>
-
-                  <p className="mt-1 text-lg font-bold text-ink">
-                    {selectedInvoice.payment
-                      ? formatAmount(selectedInvoice.payment.amount)
-                      : "-"}
-                  </p>
-                </div>
-              </div>
-
-              {/* TOTAL */}
-              <div className="flex justify-end border-t border-line pt-5">
-                <div className="text-right">
-                  <p className="text-sm text-grey-600">Grand Total</p>
-
-                  <p className="mt-1 text-2xl font-bold text-ink">
-                    {formatAmount(getOrderTotal(selectedInvoice.order))}
-                  </p>
-                </div>
-              </div>
+                )}
+                <Link href={`/orders/${selectedInvoice.orderId}`} className="inline-flex min-h-[44px] items-center font-semibold underline">
+                  Open the order
+                </Link>
+              </dl>
             </div>
           ) : null}
         </section>
       )}
-    </main>
+    </div>
   );
 }

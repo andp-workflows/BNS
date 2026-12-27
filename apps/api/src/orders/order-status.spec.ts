@@ -35,7 +35,8 @@ describe('order-status helpers', () => {
       }),
     ).toEqual({
       ok: false,
-      reason: 'Website orders must be paid before dispatch',
+      reason:
+        'Website orders must be paid before dispatch: record the payment first',
     });
     expect(
       canDispatch({

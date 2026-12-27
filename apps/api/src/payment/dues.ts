@@ -1,10 +1,11 @@
+import { dmy } from '../common/ist';
 import { Prisma, PrismaClient } from '@prisma/client';
 
 import { dateRange } from '../common/date-range';
 
 /**
  * P1: the ONE dues rule, used everywhere dues are shown.
- * - Orders: due = Σ qty×unitPrice − collected (Payment.amount unless mode PENDING).
+ * - Orders: total = Σ qty×unitPrice + the order's shipping charge (TASK-27); due = total − collected (Payment.amount unless mode PENDING).
  * - Market / walk-in sales (orderId = null): due = Sale.pendingAmount.
  * - One source per sale: order-linked sales are covered by the order's Payment,
  *   so a Sale with an orderId never counts toward dues.
@@ -18,14 +19,28 @@ export const money = (v: number) => Math.round(v * 100) / 100;
 
 interface OrderMoney {
   items?: { quantity: Num; unitPrice: Num }[];
+  shippingCharge?: Num | null;
   payment?: { mode: string; amount: Num } | null;
 }
 
-export function orderTotal(order: OrderMoney): number {
-  return money(
+/** The items alone, without shipping. */
+export const orderItemsTotal = (order: OrderMoney): number =>
+  money(
     (order.items ?? []).reduce((s, i) => s + n(i.quantity) * n(i.unitPrice), 0),
   );
+
+export function orderTotal(order: OrderMoney): number {
+  return money(orderItemsTotal(order) + n(order.shippingCharge));
 }
+
+/** What a payment mode is called on screens, invoices and exports. */
+export const MODE_LABEL: Record<string, string> = {
+  UPI: 'UPI',
+  BANK_TRANSFER: 'Bank transfer',
+  HDFC: 'Card',
+  CASH: 'Cash',
+  PENDING: 'Not received yet',
+};
 
 export function orderCollected(order: OrderMoney): number {
   return order.payment && order.payment.mode !== 'PENDING'
@@ -75,6 +90,10 @@ export interface DueRow {
   saleId?: string;
   orderId?: string;
   paymentId?: string | null;
+  /** TASK-27: the customer pays after the goods arrive (their own group in Dues). */
+  paysAfterDelivery: boolean;
+  /** Money announced but not received: how much, and how it is expected. */
+  expected: { amount: number; mode: string | null } | null;
 }
 
 type Db = Pick<PrismaClient, 'order' | 'sale'>;
@@ -115,6 +134,13 @@ export async function loadDues(db: Db, f: DuesFilters = {}) {
         collected: orderCollected(o),
         due,
         status: orderPaymentStatus(o) === 'PARTIAL' ? 'PARTIAL' : 'UNPAID',
+        paysAfterDelivery: o.customer.paysAfterDelivery,
+        expected: n(o.payment?.pendingAmount)
+          ? {
+              amount: Math.min(due, n(o.payment!.pendingAmount)),
+              mode: o.payment!.pendingMode,
+            }
+          : null,
       });
     }
   }
@@ -152,7 +178,7 @@ export async function loadDues(db: Db, f: DuesFilters = {}) {
         marketDayId: fmo?.marketDayId,
         reference: `${s.product.productName} ${s.product.variantOrSize}${
           fmo?.marketDay
-            ? ` · ${fmo.marketDay.venue} ${fmo.marketDay.marketDate.toISOString().slice(0, 10)}`
+            ? ` · ${fmo.marketDay.venue} ${dmy(fmo.marketDay.marketDate)}`
             : ''
         }`,
         customerId: fmo?.customerId ?? null,
@@ -162,6 +188,10 @@ export async function loadDues(db: Db, f: DuesFilters = {}) {
         collected,
         due: money(n(s.pendingAmount)),
         status: collected > 0 ? 'PARTIAL' : 'UNPAID',
+        paysAfterDelivery: fmo?.customer?.paysAfterDelivery ?? false,
+        expected: s.pendingMode
+          ? { amount: money(n(s.pendingAmount)), mode: s.pendingMode }
+          : null,
       });
     }
   }
@@ -171,7 +201,12 @@ export async function loadDues(db: Db, f: DuesFilters = {}) {
 
   const byCustomer = new Map<
     string,
-    { customerId: string | null; customerName: string | null; due: number }
+    {
+      customerId: string | null;
+      customerName: string | null;
+      due: number;
+      paysAfterDelivery: boolean;
+    }
   >();
   for (const r of filtered) {
     const key = r.customerId ?? `walk-in:${r.customerName ?? ''}`;
@@ -179,6 +214,7 @@ export async function loadDues(db: Db, f: DuesFilters = {}) {
       customerId: r.customerId,
       customerName: r.customerName ?? 'Walk-in',
       due: 0,
+      paysAfterDelivery: r.paysAfterDelivery,
     };
     t.due = money(t.due + r.due);
     byCustomer.set(key, t);

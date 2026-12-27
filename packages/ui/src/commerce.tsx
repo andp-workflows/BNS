@@ -4,7 +4,7 @@ import { Heart, Leaf, ShoppingBag, X } from "lucide-react";
 import { ReactNode } from "react";
 
 import { Icon } from "./brand";
-import { cx, rupees } from "./cx";
+import { cx, dmy, rupees } from "./cx";
 import { StatusPill } from "./display";
 import { QuantityStepper } from "./inputs";
 
@@ -21,7 +21,7 @@ export function PriceTag({ price, mrp, size = "md" }: { price: number; mrp?: num
 
 /** "Best before …" from the nearest batch expiry with stock. */
 export function FreshnessBadge({ bestBefore }: { bestBefore: string | Date }) {
-  const d = new Date(bestBefore).toLocaleDateString("en-IN", { month: "short", year: "numeric" });
+  const d = dmy(bestBefore);
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-leaf-100 px-2.5 py-1 text-xs font-semibold text-ink">
       <Icon icon={Leaf} size={13} className="text-leaf-700" />

@@ -21,6 +21,7 @@ const sku = (s) => products.find((p) => p.sku === s);
 const open = async (who = OWNER, w = 1440) => {
   const p = await (await ctxFor(b, w)).newPage();
   p.errors = [];
+  await p.addInitScript(() => { Object.defineProperty(navigator, 'canShare', { value: undefined }); });
   p.on('pageerror', (e) => p.errors.push(e.message));
   await p.goto(`${WEB}/login`, { waitUntil: 'networkidle' });
   await p.fill('#email', who.email);
@@ -50,47 +51,42 @@ await test('C1', 'Invoice: a new order is listed as not ready; the screen says t
   await p.goto(`${WEB}/invoices`, { waitUntil: 'networkidle' });
   assert.match(await p.locator('#invoice-order optgroup[label="Not ready yet"]').innerText(), new RegExp(`${tag}.*confirm the order first`));
   await p.locator('#invoice-order').selectOption(order.id);
-  assert.match(await blocker().innerText(), /Confirm this order before creating its invoice/);
+  assert.match(await blocker().innerText(), /Confirm this order first/);
   assert.equal(await button().isDisabled(), true);
   await p.screenshot({ path: `${OUT}/c1-confirm-first.png`, fullPage: true });
   await blocker().getByRole('link', { name: 'Open the order' }).click();
-  await p.getByTestId('invoice-step').waitFor();
-  assert.match(await p.getByTestId('invoice-step').innerText(), /change Status \(above\) to CONFIRMED/);
+  await p.waitForURL(`**/orders/${order.id}`);
 });
 
-await test('C2', 'Order detail: confirm there; the next step is a payment, with a link that has the order chosen', async () => {
-  await p.locator('section', { hasText: 'Order Details' }).last().locator('select').selectOption('CONFIRMED');
-  const pay = p.getByTestId('invoice-step').getByRole('link', { name: 'Record a payment' });
-  await pay.waitFor();
+const next = (name) => p.getByRole('button', { name, exact: true });
+await test('C2', 'Order page: confirm there; the next step is the invoice, before any payment (TASK-27)', async () => {
+  await next('Confirm order').click();
+  await next('Create invoice').waitFor();
   await p.screenshot({ path: `${OUT}/c2-order-next-step.png`, fullPage: true });
-  await pay.click();
-  await p.waitForFunction((id) => document.querySelector('#payment-order')?.value === id, order.id);
+  await next('Create invoice').click();
+  await next('Send invoice (PDF)').waitFor();
+  const x = await api('GET', `/orders/${order.id}`);
+  assert.deepEqual([x.paymentStatus, x.invoiceStatus], ['UNPAID', 'INVOICED']);
 });
 
-await test('C3', 'Payments: PENDING saves (nothing collected); the invoice still waits for a payment', async () => {
-  await p.locator('#payment-mode').selectOption('PENDING');
-  await p.getByRole('button', { name: 'Create Payment' }).click();
-  await p.getByText('Payment created successfully.').waitFor();
+await test('C3', 'Payment not received yet: it is saved as expected by UPI and stays due', async () => {
+  await next('Record payment').click();
+  const f = p.getByTestId('record-payment');
+  await f.getByRole('radio', { name: /Not received yet/ }).click();
+  await f.getByRole('radio', { name: 'UPI' }).click();
+  await f.getByRole('button', { name: 'Save as not received' }).click();
+  await p.getByTestId('expected').waitFor();
   assert.equal((await api('GET', `/orders/${order.id}`)).paymentStatus, 'UNPAID');
-  await p.goto(`${WEB}/invoices?order=${order.id}`, { waitUntil: 'networkidle' });
-  assert.match(await blocker().innerText(), /Record a payment for this order/);
-  await p.screenshot({ path: `${OUT}/c3-payment-first.png`, fullPage: true });
-  await blocker().getByRole('link', { name: 'Record a payment' }).click();
+  await p.screenshot({ path: `${OUT}/c3-pending.png`, fullPage: true });
 });
 
-await test('C4', 'The same payment record opens; UPI is saved; the order says "Create invoice" and the invoice is made (not packed yet)', async () => {
-  await p.getByRole('heading', { name: 'Edit Payment' }).waitFor();
-  await p.getByPlaceholder('Enter amount').fill('230');
-  await p.getByRole('button', { name: 'Update Payment' }).click();
-  await p.getByText('Payment updated successfully.').waitFor();
-  await p.goto(`${WEB}/orders?order=${order.id}`, { waitUntil: 'networkidle' });
-  await p.getByTestId('invoice-step').getByRole('link', { name: 'Create invoice' }).click();
-  await p.waitForFunction((id) => document.querySelector('#invoice-order')?.value === id, order.id);
-  assert.equal(await blocker().count(), 0);
-  await button().click();
-  await p.getByText('Invoice created successfully.').waitFor();
+await test('C4', 'Mark received: the order is paid, and the invoice PDF comes from the order and from Invoices', async () => {
+  await next('Mark received').first().click();
+  await p.getByTestId('record-payment').getByRole('button', { name: 'Save payment' }).click();
+  await p.getByText('Paid in full').waitFor();
   const inv = (await api('GET', '/invoices')).find((i) => i.orderId === order.id);
   assert.match(inv.invoiceNumber, /^INV-\d{4}-\d{4}$/);
+  await p.goto(`${WEB}/invoices`, { waitUntil: 'networkidle' });
   const [pdf] = await Promise.all([p.waitForEvent('download'), p.locator('tr', { hasText: inv.invoiceNumber }).getByRole('button', { name: 'PDF' }).click()]);
   assert.equal(pdf.suggestedFilename(), `invoice-${inv.invoiceNumber}.pdf`);
   await p.screenshot({ path: `${OUT}/c4-invoice-made.png`, fullPage: true });
@@ -103,13 +99,13 @@ await test('C5', 'A paid website order can be invoiced the same way', async () =
   await api('POST', '/payments', { orderId: web.id, mode: 'UPI', amount: 115 });
   await p.goto(`${WEB}/invoices?order=${web.id}`, { waitUntil: 'networkidle' });
   await button().click();
-  await p.getByText('Invoice created successfully.').waitFor();
+  await p.getByText(/^Invoice INV-.* is ready/).waitFor();
 });
 
 const bulkPage = async (code) => {
   await p.goto(`${WEB}/batches`, { waitUntil: 'networkidle' });
   await p.getByRole('link', { name: code, exact: true }).click();
-  await p.getByText('Pack now').waitFor();
+  await p.getByRole('heading', { name: 'Pack into packets' }).waitFor();
 };
 const newBulk = async (code, name, unit) => {
   await p.goto(`${WEB}/batches`, { waitUntil: 'networkidle' });
@@ -123,7 +119,7 @@ const newBulk = async (code, name, unit) => {
 
 await test('C6', 'Demo data: the seeded bulk batch offers its three sizes', async () => {
   await bulkPage('BULK-HO-26');
-  const options = await p.locator('select[aria-label="Product 1"] option').allInnerTexts();
+  const options = await p.locator('select[aria-label="Size 1"] option').allInnerTexts();
   assert.equal(options.length, 4, options.join(', '));
 });
 
@@ -145,17 +141,17 @@ await test('C8', 'That batch says why nothing can be packed; the Owner corrects 
   const value = await box.locator('option', { hasText: /^Hair Oil \(/ }).getAttribute('value');
   await box.locator('select').selectOption(value);
   await box.getByRole('button', { name: 'Use this product' }).click();
-  await p.locator('select[aria-label="Product 1"]').waitFor();
+  await p.locator('select[aria-label="Size 1"]').waitFor();
 });
 
 await test('C9', 'Pack 10 × 45 g and 5 × 90 g on screen: two stock lots with the batch expiry, 900 g used', async () => {
-  await p.locator('select[aria-label="Product 1"]').selectOption(sku('HAIR-OIL-45').id);
-  await p.getByLabel('Units 1').fill('10');
-  await p.getByRole('button', { name: '+ Add size' }).click();
-  await p.locator('select[aria-label="Product 2"]').selectOption(sku('HAIR-OIL-90').id);
-  await p.getByLabel('Units 2').fill('5');
-  await p.getByRole('button', { name: 'Pack into stock' }).click();
-  await p.getByText('Packed 900 g into stock.').waitFor();
+  await p.locator('select[aria-label="Size 1"]').selectOption(sku('HAIR-OIL-45').id);
+  await p.getByLabel('Number of packets 1').fill('10');
+  await p.getByRole('button', { name: 'Pack another size' }).click();
+  await p.locator('select[aria-label="Size 2"]').selectOption(sku('HAIR-OIL-90').id);
+  await p.getByLabel('Number of packets 2').fill('5');
+  await p.getByRole('button', { name: 'Pack', exact: true }).click();
+  await p.getByTestId('pack-result').waitFor();
   await p.screenshot({ path: `${OUT}/c9-packed.png`, fullPage: true });
   const lots = (await api('GET', '/batches')).filter((x) => x.batchNumber.startsWith(`T26A-${tag}/`));
   assert.deepEqual(lots.map((l) => [l.batchNumber.split('/')[1], Number(l.currentQuantity), l.expiryDate.slice(0, 10)]).sort(), [['HAIR-OIL-45', 10, '2027-12-31'], ['HAIR-OIL-90', 5, '2027-12-31']]);
@@ -206,20 +202,20 @@ await test('C13', 'Add packet size on the pack screen: a new product line gets t
   await bulkPage(`T26C-${tag}`);
   await p.getByTestId('no-sizes').waitFor();
   for (const [i, weight, price] of [[1, 20, 90], [2, 50, 190]]) {
-    if (i > 1) await p.getByRole('button', { name: '+ Add size' }).click();
+    if (i > 1) await p.getByRole('button', { name: 'Pack another size' }).click();
     await p.getByRole('button', { name: 'Add packet size' }).click();
     const f = p.getByTestId('add-size');
-    await f.getByLabel(/Weight in one packet/).fill(String(weight));
+    await f.getByLabel(/^Weight or volume of one packet/).fill(String(weight));
     await f.getByLabel(/Selling price/).fill(String(price));
     assert.equal(await f.getByLabel(/SKU/).inputValue(), `TEST-BALM-${tag}-${weight}`);
     if (i === 1) await p.screenshot({ path: `${OUT}/c13-add-size.png`, fullPage: true });
     await f.getByRole('button', { name: 'Save packet size' }).click();
     await p.getByText(`${name} ${weight} g added.`).waitFor();
-    assert.match(await p.locator(`select[aria-label="Product ${i}"] option:checked`).innerText(), new RegExp(`${weight} g`));
-    await p.getByLabel(`Units ${i}`).fill('4');
+    assert.match(await p.locator(`select[aria-label="Size ${i}"] option:checked`).innerText(), new RegExp(`${weight} g`));
+    await p.getByLabel(`Number of packets ${i}`).fill('4');
   }
-  await p.getByRole('button', { name: 'Pack into stock' }).click();
-  await p.getByText('Packed 280 g into stock.').waitFor();
+  await p.getByRole('button', { name: 'Pack', exact: true }).click();
+  await p.getByTestId('pack-result').waitFor();
   const lots = (await api('GET', '/batches')).filter((x) => x.batchNumber.startsWith(`T26C-${tag}/`));
   assert.deepEqual(lots.map((l) => Number(l.currentQuantity)), [4, 4]);
 });

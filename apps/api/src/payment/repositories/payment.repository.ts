@@ -14,10 +14,22 @@ const PAYMENT_INCLUDE = {
   },
 } satisfies Prisma.PaymentInclude;
 
-const snapshot = (p: { mode: string; amount: Prisma.Decimal | number }) => ({
+export const paymentSnapshot = (p: {
+  mode: string;
+  amount: Prisma.Decimal | number;
+  pendingAmount?: Prisma.Decimal | null;
+  pendingMode?: string | null;
+  reference?: string | null;
+}) => ({
   mode: p.mode,
   amount: Number(p.amount),
+  // Only when there is something to say, so older entries read the same.
+  ...(p.pendingAmount
+    ? { expected: Number(p.pendingAmount), expectedMode: p.pendingMode }
+    : {}),
+  ...(p.reference ? { reference: p.reference } : {}),
 });
+const snapshot = paymentSnapshot;
 
 @Injectable()
 export class PaymentRepository {
@@ -58,7 +70,12 @@ export class PaymentRepository {
   async findOrderForPayment(orderId: string) {
     return this.prisma.order.findUnique({
       where: { id: orderId },
-      select: { id: true, status: true, items: true },
+      select: {
+        id: true,
+        status: true,
+        items: true,
+        shippingCharge: true,
+      },
     });
   }
 

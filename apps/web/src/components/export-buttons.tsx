@@ -53,7 +53,7 @@ export default function ExportButtons({
         type="button"
         onClick={() => void go("xlsx")}
         disabled={busy !== null}
-        className={`min-h-[44px] rounded-lg bg-sand-500 font-semibold text-ink hover:bg-sand-700 hover:text-white disabled:opacity-60 sm:min-h-0 ${pad}`}
+        className={`min-h-[44px] rounded-lg border border-leaf-700 bg-white text-leaf-700 hover:bg-leaf-100 font-semibold disabled:opacity-60 ${pad}`}
       >
         {busy === "xlsx" ? "Preparing…" : label ? `${label} · Excel` : "Download Excel (.xlsx)"}
       </button>
@@ -61,7 +61,7 @@ export default function ExportButtons({
         type="button"
         onClick={() => void go("csv")}
         disabled={busy !== null}
-        className={`min-h-[44px] rounded-lg border border-line bg-white font-medium text-ink hover:bg-sand-100 disabled:opacity-60 sm:min-h-0 ${pad}`}
+        className={`min-h-[44px] rounded-lg border border-line bg-white font-medium text-ink hover:bg-sand-100 disabled:opacity-60 ${pad}`}
       >
         {busy === "csv" ? "Preparing…" : label ? `${label} · CSV` : "CSV"}
       </button>

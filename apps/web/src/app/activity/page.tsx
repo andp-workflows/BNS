@@ -3,15 +3,20 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import api from "@/lib/api";
-import { ACTION_LABELS, AuditEntry, ChangeLines } from "@/components/AuditHistory";
-import { StackTable } from "@bhini/ui";
+import { ACTION_LABELS, AuditEntry, ChangeLines, WEBSITE_AREAS } from "@/components/AuditHistory";
+import { Banner, Button, StackTable, dmyTime } from "@bhini/ui";
 
 interface UserOption {
   id: string;
   fullName: string;
 }
 
-const ENTITY_TYPES = ["", "User", "Product", "Customer", "BulkBatch", "Batch", "RawMaterialReceipt"];
+/** What the records are called on the screens. */
+const ENTITY_LABELS: Record<string, string> = {
+  User: "Person", Product: "Product", Customer: "Customer", BulkBatch: "Bulk batch", Batch: "Stock batch", RawMaterial: "Raw material", RawMaterialReceipt: "Raw material received",
+  RawMaterialReference: "Raw material used", Order: "Order", Packaging: "Packing", Payment: "Payment", Invoice: "Invoice", MarketDay: "Market day", FarmerMarketOrder: "Pre-order", Sale: "Market sale", Settings: "Settings", Website: "Website",
+};
+const ENTITY_TYPES = ["", ...Object.keys(ENTITY_LABELS)];
 const PAGE_SIZE = 50;
 
 export default function ActivityPage() {
@@ -45,7 +50,7 @@ export default function ActivityPage() {
       setTotal(logs.data?.data?.total ?? 0);
       setUsers(u.data?.data ?? []);
     } catch {
-      setError("Unable to load the activity log.");
+      setError("Could not load the activity log. Refresh the page and try again.");
     }
   }, [entityType, actorId, page]);
 
@@ -56,7 +61,12 @@ export default function ActivityPage() {
     run();
   }, [load]);
 
-  if (role === null) return <p className="text-sm text-grey-600">Loading…</p>;
+  if (role === null)
+    return error ? (
+      <Banner tone="error" title={error} action={<Button variant="outline" onClick={() => { setError(""); void load(); }}>Try again</Button>} />
+    ) : (
+      <p className="text-sm text-grey-600">Loading…</p>
+    );
 
   if (role !== "ADMIN") {
     return (
@@ -92,7 +102,7 @@ export default function ActivityPage() {
             onChange={(e) => { setEntityType(e.target.value); setPage(1); }}
             className="rounded-lg border border-line px-3 py-2 text-sm">
             {ENTITY_TYPES.map((t) => (
-              <option key={t} value={t}>{t ? t.replace("BulkBatch", "Bulk batch").replace("Batch", "Stock lot") : "All records"}</option>
+              <option key={t} value={t}>{t ? ENTITY_LABELS[t] : "All records"}</option>
             ))}
           </select>
           <select aria-label="Person" value={actorId}
@@ -123,7 +133,7 @@ export default function ActivityPage() {
               {items.map((e) => (
                 <tr key={e.id}>
                   <td className="whitespace-nowrap px-4 py-3">
-                    {new Date(e.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
+                    {dmyTime(e.createdAt)}
                   </td>
                   <td className="px-4 py-3">
                     {e.actor.fullName}
@@ -131,8 +141,14 @@ export default function ActivityPage() {
                   </td>
                   <td className="px-4 py-3">{ACTION_LABELS[e.action] ?? e.action}</td>
                   <td className="px-4 py-3 text-xs text-grey-600">
-                    {e.entityType}
-                    <div className="font-mono">{e.entityId.slice(0, 8)}</div>
+                    {e.entityType === "Website" ? (
+                      <>Website → {WEBSITE_AREAS[e.entityId] ?? e.entityId}</>
+                    ) : (
+                      <>
+                        {ENTITY_LABELS[e.entityType] ?? e.entityType}
+                        <div className="font-mono">{e.entityId.slice(0, 8)}</div>
+                      </>
+                    )}
                   </td>
                   <td className="px-4 py-3"><ChangeLines entry={e} /></td>
                 </tr>

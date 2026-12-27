@@ -184,16 +184,24 @@
     border-radius: 16px;
     background: var(--color-white) !important;
     box-shadow: 0 -10px 24px -18px rgb(31 29 26 / 0.35);
+    transition: bottom 0s 0.4s;
   }
   /* While typing (keyboard open) the tab bar steps aside, so the action bar sits on the bottom edge. */
   .bh-shell:has(:is(input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, select):focus) .bh-actionbar {
     bottom: env(safe-area-inset-bottom);
+    transition: none;
   }
 }
 
+/* TASK-27: the bar comes back a moment after typing ends. At once, it slid under the finger that was tapping Save,
+   and that first tap was lost. */
 @container shell (max-width: 600px) {
+  [data-bh-tabs] {
+    transition: visibility 0s 0.4s;
+  }
   .bh-shell:has(:is(input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, select):focus) [data-bh-tabs] {
-    display: none;
+    visibility: hidden;
+    transition: none;
   }
 }
 

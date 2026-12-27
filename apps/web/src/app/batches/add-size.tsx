@@ -23,6 +23,7 @@ export default function AddSize({
   onAdded: (productId: string, label: string) => Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
   const [weight, setWeight] = useState("");
   const [price, setPrice] = useState("");
   const [ownSku, setOwnSku] = useState<string | null>(null);
@@ -46,14 +47,15 @@ export default function AddSize({
       const r = await api.post("/products", {
         sku,
         productName: formulation,
-        variantOrSize: size,
+        variantOrSize: name.trim() || size,
         sellingPrice: Number(price),
         packWeightValue: Number(weight),
         packWeightUnit: unit,
         ...(category ? { category } : {}),
       });
-      await onAdded(r.data.data.id, `${formulation} ${size}`);
+      await onAdded(r.data.data.id, `${formulation} ${name.trim() ? `${name.trim()} (${size})` : size}`);
       setOpen(false);
+      setName("");
       setWeight("");
       setPrice("");
       setOwnSku(null);
@@ -75,9 +77,13 @@ export default function AddSize({
   return (
     <form onSubmit={save} data-testid="add-size" className="mt-4 rounded-lg border border-line bg-paper p-4">
       <p className="text-sm font-semibold text-ink">New packet size of {formulation}</p>
-      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <label className="text-sm font-medium">
-          Weight in one packet ({unitLabel(unit)})
+          Size name (optional), e.g. Small / Medium / Large
+          <input maxLength={40} value={name} onChange={(e) => setName(e.target.value)} className={input} />
+        </label>
+        <label className="text-sm font-medium">
+          Weight or volume of one packet ({unitLabel(unit)})
           <input required type="number" min="0.01" step="0.01" value={weight} onChange={(e) => setWeight(e.target.value)} className={input} />
         </label>
         <label className="text-sm font-medium">
@@ -85,8 +91,8 @@ export default function AddSize({
           <input required type="number" min="0" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} className={input} />
         </label>
         <label className="text-sm font-medium">
-          SKU (product code)
-          <input required pattern="[A-Z0-9\-]{3,40}" title="3 to 40 characters: capital letters, digits and -" value={sku}
+          Product code (SKU), the same for every batch
+          <input required pattern="[A-Z0-9\-]{2,40}" title="2 to 40 characters: capital letters, digits and -" value={sku}
             onChange={(e) => setOwnSku(e.target.value.toUpperCase())} className={input} />
         </label>
       </div>

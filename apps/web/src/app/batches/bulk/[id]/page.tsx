@@ -7,11 +7,13 @@ import api from "@/lib/api";
 import {
   BulkSummary,
   PackUnit,
+  bigQty,
   formatDate,
   formatDateTime,
   formatQty,
   getErrorMessage,
   formulationKey,
+  sizeLabel,
   unitLabel,
 } from "../../batch-utils";
 import { BulkProgress } from "../../bulk-progress";
@@ -96,6 +98,8 @@ export default function BulkBatchDetailPage() {
   const [notice, setNotice] = useState("");
   const [rows, setRows] = useState<PackRow[]>([newRow()]);
   const [notes, setNotes] = useState("");
+  /** What the last packing added, shown until the next one. */
+  const [packed, setPacked] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [showWastage, setShowWastage] = useState(false);
   const [wastage, setWastage] = useState({ quantity: "", reason: "" });
@@ -112,7 +116,7 @@ export default function BulkBatchDetailPage() {
       setProducts(p.data?.data ?? []);
       setIsOwner(me.data?.data?.role === "ADMIN");
     } catch (err) {
-      setError(getErrorMessage(err, "Unable to load the bulk batch."));
+      setError(getErrorMessage(err, "Could not load the bulk batch. Refresh the page and try again."));
     }
   }, [id]);
 
@@ -171,7 +175,12 @@ export default function BulkBatchDetailPage() {
         lines: rows.map((r) => ({ productId: r.productId, units: Number(r.units) })),
         ...(notes.trim() ? { notes: notes.trim() } : {}),
       });
-      setNotice(`Packed ${formatQty(total, unit)} into stock.`);
+      setPacked(
+        rows.map((r) => {
+          const p = byId.get(r.productId)!;
+          return `${r.units} × ${p.productName} ${sizeLabel(p)}, batch ${detail!.bulk.code}/${p.sku}, expiry ${formatDate(detail!.bulk.expiryDate)}`;
+        }),
+      );
       setRows([newRow()]);
       setNotes("");
       await load();
@@ -205,7 +214,7 @@ export default function BulkBatchDetailPage() {
       const empty = all.findIndex((r) => !r.productId);
       return empty < 0 ? [...all, { ...newRow(), productId }] : all.map((r, i) => (i === empty ? { ...r, productId } : r));
     });
-    setNotice(`${label} added. Type how many packets to pack.`);
+    setNotice(`${label} added. Type how many packets you filled.`);
   }
 
   async function submitWastage(event: FormEvent<HTMLFormElement>) {
@@ -303,48 +312,29 @@ export default function BulkBatchDetailPage() {
           </div>
         ))}
         <div className="rounded-xl border border-sand-200 bg-sand-100 p-5 shadow-sm sm:col-span-2" data-testid="unpacked-card">
-          <p className="text-sm font-medium text-sand-700">Unpacked (not yet stock)</p>
+          <p className="text-sm font-medium text-sand-700">Left to pack (not yet stock)</p>
           <p className="mt-1 text-3xl font-bold text-sand-700">{formatQty(summary.unpacked, unit)}</p>
           <div className="mt-3"><BulkProgress s={summary} /></div>
         </div>
       </section>
 
-      <RawMaterials bulkBatchId={id} />
-
-      <section className="rounded-xl border border-line bg-white shadow-sm">
-        <h2 className="border-b border-line px-4 py-3 font-semibold text-ink">Sizes packed from this batch (sellable stock)</h2>
-        <StackTable><table className="w-full text-left text-sm">
-          <thead className="bg-paper text-grey-700">
-            <tr>
-              <th className="px-4 py-3">Size</th>
-              <th className="px-4 py-3">SKU</th>
-              <th className="px-4 py-3">Stock lot</th>
-              <th className="px-4 py-3 text-right">Units packed</th>
-              <th className="px-4 py-3 text-right">Current stock</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
-            {detail.skus.length === 0 && (
-              <tr><td colSpan={5} className="px-4 py-5 text-center text-grey-600">Nothing packed yet.</td></tr>
-            )}
-            {detail.skus.map((s) => (
-              <tr key={s.batchId}>
-                <td className="px-4 py-3 font-medium">{s.name} {s.variant}</td>
-                <td className="px-4 py-3 text-grey-700">{s.sku}</td>
-                <td className="px-4 py-3 text-grey-700">{s.batchNumber}</td>
-                <td className="px-4 py-3 text-right">{s.unitsPacked}</td>
-                <td className="px-4 py-3 text-right font-semibold">{s.currentStock}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table></StackTable>
-      </section>
-
-      <section className="rounded-xl border border-line bg-white p-5 shadow-sm">
-        <h2 className="font-semibold text-ink">Pack now</h2>
+      <section id="pack" className="scroll-mt-20 rounded-xl border border-line bg-white p-5 shadow-sm">
+        <h2 className="font-semibold text-ink">Pack into packets</h2>
         <p className="mt-1 text-sm text-grey-600">
-          Only active {formulation} sizes sold in {unitLabel(unit)} with a pack weight are listed.
+          Choose a size and type how many packets you filled. {bigQty(unpacked, unit)} is left to pack.
         </p>
+        {packed.length > 0 && (
+          <div role="status" data-testid="pack-result" className="mt-4 rounded-lg border border-leaf-200 bg-leaf-100 p-4 text-sm text-leaf-700">
+            <p className="font-semibold">Added to stock:</p>
+            <ul className="mt-1 space-y-1">
+              {packed.map((line) => <li key={line}>{line}</li>)}
+            </ul>
+            <Link href={`/stock?q=${encodeURIComponent(bulk.code)}`}
+              className="mt-3 inline-flex min-h-[44px] items-center rounded-lg bg-sand-500 px-4 font-semibold text-ink hover:bg-sand-700 hover:text-white">
+              View in Stock
+            </Link>
+          </div>
+        )}
         {packable.length === 0 && (
           <NoSizes
             formulation={formulation}
@@ -370,54 +360,93 @@ export default function BulkBatchDetailPage() {
         )}
         {packable.length > 0 && <form onSubmit={submitPack} className="mt-4 space-y-3">
           {rows.map((row, index) => (
-            <div key={row.key} className="grid gap-2 sm:grid-cols-[1fr_140px_140px_auto]">
-              <select aria-label={`Product ${index + 1}`} value={row.productId}
+            <div key={row.key} className="grid gap-2 border-t border-line pt-3 first:border-0 first:pt-0 sm:grid-cols-[1fr_170px_auto]">
+              <select aria-label={`Size ${index + 1}`} value={row.productId}
                 onChange={(e) => setRows(rows.map((r) => (r.key === row.key ? { ...r, productId: e.target.value } : r)))}
                 className={inputClass}>
                 <option value="">Select size</option>
                 {packable.map((p) => (
                   <option key={p.id} value={p.id}
                     disabled={rows.some((r) => r.key !== row.key && r.productId === p.id)}>
-                    {p.productName} {p.variantOrSize} ({p.sku})
+                    {p.productName} {sizeLabel(p)}
                   </option>
                 ))}
               </select>
-              <input aria-label={`Units ${index + 1}`} type="number" min="1" step="1" placeholder="Units"
+              <input aria-label={`Number of packets ${index + 1}`} type="number" min="1" step="1" inputMode="numeric" placeholder="How many packets"
                 value={row.units}
                 onChange={(e) => setRows(rows.map((r) => (r.key === row.key ? { ...r, units: e.target.value } : r)))}
                 className={inputClass} />
-              <span className="self-center text-sm text-grey-600">= {formatQty(lineUse[index], unit)}</span>
               <button type="button" disabled={rows.length === 1}
                 onClick={() => setRows(rows.filter((r) => r.key !== row.key))}
                 className="rounded-lg border border-line px-3 py-2 text-sm text-grey-700 disabled:opacity-40">
                 Remove
               </button>
+              {byId.has(row.productId) && (
+                <p data-testid={`pack-preview-${index + 1}`} className="text-sm font-medium text-grey-700 sm:col-span-3">
+                  {Number(row.units) || 0} packets × {formatQty(byId.get(row.productId)!.packWeightValue, unit)} ={" "}
+                  {bigQty(lineUse[index], unit)} of {bigQty(unpacked, unit)}
+                </p>
+              )}
             </div>
           ))}
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" disabled={rows.length >= 10} onClick={() => setRows([...rows, newRow()])}
               className="rounded-lg border border-line px-3 py-2 text-sm text-ink disabled:opacity-40">
-              + Add size
+              Pack another size
             </button>
             <input aria-label="Packing notes" placeholder="Notes (optional)" value={notes}
               onChange={(e) => setNotes(e.target.value)} className={`${inputClass} max-w-sm`} />
           </div>
 
           <p data-testid="pack-usage" className={`text-sm font-medium ${exceeds ? "font-semibold text-sand-700" : "text-ink"}`}>
-            This run uses {formatQty(total, unit)} · Remaining after: {formatQty(remaining, unit)}
+            Uses {bigQty(total, unit)} · {exceeds ? "too much" : `${bigQty(remaining, unit)} left after packing`}
           </p>
           {exceeds && (
             <p role="alert" className="bh-error">
-              This run needs {formatQty(total, unit)} but only {formatQty(unpacked, unit)} is unpacked.
-              Reduce the units.
+              This needs {bigQty(total, unit)}, but only {bigQty(unpacked, unit)} is left to pack. Type fewer packets.
             </p>
           )}
 
           <button type="submit" disabled={busy || !rowsValid || exceeds || total <= 0}
-            className="rounded-lg bg-sand-500 px-4 py-2 text-sm font-medium text-ink hover:bg-sand-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40">
-            {busy ? "Packing…" : "Pack into stock"}
+            className="min-h-[44px] w-full rounded-lg bg-sand-500 px-6 text-base font-semibold text-ink hover:bg-sand-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto">
+            {busy ? "Packing…" : "Pack"}
           </button>
         </form>}
+      </section>
+
+      <RawMaterials bulkBatchId={id} />
+
+      <section className="rounded-xl border border-line bg-white shadow-sm">
+        <h2 className="border-b border-line px-4 py-3 font-semibold text-ink">Sizes packed from this batch (sellable stock)</h2>
+        <StackTable><table className="w-full text-left text-sm">
+          <thead className="bg-paper text-grey-700">
+            <tr>
+              <th className="px-4 py-3">Size</th>
+              <th className="px-4 py-3">SKU</th>
+              <th className="px-4 py-3">Stock batch</th>
+              <th className="px-4 py-3 text-right">Units packed</th>
+              <th className="px-4 py-3 text-right">Current stock</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {detail.skus.length === 0 && (
+              <tr><td colSpan={5} className="px-4 py-5 text-center text-grey-600">Nothing packed yet.</td></tr>
+            )}
+            {detail.skus.map((s) => (
+              <tr key={s.batchId}>
+                <td className="px-4 py-3 font-medium">
+                  {s.name} {sizeLabel({ variantOrSize: s.variant, packWeightValue: s.packWeight, packWeightUnit: unit })}
+                </td>
+                <td className="px-4 py-3 text-grey-700">{s.sku}</td>
+                <td className="px-4 py-3 text-grey-700">
+                  <Link href={`/stock?q=${encodeURIComponent(s.batchNumber)}`} className="text-ink underline">{s.batchNumber}</Link>
+                </td>
+                <td className="px-4 py-3 text-right">{s.unitsPacked}</td>
+                <td className="px-4 py-3 text-right font-semibold">{s.currentStock}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></StackTable>
       </section>
 
       <section className="rounded-xl border border-line bg-white shadow-sm">
@@ -463,7 +492,7 @@ export default function BulkBatchDetailPage() {
             <tbody className="divide-y divide-line">
               {detail.wastages.map((w) => (
                 <tr key={w.id}>
-                  <td className="px-4 py-3">{formatDateTime(w.createdAt)}</td>
+                  <td className="whitespace-nowrap px-4 py-3">{formatDateTime(w.createdAt)}</td>
                   <td className="px-4 py-3">{w.recordedBy.fullName}</td>
                   <td className="px-4 py-3">{w.reason}</td>
                   <td className="px-4 py-3 text-right font-medium">{formatQty(w.quantity, unit)}</td>

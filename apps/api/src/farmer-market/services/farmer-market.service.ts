@@ -32,20 +32,36 @@ export class FarmerMarketService {
 
   async createMarketDay(dto: CreateMarketDayDto) {
     const marketDate = new Date(dto.marketDate);
+    const names = (dto.pickupPoints ?? []).map((p) => p.name.toLowerCase());
+    if (new Set(names).size !== names.length)
+      throw new BadRequestException(
+        'Two pickup points have the same name. Give each its own name.',
+      );
+    const venue =
+      dto.venue?.trim() ||
+      (dto.pickupPoints ?? [])
+        .map((p) => p.name)
+        .join(' / ')
+        .slice(0, 120);
+    if (!venue) throw new BadRequestException('Add at least one pickup point.');
 
     const existingMarketDay =
       await this.farmerMarketRepository.findMarketDayByDateAndVenue(
         marketDate,
-        dto.venue,
+        venue,
       );
 
     if (existingMarketDay) {
       throw new ConflictException(
-        `A market day already exists for this date at ${dto.venue}`,
+        `A market day already exists for this date at ${venue}. Open it from the list, or choose other pickup points.`,
       );
     }
 
-    return this.farmerMarketRepository.createMarketDay(marketDate, dto.venue);
+    return this.farmerMarketRepository.createMarketDay(
+      marketDate,
+      venue,
+      dto.pickupPoints,
+    );
   }
 
   async getAllMarketDays() {
@@ -139,7 +155,7 @@ export class FarmerMarketService {
           .join('; ');
         if (!isOwner) {
           throw new ConflictException(
-            `Cannot close: stock is unaccounted (${list}). Ask the Owner to close with a note.`,
+            `Some stock is not accounted for (${list}). Count what came back on the Close day step, or ask the Owner to close with a note.`,
           );
         }
         if (!note?.trim()) {
@@ -165,9 +181,12 @@ export class FarmerMarketService {
     );
   }
 
-  async getMarketDayLines(id: string) {
+  /** With a car: that car's lines, and how much of each may be sold to walk-ins. */
+  async getMarketDayLines(id: string, routeId?: string) {
     await this.getMarketDayById(id);
-    return this.farmerMarketRepository.getMarketDayLines(id);
+    return routeId
+      ? this.farmerMarketRepository.getCarLines(id, routeId)
+      : this.farmerMarketRepository.getMarketDayLines(id);
   }
 
   /** TASK-13 WP-B: pre-ordered / sent / extra / short per product. */
@@ -180,13 +199,13 @@ export class FarmerMarketService {
   private assertOrderStage(status: string, orderType: 'PRE_ORDER' | 'WALK_IN') {
     if (orderType === 'PRE_ORDER' && status !== 'DRAFT') {
       throw new ConflictException(
-        'Pre-orders can only be entered while the market day is in DRAFT status',
+        status === 'CLOSED'
+          ? 'This market day is closed.'
+          : 'This market has started, so no new pre-orders. Sell it as a walk-in instead.',
       );
     }
     if (orderType === 'WALK_IN' && status === 'CLOSED') {
-      throw new ConflictException(
-        'Walk-in sales cannot be entered for a CLOSED market day',
-      );
+      throw new ConflictException('This market day is closed.');
     }
   }
 
@@ -207,6 +226,7 @@ export class FarmerMarketService {
       orderType: dto.orderType,
       customerName: dto.customerName,
       customerPhone: dto.customerPhone,
+      pickupPointId: dto.pickupPointId,
     });
   }
 
@@ -271,6 +291,8 @@ export class FarmerMarketService {
     batchId: string,
     quantitySent: number,
     userId: string,
+    routeId?: string,
+    crate?: 'ORDER' | 'EXTRA',
   ) {
     const marketDay =
       await this.farmerMarketRepository.findMarketDayById(marketDayId);
@@ -282,7 +304,7 @@ export class FarmerMarketService {
     // F3: preparation (extra stock carried) can happen after the lock.
     if (marketDay.status !== 'DRAFT' && marketDay.status !== 'LOCKED') {
       throw new ConflictException(
-        'Market stock can only be added while the market day is in DRAFT or LOCKED status',
+        'This market day is closed, so no more stock can be loaded.',
       );
     }
 
@@ -309,7 +331,7 @@ export class FarmerMarketService {
 
     if (Number(batch.currentQuantity) < quantitySent) {
       throw new ConflictException(
-        'Market stock quantity cannot exceed available batch stock',
+        `Only ${Number(batch.currentQuantity)} left in batch ${batch.batchNumber}. Choose a smaller quantity or another batch.`,
       );
     }
 
@@ -319,6 +341,8 @@ export class FarmerMarketService {
       batchId,
       quantitySent,
       userId,
+      routeId,
+      crate,
     });
   }
 
@@ -347,7 +371,9 @@ export class FarmerMarketService {
 
     if (marketDay.status !== 'LOCKED') {
       throw new ConflictException(
-        'Market movements can only be recorded for a LOCKED market day',
+        marketDay.status === 'CLOSED'
+          ? 'This market day is closed.'
+          : 'Gifts, samples and damage are recorded after you tap Start market.',
       );
     }
 
@@ -379,6 +405,7 @@ export class FarmerMarketService {
       quantity: dto.quantity,
       userId,
       note: dto.note,
+      routeId: dto.routeId,
     });
   }
 
@@ -388,7 +415,9 @@ export class FarmerMarketService {
 
     if (marketDay.status !== 'LOCKED') {
       throw new ConflictException(
-        'Walk-in sales are entered while the market day is LOCKED (at the market)',
+        marketDay.status === 'CLOSED'
+          ? 'This market day is closed.'
+          : 'Selling starts when you tap Start market.',
       );
     }
 
@@ -421,6 +450,8 @@ export class FarmerMarketService {
         dto.customerName?.trim() ||
         (phone ? `Walk-in ${phone.replace(/\D/g, '').slice(-4)}` : 'Walk-in'),
       customerPhone: phone || undefined,
+      routeId: dto.routeId,
+      pickupPointId: dto.pickupPointId,
       lines: dto.lines,
       payment: dto.payment,
     });

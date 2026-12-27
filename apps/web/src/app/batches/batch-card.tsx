@@ -1,9 +1,10 @@
 "use client";
 
+import { word } from "@/lib/words";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
 import RawMaterials from "./raw-materials";
-import { StackTable } from "@bhini/ui";
+import { StackTable, dmyTime } from "@bhini/ui";
 
 interface Person { fullName: string; role: string }
 interface Card {
@@ -15,7 +16,7 @@ interface Card {
   movements: { id: string; movementType: string; quantity: number; note: string | null; by: Person; at: string }[];
 }
 
-const when = (d: string) => new Date(d).toLocaleString("en-IN");
+const when = (d: string) => dmyTime(d);
 const who = (p?: Person | null) => (p ? `${p.fullName} (${p.role === "ADMIN" ? "Owner" : "Staff"})` : "not recorded");
 
 /** TASK-10 R2: batch card — owner, creator, producer, packer, raw materials, movements. */
@@ -27,7 +28,7 @@ export default function BatchCard({ batchId }: { batchId: string }) {
     api
       .get(`/batches/${batchId}/card`)
       .then((r) => setCard(r.data?.data ?? null))
-      .catch(() => setError("Unable to load the batch card."));
+      .catch(() => setError("Could not load the batch card. Refresh the page and try again."));
   }, [batchId]);
 
   if (error) return <p role="alert" className="bh-error">{error}</p>;
@@ -87,7 +88,7 @@ export default function BatchCard({ batchId }: { batchId: string }) {
           <tbody className="divide-y divide-line">
             {card.movements.map((m) => (
               <tr key={m.id}>
-                <td className="py-1">{m.movementType}</td>
+                <td className="py-1">{word(m.movementType)}</td>
                 <td className="py-1 text-right">{m.quantity}</td>
                 <td className="px-3 py-1 text-grey-700">{m.note ?? ""}</td>
                 <td className="py-1 text-grey-700">{who(m.by)} · {when(m.at)}</td>

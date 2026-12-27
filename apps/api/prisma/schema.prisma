@@ -99,6 +99,9 @@ model Product {
   normalizedKey String  @unique
   category      String?
   description   String?
+  /// Website product page (TASK-30): empty shows a placeholder there.
+  ingredients   String?
+  howToUse      String?
 
   packWeightValue Decimal?  @db.Decimal(10, 2)
   packWeightUnit  PackUnit?
@@ -124,6 +127,7 @@ model Product {
 
   farmerMarketOrderItems FarmerMarketOrderItem[]
   marketStocks           MarketStock[]
+  marketProducts         MarketProduct[]
 
   stockMovements StockMovement[]
 
@@ -131,21 +135,25 @@ model Product {
 
   historicalOrderLines HistoricalOrderLine[]
   packingRunLines      PackingRunLine[]
+  reviews              Review[]
+  photos               ProductPhoto[]
 
   @@unique([productName, variantOrSize])
   @@map("products")
 }
 
 model Customer {
-  id           String   @id @default(uuid())
-  customerName String
-  phone        String?
-  email        String?
-  address      String?
-  notes        String?
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id                String   @id @default(uuid())
+  customerName      String
+  phone             String?
+  email             String?
+  address           String?
+  notes             String?
+  isActive          Boolean  @default(true)
+  /// TASK-27: pays after the goods arrive; invoices say "Payment due after delivery".
+  paysAfterDelivery Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   // Normalized 10-digit Indian mobile. NOT unique: families share phones.
   phoneNormalized String?
@@ -371,21 +379,24 @@ enum SalePaymentStatus {
 }
 
 model StockMovement {
-  id           String            @id @default(uuid())
-  batchId      String
-  productId    String
-  userId       String
-  marketDayId  String?
-  movementType StockMovementType
-  quantity     Decimal           @db.Decimal(10, 2)
-  note         String?
-  createdAt    DateTime          @default(now())
-  customerId   String?
+  id            String            @id @default(uuid())
+  batchId       String
+  productId     String
+  userId        String
+  marketDayId   String?
+  /// TASK-27: the car (route) of the market day.
+  marketRouteId String?
+  movementType  StockMovementType
+  quantity      Decimal           @db.Decimal(10, 2)
+  note          String?
+  createdAt     DateTime          @default(now())
+  customerId    String?
 
   batch          Batch           @relation(fields: [batchId], references: [id])
   product        Product         @relation(fields: [productId], references: [id])
   user           User            @relation(fields: [userId], references: [id])
   marketDay      MarketDay?      @relation(fields: [marketDayId], references: [id])
+  marketRoute    MarketRoute?    @relation(fields: [marketRouteId], references: [id])
   sale           Sale?
   packingRunLine PackingRunLine?
   customer       Customer?       @relation(fields: [customerId], references: [id], onDelete: SetNull)
@@ -395,6 +406,7 @@ model StockMovement {
   @@index([userId])
   @@index([movementType])
   @@index([marketDayId])
+  @@index([marketRouteId])
   @@index([customerId])
   @@map("stock_movements")
 }
@@ -410,32 +422,115 @@ model MarketDay {
   orders         FarmerMarketOrder[]
   marketStocks   MarketStock[]
   stockMovements StockMovement[]
+  routes         MarketRoute[]
+  pickupPoints   MarketPickupPoint[]
+  products       MarketProduct[]
 
   @@unique([marketDate, venue])
   @@map("market_days")
 }
 
+/// TASK-27: the crate a car carries: pre-orders to hand over, or extra stock to sell.
+enum MarketCrate {
+  ORDER
+  EXTRA
+}
+
+/// TASK-27: a car / route of a market day. Every market day has at least one.
+model MarketRoute {
+  id          String    @id @default(uuid())
+  marketDayId String
+  name        String
+  sortOrder   Int       @default(0)
+  closedAt    DateTime?
+  closedById  String?
+  closeNote   String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  marketDay      MarketDay           @relation(fields: [marketDayId], references: [id])
+  pickupPoints   MarketPickupPoint[]
+  marketStocks   MarketStock[]
+  orders         FarmerMarketOrder[]
+  stockMovements StockMovement[]
+
+  @@unique([marketDayId, name])
+  @@map("market_routes")
+}
+
+/// TASK-27: a stop where customers collect; the name is what the Google Form shows.
+model MarketPickupPoint {
+  id          String   @id @default(uuid())
+  marketDayId String
+  routeId     String
+  name        String
+  pickupTime  String?
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  marketDay MarketDay           @relation(fields: [marketDayId], references: [id])
+  route     MarketRoute         @relation(fields: [routeId], references: [id])
+  orders    FarmerMarketOrder[]
+
+  @@unique([marketDayId, name])
+  @@index([routeId])
+  @@map("market_pickup_points")
+}
+
+/// TASK-27: the products offered at one market day, with an optional limit for pre-orders.
+model MarketProduct {
+  id          String   @id @default(uuid())
+  marketDayId String
+  productId   String
+  cap         Decimal? @db.Decimal(10, 2)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  marketDay MarketDay @relation(fields: [marketDayId], references: [id])
+  product   Product   @relation(fields: [productId], references: [id])
+
+  @@unique([marketDayId, productId])
+  @@index([productId])
+  @@map("market_products")
+}
+
 model FarmerMarketOrder {
-  id            String                  @id @default(uuid())
-  marketDayId   String
-  userId        String
-  orderType     FarmerMarketOrderType
-  customerName  String?
-  customerPhone String?
-  customerId    String?
-  status        FarmerMarketOrderStatus @default(OPEN)
-  createdAt     DateTime                @default(now())
-  updatedAt     DateTime                @updatedAt
+  id             String                  @id @default(uuid())
+  marketDayId    String
+  userId         String
+  orderType      FarmerMarketOrderType
+  customerName   String?
+  customerPhone  String?
+  customerId     String?
+  /// TASK-27: where a pre-order is collected, or the stop where a walk-in sale was made.
+  pickupPointId  String?
+  /// The car that handed it over or sold it.
+  routeId        String?
+  /// Identity of a Google Form answer, so the same file never adds it twice.
+  importKey      String?
+  note           String?
+  cancelReason   String?
+  handedOverAt   DateTime?
+  handedOverById String?
+  status         FarmerMarketOrderStatus @default(OPEN)
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
 
-  marketDay MarketDay               @relation(fields: [marketDayId], references: [id])
-  user      User                    @relation(fields: [userId], references: [id])
-  items     FarmerMarketOrderItem[]
-  customer  Customer?               @relation(fields: [customerId], references: [id], onDelete: SetNull)
-  sales     Sale[]
+  marketDay   MarketDay               @relation(fields: [marketDayId], references: [id])
+  user        User                    @relation(fields: [userId], references: [id])
+  items       FarmerMarketOrderItem[]
+  customer    Customer?               @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  sales       Sale[]
+  pickupPoint MarketPickupPoint?      @relation(fields: [pickupPointId], references: [id])
+  route       MarketRoute?            @relation(fields: [routeId], references: [id])
 
+  @@unique([marketDayId, importKey])
   @@index([marketDayId])
   @@index([userId])
   @@index([customerId])
+  @@index([pickupPointId])
+  @@index([routeId])
   @@map("farmer_market_orders")
 }
 
@@ -457,21 +552,27 @@ model FarmerMarketOrderItem {
 }
 
 model MarketStock {
-  id           String   @id @default(uuid())
-  marketDayId  String
-  productId    String
-  batchId      String
-  quantitySent Decimal  @db.Decimal(10, 2)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id              String      @id @default(uuid())
+  marketDayId     String
+  productId       String
+  batchId         String
+  quantitySent    Decimal     @db.Decimal(10, 2)
+  /// TASK-27: the car, which crate, and what was in stock just before this left (day report).
+  routeId         String?
+  crate           MarketCrate @default(EXTRA)
+  openingQuantity Decimal?    @db.Decimal(10, 2)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
 
-  marketDay MarketDay @relation(fields: [marketDayId], references: [id])
-  product   Product   @relation(fields: [productId], references: [id])
-  batch     Batch     @relation(fields: [batchId], references: [id])
+  marketDay MarketDay    @relation(fields: [marketDayId], references: [id])
+  product   Product      @relation(fields: [productId], references: [id])
+  batch     Batch        @relation(fields: [batchId], references: [id])
+  route     MarketRoute? @relation(fields: [routeId], references: [id])
 
   @@index([marketDayId])
   @@index([productId])
   @@index([batchId])
+  @@index([routeId])
   @@map("market_stocks")
 }
 
@@ -496,13 +597,15 @@ enum DispatchStatus {
 }
 
 model Order {
-  id         String      @id @default(uuid())
-  customerId String
-  orderType  OrderType
-  status     OrderStatus @default(PENDING)
-  notes      String?
-  createdAt  DateTime    @default(now())
-  updatedAt  DateTime    @updatedAt
+  id             String      @id @default(uuid())
+  customerId     String
+  orderType      OrderType
+  status         OrderStatus @default(PENDING)
+  notes          String?
+  /// TASK-27: once per order; part of the total everywhere (payment/dues.ts).
+  shippingCharge Decimal     @default(0) @db.Decimal(10, 2)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
 
   customer  Customer    @relation(fields: [customerId], references: [id])
   items     OrderItem[]
@@ -537,18 +640,24 @@ model OrderItem {
 enum PaymentMode {
   CASH
   UPI
+  /// A card on the HDFC machine; shown as "Card".
   HDFC
+  BANK_TRANSFER
   PENDING
 }
 
 model Payment {
-  id          String      @id @default(uuid())
-  orderId     String      @unique
-  mode        PaymentMode
-  amount      Decimal     @db.Decimal(10, 2)
-  paymentDate DateTime    @default(now())
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  id            String       @id @default(uuid())
+  orderId       String       @unique
+  mode          PaymentMode
+  amount        Decimal      @db.Decimal(10, 2)
+  paymentDate   DateTime     @default(now())
+  /// TASK-27: money expected but NOT received ("Not received yet"). Never counted as paid.
+  pendingAmount Decimal?     @db.Decimal(10, 2)
+  pendingMode   PaymentMode?
+  reference     String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
 
   order Order @relation(fields: [orderId], references: [id])
 
@@ -620,6 +729,8 @@ model Sale {
   unitPrice           Decimal?          @db.Decimal(10, 2)
   paymentStatus       SalePaymentStatus @default(PAID)
   pendingAmount       Decimal           @default(0) @db.Decimal(10, 2)
+  /// TASK-27: how the pending money is expected (UPI); empty = pay later.
+  pendingMode         PaymentMode?
   stockMovementId     String?           @unique
   createdAt           DateTime          @default(now())
   updatedAt           DateTime          @updatedAt
@@ -836,4 +947,125 @@ model AppSetting {
   updatedAt   DateTime @updatedAt
 
   @@map("app_settings")
+}
+
+// ---------- TASK-23: website content managed by the Owner in OPS (Settings -> Website) ----------
+
+/// One row per website section (brand, social, band, story, founders, gallery, policies): its settings as JSON.
+model SiteContent {
+  section     String   @id
+  value       Json
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+
+  @@map("site_content")
+}
+
+/// Uploaded pictures, kept in PostgreSQL (D95: Render's free disk is wiped on restart; no object storage yet).
+model MediaAsset {
+  id          String   @id @default(uuid())
+  bytes       Bytes
+  mimeType    String
+  size        Int
+  width       Int?
+  height      Int?
+  sha256      String
+  alt         String   @default("")
+  caption     String   @default("")
+  createdById String?
+  createdAt   DateTime @default(now())
+
+  founders Founder[]
+  gallery  GalleryImage[]
+  products ProductPhoto[]
+
+  @@index([sha256])
+  @@map("media_assets")
+}
+
+model Founder {
+  id           String   @id @default(uuid())
+  name         String
+  role         String
+  bio          String
+  quote        String?
+  photoId      String?
+  /// Up to 3 more pictures (MediaAsset ids), shown small under the main one.
+  morePhotoIds String[] @default([])
+  visible      Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  photo MediaAsset? @relation(fields: [photoId], references: [id], onDelete: SetNull)
+
+  @@index([sortOrder])
+  @@map("founders")
+}
+
+model GalleryImage {
+  id        String   @id @default(uuid())
+  mediaId   String
+  caption   String   @default("")
+  alt       String
+  visible   Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  media MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@index([sortOrder])
+  @@map("gallery_images")
+}
+
+/// Pictures of one product size (TASK-30). The first is the main one; the shop groups the sizes of a product.
+model ProductPhoto {
+  id        String   @id @default(uuid())
+  productId String
+  mediaId   String
+  alt       String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  product Product    @relation(fields: [productId], references: [id], onDelete: Restrict)
+  media   MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+
+  @@index([productId, sortOrder])
+  @@index([mediaId])
+  @@map("product_photos")
+}
+
+/// Customer reviews typed in by the Owner (D96). `source` is informational only and never shown on the website.
+model Review {
+  id         String   @id @default(uuid())
+  name       String
+  productId  String?
+  stars      Int
+  text       String
+  reviewedOn DateTime @db.Date
+  source     String   @default("Direct")
+  visible    Boolean  @default(true)
+  featured   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([visible, reviewedOn])
+  @@index([productId])
+  @@map("reviews")
+}
+
+model Faq {
+  id        String   @id @default(uuid())
+  question  String
+  answer    String
+  visible   Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sortOrder])
+  @@map("faqs")
 }

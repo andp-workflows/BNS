@@ -1,171 +1,145 @@
-// TASK-19 C2 (TASK-21: billing in OPS only): a whole market day through the OPS screens, on a disposable stack.
+// TASK-19 C2, rewritten in TASK-27: a whole farmers market day through the OPS screens, on a disposable stack.
 //   DEMO_DB=bhini_t17_… DEMO_API_PORT=… DEMO_WEB_PORT=… DEMO_SHOP_PORT=… OUT=… node e2e/market.e2e.mjs
-// Create day → pre-order → send stock → lock → billing tiles (OPS) → sell → gift + damage → return → close → figures reconcile.
+// One car, two pickup points → two pre-orders by hand → load → sell only after Start market → hand one over → walk-in
+// → gift, damage → close with the other pre-order not collected (the bug Amrita met on 25 Dec) → the figures agree.
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { call, day, DB, login, OWNER, SHOP, STAFF, WEB } from '../../../scripts/demo/lib.mjs';
-import { ctxFor, launch } from './pw.mjs';
+import { call, day, login, OWNER, SHOP, STAFF } from '../../../scripts/demo/lib.mjs';
+import { ctxFor } from './pw.mjs';
+import { api, b, finish, goto, OUT, screen, signIn, step, tag, test } from './ops.mjs';
 
-if (!/^bhini_t1[789]_/.test(DB)) throw new Error('the market e2e runs only on disposable databases');
-const OUT = process.env.OUT ?? 'e2e-out';
-mkdirSync(OUT, { recursive: true });
-const results = [];
-const b = await launch();
-const owner = await login(OWNER.email, OWNER.password);
-const ops = async (path) => (await call('GET', path, { token: owner })).data;
-const venue = `Synthetic Test Market ${Date.now().toString(36).slice(-4)}`;
-let dayId;
-async function test(id, title, fn) {
-  try {
-    const note = await fn();
-    results.push(`PASS ${id} ${title}${note ? ` — ${note}` : ''}`);
-  } catch (e) {
-    results.push(`FAIL ${id} ${title}: ${String(e.message).split('\n')[0]}`);
-    for (const c of b.contexts()) for (const p of c.pages()) await p.screenshot({ path: `${OUT}/fail-${id}.png` }).catch(() => {});
+const charcoal = (await api('GET', '/products')).find((x) => x.sku === 'SOAP-CHARCOAL') ?? (await api('GET', '/products')).find((x) => x.productName === 'Charcoal');
+const name = `${charcoal.productName} ${charcoal.variantOrSize}`;
+const stock = async () => (await api('GET', '/batches')).filter((x) => x.productId === charcoal.id).reduce((n, x) => n + Number(x.currentQuantity), 0);
+const before = await stock();
+const freeNow = async () => Number((await api('GET', `/orders/availability?productIds=${charcoal.id}`))[0].available);
+const freeBefore = await freeNow();
+const board = () => api('GET', `/farmer-market/market-days/${id}/board`);
+const o = await signIn(OWNER, 1440);
+const s = await signIn(STAFF, 390);
+const button = (p, n) => p.getByRole('button', { name: n, exact: typeof n === 'string' });
+let id;
+
+await test('M1', 'Plan: one car, two pickup points, one product at a market price', async () => {
+  await goto(o, '/market-events');
+  await button(o, 'Plan a market day').click();
+  await o.getByLabel('Market date').fill(day(0));
+  await o.getByRole('radiogroup', { name: 'Number of cars' }).getByRole('radio', { name: '1' }).click();
+  await o.getByLabel('Pickup point 1', { exact: true }).fill(`North ${tag}`);
+  if (!(await o.getByLabel('Pickup point 2', { exact: true }).count())) await button(o, '+ Another pickup point').click();
+  await o.getByLabel('Pickup point 2', { exact: true }).fill(`South ${tag}`);
+  await button(o, 'Save market day').click();
+  await o.waitForURL('**/market-events/*');
+  id = o.url().split('/').at(-1).split('?')[0];
+  await api('PUT', `/farmer-market/market-days/${id}/products`, { items: [{ productId: charcoal.id }] });
+  const x = await board();
+  assert.deepEqual([x.day.status, x.routes.length, x.pickupPoints.length, x.products.length], ['DRAFT', 1, 2, 1]);
+});
+
+await test('M2', 'Two pre-orders by hand, one for each pickup point; the stock is kept for them', async () => {
+  await goto(o, `/market-events/${id}?step=pre-orders`);
+  for (const [who, phone, place, n] of [['Test North', '9000000901', 'North', 2], ['Test South', '9000000902', 'South', 1]]) {
+    await button(o, 'Add pre-order').click();
+    const f = o.getByTestId('pre-order-form');
+    await f.getByLabel('Mobile').fill(phone);
+    await f.getByLabel('Customer name').fill(who);
+    await f.getByRole('radio', { name: new RegExp(`${place} ${tag}`) }).or(f.getByRole('button', { name: new RegExp(`${place} ${tag}`) })).first().click();
+    for (let i = 0; i < n; i++) await f.getByRole('button', { name: `Increase ${name}` }).click();
+    await button(f, 'Save pre-order').click();
+    await f.waitFor({ state: 'detached' });
   }
-  console.log(results.at(-1));
-}
-const opsPage = async (w = 1440, who = OWNER) => {
-  const ctx = await ctxFor(b, w);
-  const p = await ctx.newPage();
-  p.errors = [];
-  p.on('pageerror', (e) => p.errors.push(e.message));
-  // OPS allows 10 logins a minute per address (TASK-12): if a burst of logins hits it, wait it out once.
-  for (let tries = 0; ; tries++) {
-    await p.goto(`${WEB}/login`, { waitUntil: 'networkidle' });
-    await p.fill('#email', who.email);
-    await p.fill('#password', who.password);
-    await p.click('button[type=submit]');
-    try {
-      await p.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 15000 });
-      break;
-    } catch (e) {
-      if (tries) throw e;
-      await p.waitForTimeout(61_000);
-    }
-  }
-  await p.goto(`${WEB}/market-events`, { waitUntil: 'networkidle' });
-  return p;
-};
-const openDay = async (p) => {
-  const row = p.locator('tr', { hasText: venue }).first();
-  await row.waitFor();
-  await row.getByRole('button', { name: 'View' }).click();
-  await p.getByTestId('state-guide').waitFor();
-};
-const lines = async () => (await ops(`/farmer-market/market-days/${dayId}/stock-lines`)).filter((l) => l.batchNumber === 'CH-2609');
-
-await test('M1', 'Create a market day for today on screen; the guide shows DRAFT', async () => {
-  const p = await opsPage();
-  await p.fill('#marketDate', day(0));
-  await p.fill('#venue', venue);
-  await p.getByRole('button', { name: 'Create Market Day' }).click();
-  await openDay(p);
-  assert.match(await p.getByTestId('state-guide').innerText(), /DRAFT · now/);
-  dayId = (await ops('/farmer-market/market-days')).find((d) => d.venue === venue).id;
-  await p.screenshot({ path: `${OUT}/m1-draft-1440.png`, fullPage: true });
-  assert.deepEqual(p.errors, []);
+  const x = await board();
+  assert.deepEqual(x.preOrders.map((y) => y.items[0].quantity).sort(), [1, 2]);
+  assert.equal(await freeNow(), freeBefore - 3, 'three are kept');
 });
 
-await test('M2', 'Add a pre-order on screen (Staff); it counts in Preparation by product', async () => {
-  const p = await opsPage(1440, STAFF);
-  await openDay(p);
-  const f = p.getByTestId('pre-order');
-  await f.getByLabel('Customer name').fill('Synthetic Pre');
-  await f.getByLabel('Product 1').selectOption({ label: 'Charcoal 80 g' });
-  await f.getByLabel('Quantity 1').fill('2');
-  await f.getByRole('button', { name: 'Save pre-order' }).click();
-  await p.getByText('Pre-order saved for Synthetic Pre.').waitFor();
-  const orders = await ops(`/farmer-market/market-days/${dayId}/orders`);
-  assert.ok(orders.some((o) => o.customerName === 'Synthetic Pre' && o.orderType === 'PRE_ORDER'));
-  const totals = await ops(`/farmer-market/market-days/${dayId}/product-totals`);
-  assert.equal(JSON.stringify(totals).includes('"preOrdered":2'), true, 'pre-ordered 2 in the totals');
+await test('M3', 'Before the start: Sell says what to tap; Staff see only Load cars, Sell and Close day', async () => {
+  await goto(s, `/market-events/${id}`);
+  await s.getByTestId('market-steps').waitFor();
+  assert.deepEqual((await s.getByTestId('market-steps').getByRole('button').allInnerTexts()).map((t) => t.replace(/[^A-Za-z ]/g, '').trim()), ['Load cars', 'Sell', 'Close day']);
+  await step(s, 'Sell').click();
+  await s.getByText('Selling starts when you tap Start market').first().waitFor();
+  await button(s, 'Start market').waitFor();
+  await screen(s, 'm3-not-started-390');
 });
 
-await test('M3', 'Send stock on screen: the batch is chosen by hand and the line appears', async () => {
-  const p = await opsPage(390, STAFF);
-  await openDay(p);
-  const f = p.getByTestId('send-stock');
-  await f.getByLabel('Product').selectOption({ label: 'Charcoal 80 g' });
-  const batch = f.getByLabel('Batch');
-  assert.equal(await batch.inputValue(), '', 'nothing is picked for you (D57)');
-  await batch.selectOption({ index: 1 });
-  await f.getByLabel('Quantity to send').fill('5');
-  await f.getByRole('button', { name: 'Send to market' }).scrollIntoViewIfNeeded();
-  await p.screenshot({ path: `${OUT}/m3-send-390.png` });
-  await f.getByRole('button', { name: 'Send to market' }).click();
-  await p.getByText(/Sent 5 × Charcoal 80 g/).waitFor();
-  const [l] = await lines();
-  assert.equal(l.sent, 5);
-  const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  assert.ok(over <= 0, `no sideways scroll at 390 (${over}px)`);
+await test('M4', 'Load the car (order crate and 4 extra), then Start market', async () => {
+  await step(o, 'Load cars').click();
+  const car = o.getByTestId('load-Car 1');
+  await car.waitFor();
+  const box = car.getByRole('textbox', { name: `${name}, Car 1` });
+  if (!(await box.count())) await car.getByLabel('Add extra stock to Car 1').selectOption(charcoal.id);
+  await box.fill('4');
+  // Extra stock starts at what sold last time: this test takes only its own product.
+  for (const l of await car.getByRole('textbox').all()) if ((await l.getAttribute('aria-label')) !== `${name}, Car 1`) await l.fill('0');
+  await car.getByRole('button', { name: 'Load Car 1 (7 items)' }).click();
+  await o.getByText(/^Car 1 is loaded/).waitFor();
+  await button(o, 'Start market').click();
+  await o.getByTestId('stop-picker').waitFor();
+  assert.equal((await board()).day.status, 'LOCKED');
 });
 
-await test('M4', 'Lock (start market) on screen; the guide shows LOCKED and gifts are offered', async () => {
-  const p = await opsPage();
-  await openDay(p);
-  await p.getByRole('button', { name: 'Lock (start market)' }).click();
-  await p.getByTestId('market-movement').waitFor();
-  assert.match(await p.getByTestId('state-guide').innerText(), /LOCKED · now/);
-  assert.equal(await p.getByTestId('pre-order').count(), 0, 'pre-orders are for DRAFT days');
-});
-
-await test('M5', 'Staff sell the new line in OPS (walk-in on the billing pad); a cash sale takes it down', async () => {
-  // TASK-21 (D86): billing left the website; walk-in sales happen in OPS → Farmers Market only.
-  const p = await opsPage(1280, STAFF);
-  await openDay(p);
-  const pad = p.getByTestId('billing-pad');
-  await pad.scrollIntoViewIfNeeded();
-  const tile = pad.getByTestId('tile-CH-2609');
+await test('M5', 'Staff hand over one pre-order for cash; a walk-in sale can sell only the extra stock', async () => {
+  await goto(s, `/market-events/${id}`);
+  await s.getByRole('button', { name: new RegExp(`North ${tag}`) }).click();
+  await s.getByTestId('hand-over').getByRole('button', { name: /Test North/ }).click();
+  await button(s, 'Handed over').click();
+  await button(s.getByTestId('hand-over-sheet'), 'Cash').click();
+  await s.getByTestId('hand-over-sheet').waitFor({ state: 'detached' });
+  await s.getByRole('radio', { name: 'Walk-in sale' }).click();
+  const tile = s.getByTestId('tile-CH-2609');
   await tile.waitFor();
-  assert.match(await tile.innerText(), /5 at stall/);
+  assert.match(await tile.innerText(), /4 left in Car 1/, 'the uncollected pre-order is not for sale');
   await tile.click();
-  await pad.getByRole('button', { name: /Charge ₹/ }).filter({ visible: true }).first().click();
-  await pad.getByRole('button', { name: 'Cash', exact: true }).click();
-  await p.getByText('Sale saved').waitFor();
-  const [l] = await lines();
-  assert.equal(l.sold, 1);
+  await s.getByRole('button', { name: /Charge/ }).last().click();
+  await button(s, 'Cash').click();
+  await s.getByText('Sale saved').waitFor();
   const shop = await (await ctxFor(b, 1280)).newPage();
-  const r = await shop.request.get(`${SHOP}/staff/login`, { maxRedirects: 0 });
-  assert.equal(r.status(), 307, 'the old website billing address now sends staff to OPS');
+  assert.equal((await shop.request.get(`${SHOP}/staff/login`, { maxRedirects: 0 })).status(), 307, 'the old website billing address sends staff to OPS');
 });
 
-await test('M6', 'Record a gift and a damage on screen; then return the rest', async () => {
-  const p = await opsPage(834, STAFF);
-  await openDay(p);
-  const f = p.getByTestId('market-movement');
-  const record = async (type, qty, note) => {
-    await f.getByLabel('Stock line').selectOption({ index: 1 });
-    await f.getByLabel('What happened').selectOption(type);
-    await f.getByLabel('Qty').fill(String(qty));
-    if (note) await f.getByLabel('Note (who, why)').fill(note);
-    await f.getByRole('button', { name: 'Record' }).click();
-    await p.getByText(/^Recorded:/).first().waitFor();
-    await p.waitForTimeout(600);
-  };
-  await record('GIFT', 1, 'Synthetic gift to a regular');
-  await record('DAMAGED', 1, '');
-  const [l] = await lines();
-  assert.deepEqual([l.gift, l.damage, l.remaining], [1, 1, 2]);
-  await record('RETURNED', 2, 'Back from the stall');
-  const [r] = await lines();
-  assert.equal(r.remaining, 0);
-  await p.screenshot({ path: `${OUT}/m6-movements-834.png`, fullPage: true });
+await test('M6', 'A gift and a damaged one are recorded', async () => {
+  await s.getByRole('radio', { name: 'Gift, sample, damage' }).click();
+  const f = s.getByTestId('other-movement');
+  for (const [what, note] of [['Gift', 'Test gift'], ['Damaged', 'Test damage']]) {
+    await f.getByRole('radio', { name: what }).click();
+    await f.getByLabel('Product').selectOption({ index: 1 });
+    await f.getByLabel('Note (who, why)').fill(note);
+    await button(f, 'Save').click();
+    await s.getByText(new RegExp(`^${what}: 1 ×`)).waitFor();
+  }
+  await screen(s, 'm6-gift-390');
 });
 
-await test('M7', 'Close the day on screen; the figures reconcile and nothing more can change', async () => {
-  const p = await opsPage();
-  await openDay(p);
-  await p.getByTestId('day-close-panel').getByRole('button', { name: 'Close day' }).click();
-  await p.getByText('Closed days are final.').waitFor();
-  assert.match(await p.getByTestId('state-guide').innerText(), /CLOSED · now/);
-  assert.equal(await p.getByTestId('send-stock').count(), 0);
-  const [l] = await lines();
-  assert.deepEqual({ sent: l.sent, sold: l.sold, gift: l.gift, damage: l.damage, returned: l.returned, remaining: l.remaining }, { sent: 5, sold: 1, gift: 1, damage: 1, returned: 2, remaining: 0 });
-  return 'sent 5 = sold 1 + gift 1 + damage 1 + returned 2';
+await test('M7', 'Close day with a pre-order nobody collected: it says so, and one tap closes the day', async () => {
+  await step(s, 'Close day').click();
+  await s.getByTestId('close-car').waitFor();
+  assert.match(await s.getByTestId('uncollected').innerText(), /Test South/);
+  await screen(s, 'm7-close-390');
+  await button(s, 'Close day').last().click();
+  await s.getByTestId('day-report').waitFor();
+  assert.equal((await board()).day.status, 'CLOSED');
 });
 
-await b.close();
-writeFileSync(`${OUT}/market-summary.txt`, `${results.join('\n')}\n\n${results.filter((r) => r.startsWith('PASS')).length}/${results.length} passed\n`);
-console.log(`\n${results.filter((r) => r.startsWith('PASS')).length}/${results.length} passed`);
-process.exit(results.some((r) => r.startsWith('FAIL')) ? 1 : 0);
+await test('M8', 'The report, the stock and the website agree; a closed day says it is closed', async () => {
+  const r = await api('GET', `/farmer-market/market-days/${id}/report`);
+  assert.ok(JSON.stringify(r).includes('Charcoal'));
+  assert.equal(await stock(), before - 5, 'handed over 2 + walk-in 1 + gift 1 + damaged 1 left; 2 came back');
+  assert.equal(await freeNow(), freeBefore - 5, 'nothing stays kept');
+  await goto(o, `/market-events/${id}?step=sell`);
+  await o.getByText('This market day is closed.').first().waitFor();
+  await goto(o, `/market-events/${id}`);
+  const [x] = await Promise.all([o.waitForEvent('download'), button(o, 'Download day report (Excel)').click()]);
+  assert.equal(x.suggestedFilename(), `day-report-${day(0).split("-").reverse().join("-")}.xlsx`);
+  await screen(o, 'm8-report-1440');
+  assert.deepEqual([...o.errors, ...s.errors], []);
+});
+
+await test('M9', 'Staff cannot change the plan or see the whole report through the API', async () => {
+  const staff = await login(STAFF.email, STAFF.password);
+  for (const [method, path] of [['POST', `/farmer-market/market-days/${id}/routes`], ['GET', `/farmer-market/market-days/${id}/report/xlsx`]]) {
+    const refused = await call(method, path, { token: staff, body: method === 'POST' ? { name: 'Car 9' } : undefined }).then(() => false, (e) => /403/.test(String(e.message)));
+    assert.ok(refused, `${method} ${path}`);
+  }
+});
+void OUT;
+await finish('market');

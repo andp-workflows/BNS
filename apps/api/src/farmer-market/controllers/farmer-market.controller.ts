@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Param, Patch, Post, Req } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  Req,
+} from '@nestjs/common';
 import type { Request } from 'express';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateMarketDayDto } from '../dto/create-market-day.dto';
@@ -184,8 +193,11 @@ export class FarmerMarketController {
     summary:
       'Per product batch at this market: sent, sold, pending, gift, sample, damage, returned, remaining',
   })
-  async getMarketDayLines(@Param('id') id: string) {
-    return this.farmerMarketService.getMarketDayLines(id);
+  async getMarketDayLines(
+    @Param('id') id: string,
+    @Query('routeId') routeId?: string,
+  ) {
+    return this.farmerMarketService.getMarketDayLines(id, routeId);
   }
 
   @Get('market-days/:id/product-totals')
@@ -234,6 +246,8 @@ export class FarmerMarketController {
       dto.batchId,
       dto.quantitySent,
       request.user.id,
+      dto.routeId,
+      dto.crate,
     );
   }
 

@@ -1,0 +1,5 @@
+PASS F1 Before: load both cars, start the market, print the kit
+PASS F2 Afterwards: enter both sheets; one person did not come, one walk-in bought, the rest paid cash or UPI — 19 pre-orders, walk-in ₹150
+PASS F3 Close the whole day; the report has no difference and all the money — cash ₹3220, UPI ₹2770
+
+3/3 passed

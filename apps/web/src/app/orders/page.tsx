@@ -2,10 +2,12 @@
 
 import ExportButtons from "@/components/export-buttons";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import api from "@/lib/api";
-import { invoiceBlocker } from "@/lib/invoice-ready";
-import { StackTable, StatusPill, type Tone } from "@bhini/ui";
+import { apiError as getErrorMessage, ORDER_STATUS, ORDER_VS_INVOICE, rupees } from "@/lib/money";
+import { sizeLabel, type PackUnit } from "../batches/batch-utils";
+import { Button, StackTable, StatusPill, type Tone, dmyTime } from "@bhini/ui";
 
 type OrderType = "DIRECT" | "WEBSITE";
 
@@ -17,6 +19,7 @@ interface Customer {
   address?: string | null;
   notes?: string | null;
   isActive: boolean;
+  paysAfterDelivery?: boolean;
 }
 
 interface Product {
@@ -24,6 +27,8 @@ interface Product {
   productName: string;
   variantOrSize: string | null;
   sellingPrice: number | string;
+  packWeightValue: string | number | null;
+  packWeightUnit: PackUnit | null;
   isActive: boolean;
 }
 
@@ -48,20 +53,10 @@ interface Order {
   customer?: Customer;
   items: OrderItem[];
   paymentStatus?: "UNPAID" | "PARTIAL" | "PAID";
-  packedBy?: { name: string; at: string } | null;
-  packedLines?: { productId: string; batchNumber: string | null; quantity: number }[];
+  total?: number;
   due?: number;
   invoiceStatus?: "INVOICED" | "NOT_INVOICED";
   dispatchStatus?: string;
-}
-
-interface HistoryEntry {
-  id: string;
-  action: string;
-  before: { status?: string } | null;
-  after: { status?: string } | null;
-  createdAt: string;
-  actor?: { fullName: string; role: string };
 }
 
 const PAGE_SIZE = 25;
@@ -79,11 +74,16 @@ const badgeTone: Record<string, Tone> = {
   DELIVERED: "success",
 };
 
+const BADGE: Record<string, string> = {
+  PAID: "Paid", PARTIAL: "Part paid", UNPAID: "Not paid", INVOICED: "Invoiced", NOT_INVOICED: "No invoice yet",
+  NOT_DISPATCHED: "Not sent yet", PENDING: "Not packed yet", READY: "Ready", DISPATCHED: "Dispatched", DELIVERED: "Delivered",
+};
+
 function Badge({ label, value }: { label: string; value?: string }) {
   return (
     <span title={label} className="mb-1 mr-1 inline-block">
       <StatusPill size="sm" tone={badgeTone[value ?? ""] ?? "neutral"}>
-        {label}: {(value ?? "—").replace("_", " ")}
+        {BADGE[value ?? ""] ?? "—"}
       </StatusPill>
     </span>
   );
@@ -99,8 +99,6 @@ const emptyItem: FormItem = {
   quantity: "",
 };
 
-const rupees = (n: number) => `₹${n.toFixed(2)}`;
-
 const orderStatuses = [
   "PENDING",
   "CONFIRMED",
@@ -109,53 +107,8 @@ const orderStatuses = [
   "CANCELLED",
 ];
 
-/** TASK-26: the way from an order to its invoice, or what has to happen first. */
-function InvoiceStep({ order }: { order: Order }) {
-  const blocker = invoiceBlocker(order);
-  // Confirming happens right here (Status above), so no link to this same screen.
-  const here = blocker?.href.startsWith("/orders");
-  return (
-    <p data-testid="invoice-step" className="mt-4 rounded-lg border border-line bg-paper px-4 py-3 text-sm text-ink">
-      <span className="font-semibold">Invoice: </span>
-      {!blocker && "ready to create. "}
-      {here && "first change Status (above) to CONFIRMED, then record a payment."}
-      {blocker && !here && `${blocker.text} `}
-      {!here && (
-        <Link href={blocker?.href ?? `/invoices?order=${order.id}`} className="font-semibold underline">
-          {blocker?.link ?? "Create invoice"}
-        </Link>
-      )}
-    </p>
-  );
-}
-
-function getErrorMessage(error: unknown) {
-  if (typeof error === "object" && error !== null && "response" in error) {
-    const response = (
-      error as {
-        response?: {
-          data?: {
-            message?: string | string[];
-          };
-        };
-      }
-    ).response;
-
-    const message = response?.data?.message;
-
-    if (Array.isArray(message)) {
-      return message.join(", ");
-    }
-
-    if (message) {
-      return message;
-    }
-  }
-
-  return "Something went wrong. Please try again.";
-}
-
 export default function OrdersPage() {
+  const router = useRouter();
   const [orders, setOrders] = useState<Order[]>([]);
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
@@ -163,6 +116,7 @@ export default function OrdersPage() {
   const [orderType, setOrderType] = useState<OrderType>("DIRECT");
   const [customerId, setCustomerId] = useState("");
   const [notes, setNotes] = useState("");
+  const [shipping, setShipping] = useState("");
   const [items, setItems] = useState<FormItem[]>([{ ...emptyItem }]);
 
   const [loading, setLoading] = useState(true);
@@ -171,14 +125,7 @@ export default function OrdersPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
-
-  const [detailsLoading, setDetailsLoading] = useState(false);
-
-  const [statusUpdating, setStatusUpdating] = useState(false);
-
   const [isOwner, setIsOwner] = useState(false);
-  const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [available, setAvailable] = useState<Record<string, number>>({});
   const [filters, setFilters] = useState({ source: "", status: "", from: "", to: "" });
   const [page, setPage] = useState(1);
@@ -209,8 +156,7 @@ export default function OrdersPage() {
 
       setTotal(Number(ordersResponse.headers?.["x-total-count"] ?? 0));
       setPage(targetPage);
-      const owner = meResponse.data?.data?.role === "ADMIN";
-      setIsOwner(owner);
+      setIsOwner(meResponse.data?.data?.role === "ADMIN");
 
       const orderData = ordersResponse.data?.data;
       const customerData = customersResponse.data?.data;
@@ -227,7 +173,6 @@ export default function OrdersPage() {
       );
 
       setProducts(Array.isArray(productData) ? productData : []);
-      return owner;
     } catch (err) {
       console.error("Failed to load order data:", err);
 
@@ -240,91 +185,20 @@ export default function OrdersPage() {
   // TASK-13 WP-E (P24): run-once load through a ref to the latest loadData
   // (same behaviour as before, without a stale-closure lint warning).
   const loadDataRef = useRef(loadData);
-  const viewOrderRef = useRef(handleViewOrder);
   useEffect(() => {
     loadDataRef.current = loadData;
-    viewOrderRef.current = handleViewOrder;
   });
 
   useEffect(() => {
     const initialize = async () => {
-      const owner = await loadDataRef.current();
-      // From the Invoices page: open that order at once.
+      // Older links used /orders?order=…; an order now has its own page.
       const wanted = new URLSearchParams(window.location.search).get("order");
-      if (wanted) await viewOrderRef.current(wanted, owner);
+      if (wanted) router.replace(`/orders/${wanted}`);
+      else await loadDataRef.current();
     };
 
     void initialize();
-  }, []);
-
-  async function handleViewOrder(orderId: string, owner = isOwner) {
-    setError("");
-    setSuccess("");
-    setDetailsLoading(true);
-
-    try {
-      const response = await api.get(`/orders/${orderId}`);
-
-      setSelectedOrder(response.data?.data ?? null);
-      await loadHistory(orderId, owner);
-    } catch (err) {
-      console.error("Failed to load order details:", err);
-
-      setError(getErrorMessage(err));
-    } finally {
-      setDetailsLoading(false);
-    }
-  }
-
-  // O5: order history — Owner only, like the other activity views.
-  async function loadHistory(orderId: string, owner = isOwner) {
-    if (!owner) {
-      setHistory([]);
-      return;
-    }
-    try {
-      const res = await api.get("/audit-logs", {
-        params: { entityType: "Order", entityId: orderId, pageSize: 100 },
-      });
-      setHistory(res.data?.data?.items ?? []);
-    } catch {
-      setHistory([]);
-    }
-  }
-
-  async function handleStatusUpdate(orderId: string, status: string) {
-    setError("");
-    setSuccess("");
-    setStatusUpdating(true);
-
-    try {
-      const response = await api.patch(`/orders/${orderId}/status`, {
-        status,
-      });
-
-      const updatedOrder = response.data?.data;
-
-      if (updatedOrder) {
-        setSelectedOrder(updatedOrder);
-        await loadHistory(orderId);
-      } else if (selectedOrder) {
-        setSelectedOrder({
-          ...selectedOrder,
-          status,
-        });
-      }
-
-      setSuccess("Order status updated successfully.");
-
-      await loadData();
-    } catch (err) {
-      console.error("Failed to update order status:", err);
-
-      setError(getErrorMessage(err));
-    } finally {
-      setStatusUpdating(false);
-    }
-  }
+  }, [router]);
 
   function updateItem(index: number, field: keyof FormItem, value: string) {
     setItems((current) =>
@@ -342,7 +216,7 @@ export default function OrdersPage() {
   function handleProductChange(index: number, productId: string) {
     setItems((current) =>
       current.map((item, itemIndex) =>
-        itemIndex === index ? { ...item, productId } : item,
+        itemIndex === index ? { ...item, productId, quantity: item.quantity || "1" } : item,
       ),
     );
   }
@@ -370,7 +244,8 @@ export default function OrdersPage() {
   const priceOf = (productId: string) =>
     Number(products.find((product) => product.id === productId)?.sellingPrice ?? 0);
   const lineTotal = (item: FormItem) => priceOf(item.productId) * (Number(item.quantity) || 0);
-  const orderTotal = items.reduce((sum, item) => sum + lineTotal(item), 0);
+  const orderTotal = items.reduce((sum, item) => sum + lineTotal(item), 0) + (Number(shipping) || 0);
+  const payLater = customers.find((c) => c.id === customerId)?.paysAfterDelivery;
 
   function addItem() {
     setItems((current) => [...current, { ...emptyItem }]);
@@ -390,11 +265,14 @@ export default function OrdersPage() {
     setCustomerId("");
     setOrderType("DIRECT");
     setNotes("");
+    setShipping("");
     setItems([{ ...emptyItem }]);
   }
 
   async function handleCreateOrder(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // "Save and confirm" is the main button; most orders arrive on WhatsApp already agreed.
+    const confirm = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value") !== "draft";
 
     setError("");
     setSuccess("");
@@ -433,21 +311,22 @@ export default function OrdersPage() {
         orderType,
         notes: notes.trim() || undefined,
         items: preparedItems,
+        confirm,
+        ...(Number(shipping) > 0 ? { shippingCharge: Number(shipping) } : {}),
       });
 
       const warnings: { requested: number; available: number }[] =
         created.data?.data?.warnings ?? [];
-      setSuccess(
-        warnings.length
-          ? `Order created. Warning: ${warnings.length} product(s) ordered beyond what is available (${warnings
-              .map((w) => `${w.requested} ordered, ${w.available} available`)
-              .join("; ")}).`
-          : "Order created successfully.",
+      sessionStorage.setItem(
+        "order-notice",
+        `${confirm ? "Order confirmed. Next: create the invoice." : "Saved as a draft. Confirm it when the customer agrees."}${
+          warnings.length
+            ? ` You ordered more than is in stock (${warnings.map((w) => `${w.requested} ordered, ${w.available} available`).join("; ")}): make or pack more before sending.`
+            : ""
+        }`,
       );
-
       resetForm();
-
-      await loadData(1);
+      router.push(`/orders/${created.data.data.id}`);
     } catch (err) {
       console.error("Failed to create order:", err);
 
@@ -468,7 +347,7 @@ export default function OrdersPage() {
           </h1>
 
           <p className="mt-2 text-sm text-grey-600">
-            Create and manage customer orders.
+            {ORDER_VS_INVOICE}
           </p>
         </div>
 
@@ -498,10 +377,10 @@ export default function OrdersPage() {
 
       <section className="mb-6 rounded-xl border border-line bg-white p-6 shadow-sm">
         <div className="mb-5">
-          <h2 className="text-lg font-semibold text-ink">Create Order</h2>
+          <h2 className="text-lg font-semibold text-ink">New order</h2>
 
           <p className="mt-1 text-sm text-grey-600">
-            Create a direct or website order with one or more products.
+            Most orders come on WhatsApp. Save and confirm, then create the invoice.
           </p>
         </div>
 
@@ -531,6 +410,12 @@ export default function OrdersPage() {
                   </option>
                 ))}
               </select>
+              <p className="mt-1.5 text-xs text-grey-700">
+                {payLater ? "Pays after delivery: no payment is needed now. " : ""}
+                <Link href="/customers" className="inline-flex min-h-11 items-center font-semibold underline">
+                  New customer? Add them first
+                </Link>
+              </p>
             </div>
 
             <div>
@@ -538,7 +423,7 @@ export default function OrdersPage() {
                 htmlFor="orderType"
                 className="mb-2 block text-sm font-medium text-ink"
               >
-                Order Type
+                Where it came from
               </label>
 
               <select
@@ -549,9 +434,9 @@ export default function OrdersPage() {
                 }
                 className="w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-grey-600"
               >
-                <option value="DIRECT">DIRECT</option>
+                <option value="DIRECT">Direct (WhatsApp, phone, in person)</option>
 
-                <option value="WEBSITE">WEBSITE</option>
+                <option value="WEBSITE">Website</option>
               </select>
             </div>
           </div>
@@ -606,10 +491,7 @@ export default function OrdersPage() {
                         .filter((product) => product.isActive)
                         .map((product) => (
                           <option key={product.id} value={product.id}>
-                            {product.productName}
-                            {product.variantOrSize
-                              ? ` — ${product.variantOrSize}`
-                              : ""}
+                            {product.productName} {sizeLabel(product)}
                           </option>
                         ))}
                     </select>
@@ -640,7 +522,7 @@ export default function OrdersPage() {
 
                   <div>
                     <p className="mb-1.5 block text-xs font-medium text-grey-700">
-                      Price (Product Master)
+                      Price
                     </p>
 
                     <p
@@ -657,7 +539,7 @@ export default function OrdersPage() {
 
                     {item.productId && available[item.productId] !== undefined && (
                       <p className="mt-1 text-xs text-grey-600">
-                        Available: {available[item.productId]}
+                        {available[item.productId]} available
                       </p>
                     )}
 
@@ -668,10 +550,10 @@ export default function OrdersPage() {
                           role="status"
                           className="mt-1 rounded bg-sand-100 px-2 py-1 text-xs font-medium text-sand-700"
                         >
-                          Only {available[item.productId]} available —{" "}
+                          Only {available[item.productId]} available.{" "}
                           {orderType === "WEBSITE"
-                            ? "a website order will be refused."
-                            : "the order can still be saved."}
+                            ? "A website order can’t take more: lower the quantity."
+                            : "You can still save the order; make or pack more before sending."}
                         </p>
                       )}
                   </div>
@@ -691,6 +573,15 @@ export default function OrdersPage() {
             </div>
           </div>
 
+          <div className="grid gap-5 sm:grid-cols-[220px_1fr]">
+          <div>
+            <label htmlFor="shipping" className="mb-2 block text-sm font-medium text-ink">
+              Shipping charge (₹)
+            </label>
+            <input id="shipping" type="number" min="0" step="0.01" inputMode="decimal" placeholder="0" value={shipping}
+              onChange={(event) => setShipping(event.target.value)}
+              className="w-full rounded-lg border border-line px-3 py-2.5 text-sm outline-none focus:border-grey-600" />
+          </div>
           <div>
             <label
               htmlFor="notes"
@@ -703,27 +594,27 @@ export default function OrdersPage() {
               id="notes"
               value={notes}
               onChange={(event) => setNotes(event.target.value)}
-              rows={3}
+              rows={2}
               placeholder="Add any order notes..."
               className="w-full resize-none rounded-lg border border-line px-3 py-2.5 text-sm outline-none focus:border-grey-600"
             />
           </div>
+          </div>
 
-          <div className="bh-actionbar flex items-center justify-end gap-6 border-t border-line pt-5">
-            <p className="text-sm text-grey-700">
+          <div className="bh-actionbar flex flex-wrap items-center justify-end gap-3 border-t border-line pt-5">
+            <p className="mr-auto text-sm text-grey-700">
               Order total{" "}
               <span data-testid="order-total" className="text-lg font-bold text-ink">
                 {rupees(orderTotal)}
               </span>
             </p>
 
-            <button
-              type="submit"
-              disabled={saving || loading}
-              className="rounded-lg bg-sand-500 px-5 py-2.5 text-sm font-semibold text-ink hover:bg-sand-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {saving ? "Creating Order..." : "Create Order"}
-            </button>
+            <Button type="submit" value="draft" variant="quiet" size="lg" disabled={saving || loading}>
+              Save as draft
+            </Button>
+            <Button type="submit" size="lg" loading={saving} disabled={loading}>
+              Save and confirm
+            </Button>
           </div>
         </form>
       </section>
@@ -734,7 +625,7 @@ export default function OrdersPage() {
         <div className="border-b border-line px-5 py-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold text-ink">Order List</h2>
-            <Link href="/market-events" className="text-xs font-medium text-grey-700 underline">
+            <Link href="/market-events" className="inline-flex min-h-11 items-center text-sm font-medium text-grey-700 underline">
               Market pre-orders →
             </Link>
           </div>
@@ -751,15 +642,15 @@ export default function OrdersPage() {
               onChange={(e) => setFilters({ ...filters, source: e.target.value })}
               className="rounded-lg border border-line px-2 py-1.5">
               <option value="">All sources</option>
-              <option value="DIRECT">DIRECT</option>
-              <option value="WEBSITE">WEBSITE</option>
+              <option value="DIRECT">Direct</option>
+              <option value="WEBSITE">Website</option>
             </select>
             <select aria-label="Status filter" value={filters.status}
               onChange={(e) => setFilters({ ...filters, status: e.target.value })}
               className="rounded-lg border border-line px-2 py-1.5">
               <option value="">All statuses</option>
               {orderStatuses.map((s) => (
-                <option key={s} value={s}>{s}</option>
+                <option key={s} value={s}>{ORDER_STATUS[s]}</option>
               ))}
             </select>
             <label className="text-xs text-grey-600">
@@ -774,7 +665,7 @@ export default function OrdersPage() {
                 onChange={(e) => setFilters({ ...filters, to: e.target.value })}
                 className="rounded-lg border border-line px-2 py-1" />
             </label>
-            <button type="submit" className="rounded-lg bg-sand-500 px-3 py-1.5 text-xs font-semibold text-ink">
+            <button type="submit" className="rounded-lg border border-leaf-700 bg-white text-leaf-700 hover:bg-leaf-100 px-3 py-1.5 text-xs font-semibold">
               Apply
             </button>
             {isOwner && (
@@ -847,11 +738,9 @@ export default function OrdersPage() {
                     className="border-b border-line last:border-b-0"
                   >
                     <td className="px-5 py-4">
-                      <p className="font-medium text-ink">
+                      <Link href={`/orders/${order.id}`} className="font-medium text-ink underline-offset-2 hover:underline">
                         #{order.id.slice(0, 8)}
-                      </p>
-
-                      <p className="mt-1 text-xs text-grey-600">{order.id}</p>
+                      </Link>
                     </td>
 
                     <td className="px-5 py-4 text-sm text-ink">
@@ -860,36 +749,33 @@ export default function OrdersPage() {
 
                     <td className="px-5 py-4">
                       <span className="rounded-full bg-paper px-2.5 py-1 text-xs font-medium text-ink">
-                        {order.orderType}
+                        {order.orderType === "WEBSITE" ? "Website" : "Direct"}
                       </span>
                     </td>
 
                     <td className="px-5 py-4 text-sm text-ink">
                       {order.items?.length ?? 0}
+                      {order.total !== undefined && <span className="block text-xs text-grey-600">{rupees(order.total)}</span>}
                     </td>
 
                     <td className="px-5 py-4">
-                      <StatusPill status={order.status}>{order.status}</StatusPill>
+                      <StatusPill status={order.status}>{ORDER_STATUS[order.status] ?? order.status}</StatusPill>
                       <div className="mt-1.5">
-                        <Badge label="Pay" value={order.paymentStatus} />
-                        <Badge label="Inv" value={order.invoiceStatus} />
-                        <Badge label="Disp" value={order.dispatchStatus} />
+                        <Badge label="Payment" value={order.paymentStatus} />
+                        <Badge label="Invoice" value={order.invoiceStatus} />
+                        <Badge label="Dispatch" value={order.dispatchStatus} />
                       </div>
                     </td>
 
-                    <td className="px-5 py-4 text-sm text-grey-700">
-                      {new Date(order.createdAt).toLocaleString("en-IN")}
+                    <td className="whitespace-nowrap px-5 py-4 text-sm text-grey-700">
+                      {dmyTime(order.createdAt)}
                     </td>
 
                     <td className="px-5 py-4">
-                      <button
-                        type="button"
-                        onClick={() => handleViewOrder(order.id)}
-                        disabled={detailsLoading}
-                        className="rounded-lg border border-line px-3 py-2 text-xs font-medium text-ink hover:bg-paper disabled:opacity-50"
-                      >
-                        {detailsLoading ? "Loading..." : "View"}
-                      </button>
+                      <Link href={`/orders/${order.id}`}
+                        className="inline-flex min-h-[44px] items-center rounded-lg border border-line px-4 text-sm font-semibold text-ink hover:bg-paper">
+                        Open
+                      </Link>
                     </td>
                   </tr>
                 ))}
@@ -899,243 +785,6 @@ export default function OrdersPage() {
         )}
       </section>
 
-      {/* ORDER DETAILS */}
-
-      {selectedOrder && (
-        <section className="mt-6 rounded-xl border border-line bg-white p-6 shadow-sm">
-          <div className="mb-5 flex items-start justify-between gap-4">
-            <div>
-              <p className="text-sm text-grey-600">Order Details</p>
-
-              <h2 className="mt-1 text-lg font-semibold text-ink">
-                #{selectedOrder.id.slice(0, 8)}
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setSelectedOrder(null)}
-              className="rounded-lg border border-line px-3 py-2 text-sm text-grey-700 hover:bg-paper"
-            >
-              Close
-            </button>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-4">
-            <div className="rounded-lg bg-paper p-4">
-              <p className="text-xs text-grey-600">Customer</p>
-
-              <p className="mt-1 font-medium text-ink">
-                {selectedOrder.customer?.customerName ??
-                  selectedOrder.customerId}
-              </p>
-
-              {selectedOrder.customer?.phone && (
-                <p className="mt-1 text-xs text-grey-600">
-                  {selectedOrder.customer.phone}
-                </p>
-              )}
-            </div>
-
-            <div className="rounded-lg bg-paper p-4">
-              <p className="text-xs text-grey-600">Order Type</p>
-
-              <p className="mt-1 font-medium text-ink">
-                {selectedOrder.orderType}
-              </p>
-            </div>
-
-            <div className="rounded-lg bg-paper p-4">
-              <p className="text-xs text-grey-600">Status</p>
-
-              <select
-                value={selectedOrder.status}
-                disabled={statusUpdating}
-                onChange={(event) =>
-                  handleStatusUpdate(selectedOrder.id, event.target.value)
-                }
-                className="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2 text-sm font-medium text-ink outline-none focus:border-grey-600 disabled:opacity-60"
-              >
-                {orderStatuses.map((status) => (
-                  <option key={status} value={status}>
-                    {status}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="rounded-lg bg-paper p-4">
-              <p className="text-xs text-grey-600">Created</p>
-
-              <p className="mt-1 text-sm font-medium text-ink">
-                {new Date(selectedOrder.createdAt).toLocaleString("en-IN")}
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-6">
-            <h3 className="mb-3 text-sm font-semibold text-ink">
-              Order Items
-            </h3>
-
-            <div className="overflow-x-auto rounded-lg border border-line">
-              <StackTable><table className="w-full min-w-[650px]">
-                <thead className="bg-paper">
-                  <tr>
-                    <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-grey-600">
-                      Product
-                    </th>
-
-                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-grey-600">
-                      Quantity
-                    </th>
-
-                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-grey-600">
-                      Unit Price
-                    </th>
-
-                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-grey-600">
-                      Total
-                    </th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {selectedOrder.items.map((item) => {
-                    const quantity = Number(item.quantity);
-
-                    const unitPrice = Number(item.unitPrice);
-
-                    return (
-                      <tr key={item.id} className="border-t border-line">
-                        <td className="px-4 py-3 text-sm font-medium text-ink">
-                          {item.product?.productName ?? item.productId}
-
-                          {item.product?.variantOrSize && (
-                            <span className="ml-2 text-xs text-grey-600">
-                              {item.product.variantOrSize}
-                            </span>
-                          )}
-                        </td>
-
-                        <td className="px-4 py-3 text-right text-sm text-ink">
-                          {quantity}
-                        </td>
-
-                        <td className="px-4 py-3 text-right text-sm text-ink">
-                          ₹{unitPrice.toFixed(2)}
-                        </td>
-
-                        <td className="px-4 py-3 text-right text-sm font-medium text-ink">
-                          ₹{(quantity * unitPrice).toFixed(2)}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-
-                <tfoot className="border-t border-line bg-paper">
-                  <tr>
-                    <td
-                      colSpan={3}
-                      className="px-4 py-3 text-right text-sm font-semibold text-ink"
-                    >
-                      Order Total
-                    </td>
-
-                    <td className="px-4 py-3 text-right text-sm font-bold text-ink">
-                      ₹
-                      {selectedOrder.items
-                        .reduce(
-                          (total, item) =>
-                            total +
-                            Number(item.quantity) * Number(item.unitPrice),
-                          0,
-                        )
-                        .toFixed(2)}
-                    </td>
-                  </tr>
-                </tfoot>
-              </table></StackTable>
-            </div>
-          </div>
-
-          {selectedOrder.packedBy && (
-            <p data-testid="packed-by" className="mt-4 text-sm text-ink">
-              Packed by <span className="font-medium">{selectedOrder.packedBy.name}</span> at{" "}
-              {new Date(selectedOrder.packedBy.at).toLocaleString("en-IN")}
-            </p>
-          )}
-
-          {selectedOrder.packedLines && selectedOrder.packedLines.length > 0 && (
-            <div data-testid="packed-lines" className="mt-3 rounded-lg border border-line p-3">
-              <p className="text-xs font-semibold text-grey-700">Packed from batches</p>
-              <ul className="mt-1 space-y-0.5 text-sm text-ink">
-                {selectedOrder.packedLines.map((l, i) => {
-                  const item = selectedOrder.items.find((it) => it.productId === l.productId);
-                  return (
-                    <li key={i}>
-                      {item?.product?.productName ?? l.productId} {item?.product?.variantOrSize ?? ""} · batch{" "}
-                      {l.batchNumber ?? "—"} · {l.quantity}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
-
-          <div className="mt-4">
-            <Badge label="Payment" value={selectedOrder.paymentStatus} />
-            <Badge label="Invoice" value={selectedOrder.invoiceStatus} />
-            <Badge label="Dispatch" value={selectedOrder.dispatchStatus} />
-          </div>
-
-          {selectedOrder.status !== "CANCELLED" && selectedOrder.invoiceStatus !== "INVOICED" && (
-            <InvoiceStep order={selectedOrder} />
-          )}
-
-          {isOwner ? (
-            <div className="mt-6" data-testid="order-history">
-              <h3 className="mb-3 text-sm font-semibold text-ink">History</h3>
-              {history.length === 0 ? (
-                <p className="text-sm text-grey-600">No recorded changes.</p>
-              ) : (
-                <ol className="space-y-2">
-                  {history.map((h) => (
-                    <li key={h.id} className="rounded-lg border border-line px-3 py-2 text-sm">
-                      <span className="font-medium text-ink">
-                        {h.action === "order.create"
-                          ? `Created (${h.after?.status ?? "PENDING"})`
-                          : `${h.before?.status ?? "?"} → ${h.after?.status ?? "?"}`}
-                      </span>
-                      <span className="ml-2 text-grey-600">
-                        by {h.actor?.fullName ?? "—"} ({h.actor?.role === "ADMIN" ? "Owner" : "Staff"}) ·{" "}
-                        {new Date(h.createdAt).toLocaleString("en-IN")}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </div>
-          ) : (
-            <p className="mt-6 text-xs text-grey-600">
-              Created {new Date(selectedOrder.createdAt).toLocaleString("en-IN")}
-              {selectedOrder.updatedAt &&
-                ` · Updated ${new Date(selectedOrder.updatedAt).toLocaleString("en-IN")}`}
-            </p>
-          )}
-
-          {selectedOrder.notes && (
-            <div className="mt-5 rounded-lg bg-paper p-4">
-              <p className="text-xs text-grey-600">Notes</p>
-
-              <p className="mt-1 text-sm text-ink">
-                {selectedOrder.notes}
-              </p>
-            </div>
-          )}
-        </section>
-      )}
     </div>
   );
 }

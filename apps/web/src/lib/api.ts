@@ -1,5 +1,6 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 
+import { plainError } from "./words";
 import {
   getAccessToken,
   getRefreshToken,
@@ -67,7 +68,10 @@ async function refreshAccessToken(): Promise<string | null> {
       return newAccessToken;
     })
     .catch((error) => {
-      console.error("Token refresh failed:", error);
+      // TASK-27: only a refused session signs you out. No signal at the market, or a busy server, is not that:
+      // the page then says what is wrong and you stay signed in.
+      const status = axios.isAxiosError(error) ? error.response?.status : 401;
+      if (status === undefined || status === 429 || status >= 500) throw error;
       redirectToLogin();
       return null;
     })
@@ -86,6 +90,9 @@ api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
     config.headers.Authorization = `Bearer ${token}`;
   }
 
+  // The JSON default above would turn a file upload into text; the browser writes the right header itself.
+  if (config.data instanceof FormData) config.headers.delete("Content-Type");
+
   return config;
 });
 
@@ -96,6 +103,15 @@ api.interceptors.response.use(
     const originalRequest = error.config as
       | (InternalAxiosRequestConfig & { _retry?: boolean })
       | undefined;
+
+    // Every screen shows one of these two; here they become plain words with what to do (TASK-29).
+    const data = error.response?.data as { message?: unknown } | undefined;
+    error.message = plainError(error.response?.status, data?.message);
+    if (data && typeof data === "object" && !(data instanceof Blob)) data.message = error.message;
+
+    // Nobody knows who is signed in now: the frame says so, else an Owner page would say "Not permitted".
+    if (originalRequest?.url === "/users/me" && error.response?.status !== 401 && typeof window !== "undefined")
+      window.dispatchEvent(new CustomEvent("bhini:who", { detail: error.message }));
 
     if (!originalRequest || error.response?.status !== 401) {
       return Promise.reject(error);

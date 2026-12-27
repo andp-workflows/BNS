@@ -221,7 +221,7 @@ describeDatabase('TASK-13 WP-D Settings and opening stock (e2e)', () => {
       body<{ businessPhone: string; paymentModes: string[] }>(g),
     ).toMatchObject({
       businessPhone: '+91 90000 00134',
-      paymentModes: ['CASH', 'UPI', 'HDFC', 'PENDING'],
+      paymentModes: ['UPI', 'BANK_TRANSFER', 'HDFC', 'CASH', 'PENDING'],
     });
     const bad = await settings({ businessGstin: 'not-a-gstin' });
     expect(bad.status).toBe(400);

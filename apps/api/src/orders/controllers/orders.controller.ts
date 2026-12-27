@@ -15,7 +15,7 @@ import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { UserRole } from '@prisma/client';
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 
-import { CreateOrderDto } from '../dto/create-order.dto';
+import { CreateOrderDto, ShippingDto } from '../dto/create-order.dto';
 import { ListOrdersDto } from '../dto/list-orders.dto';
 import { UpdateOrderStatusDto } from '../dto/update-order-status.dto';
 import { OrdersService } from '../services/orders.service';
@@ -94,6 +94,24 @@ export class OrdersController {
     return this.ordersService.getOrderById(id);
   }
 
+  @Patch(':id/shipping')
+  @ApiOperation({
+    summary:
+      'Set the shipping charge (409 "Update the invoice?" when an invoice exists and updateInvoice is not sent)',
+  })
+  async setShipping(
+    @Param('id') id: string,
+    @Body() dto: ShippingDto,
+    @Req() request: AuthenticatedRequest,
+  ) {
+    return this.ordersService.setShipping(
+      id,
+      dto.amount,
+      dto.updateInvoice,
+      request.user?.id,
+    );
+  }
+
   @Patch(':id/status')
   @ApiOperation({ summary: 'Update order status' })
   @ApiResponse({
@@ -106,7 +124,8 @@ export class OrdersController {
   })
   @ApiResponse({
     status: 409,
-    description: 'Website orders must be paid before dispatch',
+    description:
+      'Website orders must be paid before dispatch: record the payment first',
   })
   async updateOrderStatus(
     @Param('id') id: string,

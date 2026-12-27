@@ -5,8 +5,8 @@ import { validate } from 'class-validator';
 
 import { normalizePhone } from '../customers/phone';
 import { CustomersService } from '../customers/services/customers.service';
-import { CreateFarmerMarketOrderDto } from '../farmer-market/dto/create-farmer-market-order.dto';
-import { FarmerMarketService } from '../farmer-market/services/farmer-market.service';
+import { sharedStock } from '../common/shared-stock';
+import { MarketFlowService } from '../farmer-market/services/market-flow.service';
 import {
   importOpeningStock,
   OPENING_STOCK_HEADERS,
@@ -64,6 +64,8 @@ export interface ImportResult {
   dryRun: boolean;
   fileName: string;
   fatal: string | null;
+  /** What the file has that is not imported, in plain words. */
+  notes: string[];
   summary: {
     rows: number;
     new: number;
@@ -78,6 +80,24 @@ export interface ImportResult {
 
 const str = (v: CellOut) => (v === null ? '' : String(v));
 
+/** TASK-27: a column with no place in OPS is said, never dropped in silence. */
+function ignoredNotes(columns: string[]): string[] {
+  const prices = columns.filter((c) => /price|rate/i.test(c));
+  const other = columns.filter((c) => !prices.includes(c));
+  return [
+    ...(prices.length
+      ? [
+          `Not imported: ${prices.join(', ')}. OPS has one price per product for now. Prices per market come after the price types are decided; keep them in your file.`,
+        ]
+      : []),
+    ...(other.length
+      ? [
+          `Not imported: ${other.join(', ')}. OPS has no place for ${other.length > 1 ? 'these' : 'this'} yet; keep ${other.length > 1 ? 'them' : 'it'} in your file.`,
+        ]
+      : []),
+  ];
+}
+
 function result(
   kind: ImportKind,
   fileName: string,
@@ -86,6 +106,7 @@ function result(
   errors: CellError[],
   imported = 0,
   fatal: string | null = null,
+  notes: string[] = [],
 ): ImportResult {
   const count = (s: LineStatus) => lines.filter((l) => l.status === s).length;
   return {
@@ -93,6 +114,7 @@ function result(
     dryRun,
     fileName,
     fatal,
+    notes,
     summary: {
       rows: lines.length,
       new: count('NEW'),
@@ -142,7 +164,7 @@ export class ImportsService {
     private readonly prisma: PrismaService,
     private readonly products: ProductsService,
     private readonly customers: CustomersService,
-    private readonly market: FarmerMarketService,
+    private readonly market: MarketFlowService,
     private readonly materials: MaterialsService,
   ) {}
 
@@ -219,7 +241,7 @@ export class ImportsService {
           'Pre-orders for one market day: one row per product a customer ordered.',
         intro: [
           'Rows with the same customer name and phone become one pre-order.',
-          'The market day must still be DRAFT. A customer who already has a pre-order on that day is skipped, so uploading the same file again adds nothing.',
+          'The market day must still be in planning. A customer who already has a pre-order on that day is skipped, so uploading the same file again adds nothing.',
         ],
         columns: [
           {
@@ -351,9 +373,10 @@ export class ImportsService {
           {
             key: 'sku',
             header: 'SKU',
+            aliases: ['SKU / short name'],
             required: true,
             maxLength: 40,
-            help: '3–40 characters: capital letters, digits and "-".',
+            help: '2–40 characters: capital letters, digits and "-".',
             example: 'TEST-OIL-HAIR-100ML',
             width: 24,
           },
@@ -369,6 +392,7 @@ export class ImportsService {
           {
             key: 'variantOrSize',
             header: 'Variant / size',
+            aliases: ['Size name'],
             required: true,
             maxLength: 50,
             help: 'For example 100 ml, 25 g, Pack of 2.',
@@ -378,6 +402,7 @@ export class ImportsService {
           {
             key: 'sellingPrice',
             header: 'Selling price',
+            aliases: ['Regular price'],
             type: 'number',
             min: 0,
             required: true,
@@ -413,6 +438,7 @@ export class ImportsService {
           {
             key: 'packWeightUnit',
             header: 'Pack unit',
+            aliases: ['Pack weight unit'],
             type: 'enum',
             options: Object.values(PackUnit),
             help: 'G, ML or PCS; give the weight too.',
@@ -532,6 +558,8 @@ export class ImportsService {
       lines,
       up.errors,
       out.imported,
+      null,
+      ignoredNotes(up.ignored ?? []),
     );
   }
 
@@ -600,7 +628,7 @@ export class ImportsService {
         line.messages.push(m);
       };
       if (!SKU_PATTERN.test(sku))
-        fail('SKU: 3–40 characters: A-Z, 0-9 and "-"');
+        fail('SKU: 2–40 characters: A-Z, 0-9 and "-"');
       if (seen.has(sku)) fail('SKU: repeated in this file');
       seen.add(sku);
       const old = bySku.get(sku);
@@ -778,7 +806,9 @@ export class ImportsService {
     });
     if (!day) return 'Market day not found.';
     if (day.status !== 'DRAFT')
-      return `Pre-orders can only be added while the market day is DRAFT (it is ${day.status}).`;
+      return day.status === 'CLOSED'
+        ? 'This market day is closed. Choose a day that is still being planned.'
+        : 'This market has started, so it takes no new pre-orders. Sell as a walk-in, or tap “Back to planning” on the market day.';
     const products = await this.prisma.product.findMany({
       where: { sku: { in: rows.map((r) => str(r.values.sku)) } },
       select: { id: true, sku: true, isActive: true },
@@ -850,21 +880,46 @@ export class ImportsService {
       g.items.push({ productId: product!.id, quantity: Number(v.quantity) });
       groups.set(k, g);
     }
+    // The first customers in the file get the stock; who asks for more than is left is told now, not after.
+    const free = new Map(
+      [
+        ...(await sharedStock(
+          this.prisma,
+          products.map((p) => p.id),
+        )),
+      ].map(([id, s]) => [id, s.free]),
+    );
+    for (const [k, g] of groups) {
+      const need = new Map<string, number>();
+      for (const i of g.items)
+        need.set(i.productId, (need.get(i.productId) ?? 0) + i.quantity);
+      const short = [...need].filter(([id, n]) => n > (free.get(id) ?? 0));
+      if (!short.length) {
+        for (const [id, n] of need) free.set(id, (free.get(id) ?? 0) - n);
+        continue;
+      }
+      for (const l of g.lines) {
+        l.status = 'ERROR';
+        l.messages.push(
+          `Only ${short.map(([id]) => `${Math.max(0, free.get(id) ?? 0)} of ${products.find((p) => p.id === id)!.sku}`).join(', ')} left. Lower the quantity, or pack more first.`,
+        );
+      }
+      groups.delete(k);
+    }
     let imported = 0;
     if (opts.confirm) {
       for (const g of groups.values()) {
         try {
-          const order = await this.market.createOrder(
+          // All of it or none: a product that is short leaves no half order behind (TASK-27).
+          await this.market.createPreOrder(
+            day.id,
             {
-              marketDayId: day.id,
-              orderType: 'PRE_ORDER' as CreateFarmerMarketOrderDto['orderType'],
               customerName: g.name,
               customerPhone: normalizePhone(g.phone) ?? undefined,
+              items: g.items,
             },
             opts.actorId,
           );
-          for (const it of g.items)
-            await this.market.createOrderItem({ orderId: order.id, ...it });
           imported += g.lines.length;
         } catch (e) {
           for (const l of g.lines) {

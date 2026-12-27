@@ -1,14 +1,19 @@
 "use client";
 
+import { Banner, Button } from "@bhini/ui";
 import { FormEvent, useEffect, useState } from "react";
+import { Tabs } from "@bhini/ui";
 
+import WebsiteSettings from "@/components/website/WebsiteSettings";
 import api from "@/lib/api";
+import { MODE_LABEL } from "@/lib/money";
 
 /**
  * TASK-13 WP-D (BRD 10.15): Owner settings — business details printed on
  * invoices (stored here first, server BUSINESS_* values as fallback), the
  * low-stock threshold, and read-only lists of payment modes, roles and
  * product categories in use.
+ * TASK-23: two tabs, General (this page as before) and Website (the shop's content).
  */
 interface SettingsView {
   businessName: string | null;
@@ -50,6 +55,23 @@ export default function SettingsPage() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [tab, setTab] = useState<"general" | "website">("general");
+  const [websiteDirty, setWebsiteDirty] = useState<string[]>([]);
+
+  useEffect(() => {
+    const fromHash = () => setTab(window.location.hash.startsWith("#website") ? "website" : "general");
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
+  function pickTab(t: "general" | "website") {
+    if (t === tab) return;
+    if (t === "general" && websiteDirty.length && !window.confirm("Some website changes are not saved. Leave them?")) return;
+    setTab(t);
+    if (t === "website") window.history.replaceState(null, "", "#website");
+    else window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    setWebsiteDirty([]);
+  }
 
   const apply = (v: SettingsView) => {
     setView(v);
@@ -94,15 +116,21 @@ export default function SettingsPage() {
     }
   }
 
-  if (role === null) return <p className="text-sm text-grey-600">Loading settings…</p>;
+  if (role === null)
+    return error ? <Banner tone="error" action={<Button size="sm" variant="outline" onClick={() => location.reload()}>Try again</Button>}>{error}</Banner> : <p className="text-sm text-grey-600">Loading settings…</p>;
   if (role !== "ADMIN") return <p className="text-sm text-grey-700">Owner only.</p>;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-5">
+    <div className="mx-auto max-w-5xl space-y-5">
       <div>
         <p className="text-sm font-medium text-grey-600">Owner</p>
         <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Settings</h1>
       </div>
+      <Tabs label="Settings" value={tab} onChange={pickTab} tabs={[{ value: "general", label: "General" }, { value: "website", label: "Website" }]} />
+      {tab === "website" ? (
+        <WebsiteSettings onDirtyChange={setWebsiteDirty} />
+      ) : (
+      <>
       {error && <p role="alert" className="bh-error">{error}</p>}
       {message && <p className="rounded-lg border border-leaf-200 bg-leaf-100 px-3 py-2 text-sm text-leaf-700">{message}</p>}
 
@@ -150,7 +178,7 @@ export default function SettingsPage() {
       <section className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-line bg-white p-4 text-sm">
           <h2 className="font-semibold text-ink">Payment modes</h2>
-          <ul className="mt-2 space-y-0.5 text-ink">{view?.paymentModes.map((m) => <li key={m}>{m}</li>)}</ul>
+          <ul className="mt-2 space-y-0.5 text-ink">{view?.paymentModes.map((m) => <li key={m}>{MODE_LABEL[m] ?? m}</li>)}</ul>
         </div>
         <div className="rounded-xl border border-line bg-white p-4 text-sm">
           <h2 className="font-semibold text-ink">Roles</h2>
@@ -164,6 +192,8 @@ export default function SettingsPage() {
         </div>
       </section>
       <p className="text-xs text-grey-600">Payment modes, roles and categories are read-only here.</p>
+      </>
+      )}
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { apiError } from "@/lib/money";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BhiniMark, Button, FieldError, Logo, TextField } from "@bhini/ui";
@@ -47,8 +48,8 @@ export default function LoginPage() {
 
       router.push("/");
     } catch (err) {
-      console.error("Login failed:", err);
-      setError("Invalid email or password.");
+      const status = (err as { response?: { status?: number } }).response?.status;
+      setError(status === 401 || status === 400 ? "The email or password is not right. Try again, or ask the Owner to reset your password." : apiError(err));
     } finally {
       clearTimeout(slowTimer);
       setSlow(false);

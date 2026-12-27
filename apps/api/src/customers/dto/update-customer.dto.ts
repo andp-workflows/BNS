@@ -74,4 +74,13 @@ export class UpdateCustomerDto {
   @IsOptional()
   @IsBoolean()
   confirmDifferentPerson?: boolean;
+
+  @ApiProperty({
+    example: false,
+    description: 'Pays after the goods arrive; invoices say so',
+    required: false,
+  })
+  @IsOptional()
+  @IsBoolean()
+  paysAfterDelivery?: boolean;
 }

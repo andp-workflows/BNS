@@ -4,7 +4,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { call, DB, login, OWNER, SHOP, sleep, STAFF, start, stop } from '../../../scripts/demo/lib.mjs';
 import { checkFonts, STALE } from './fonts.mjs';
-import { AxeBuilder, ctxFor, launch } from './pw.mjs';
+import { AxeBuilder, ctxFor, launch, swipeLeft } from './pw.mjs';
 
 if (!/^bhini_t17_/.test(DB)) throw new Error('the shop e2e runs only on bhini_t17_* databases');
 const OUT = process.env.OUT ?? 'e2e-out';
@@ -47,11 +47,11 @@ const bySku = (sku) => products.find((x) => x.sku === sku);
 const avail = async (sku) => (await ops(`/orders/availability?productIds=${bySku(sku).id}`))[0].available;
 const addCard = async (p, path, name) => { await go(p, path); await p.getByRole('button', { name: new RegExp(`^Add ${name}`) }).first().click(); };
 const fillCheckout = async (p, o = {}) => {
-  await p.getByLabel('Mobile number').fill(o.phone ?? '9000000101');
+  await p.getByLabel('Mobile number').fill(o.phone ?? '9000000901');
   await p.getByLabel('Full name').fill(o.name ?? 'Synthetic Tara');
   await p.getByRole('textbox', { name: 'Address' }).fill(o.address ?? '12 Synthetic Lane, Baner');
   await p.getByLabel('Pincode').fill(o.pincode ?? '411045');
-  if (o.method) await p.locator('label', { hasText: o.method }).click();
+  await p.locator('label', { hasText: o.method ?? 'UPI' }).click();
 };
 const payNow = (p) => p.locator('[data-testid=pay]:visible, [data-testid=pay-bar]:visible').first().click();
 const orderIdOf = (p) => p.url().match(/([0-9a-f-]{36})$/)[1];
@@ -65,8 +65,8 @@ await test('E01', 'Home shows live products, categories and the story tile (no m
   assert.match(await p.getByTestId('cat-soaps').innerText(), new RegExp(`${soaps} bars`));
   assert.equal(await p.getByTestId('market-row').count(), 0);
   assert.equal(await p.getByTestId('next-market').count(), 0);
-  assert.equal(await p.getByTestId('story-tile').getAttribute('href'), '/about#founder');
-  assert.match(await p.getByTestId('featured').innerText(), /Hair Oil · from ₹145\s+Best before Aug 2027/);
+  assert.equal(await p.getByTestId('story-tile').getAttribute('href'), '/about#founders'); // TASK-23: two demo founders
+  assert.match(await p.getByTestId('featured').innerText(), /Hair Oil · from ₹145\s+Best before \d\d-08-2027/);
   for (const x of await p.locator('[data-testid^=card-]').all()) {
     const price = Number((await x.locator('b').last().innerText()).replace(/[^\d.]/g, ''));
     const name = await x.locator('h3').innerText();
@@ -149,7 +149,7 @@ await test('E04', 'Product page: the size changes the price; the stepper stops a
     assert.ok((await p.getByTestId('add-to-bag').first().innerText()).endsWith(price));
   }
   await go(p, '/p/henna-with-herbs?size=DYE-HENNA-100');
-  assert.match(await p.getByTestId('stock-line').innerText(), /Only 3 left\s+Best before Feb 2027/);
+  assert.match(await p.getByTestId('stock-line').innerText(), /Only 3 left\s+Best before \d\d-02-2027/);
   const more = p.getByRole('button', { name: 'Increase quantity' }).first();
   await more.click();
   await more.click();
@@ -169,7 +169,7 @@ await test('E04', 'Product page: the size changes the price; the stepper stops a
   assert.match(await p.getByTestId('pin-result').innerText(), /Error:.*don't deliver/);
   await p.getByRole('button', { name: 'Tap to zoom' }).click();
   await p.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
-  assert.equal(await p.getByTestId('related').count(), 4);
+  assert.ok(await p.getByTestId('you-may-like').locator('[data-testid^=slide-]').count() >= 4);
   const ld = JSON.parse(await p.locator('script[type="application/ld+json"]').textContent());
   assert.equal(ld.offers.length, 3);
   assert.ok(!JSON.stringify(ld).includes('ating'), 'no ratings');
@@ -194,9 +194,9 @@ await test('E05', 'Sold out cannot be added; "Only N left" shows; the bag stops 
   assert.ok(await p.getByTestId('add-to-bag').first().isDisabled());
   assert.match(await p.getByTestId('stock-line').innerText(), /Sold out/);
   // and at the bridge, without the screen
-  const r = await p.request.post(`${SHOP}/api/checkout`, { data: { bag: [{ productId: bySku('SOAP-MINT').id, quantity: 1 }], form: { phone: '9000000102', name: 'Synthetic Nobody', address: '12 Synthetic Lane', pincode: '411045', city: 'Pune', method: 'UPI' } } });
+  const r = await p.request.post(`${SHOP}/api/checkout`, { data: { bag: [{ productId: bySku('SOAP-MINT').id, quantity: 1 }], form: { phone: '9000000992', name: 'Synthetic Nobody', address: '12 Synthetic Lane', pincode: '411045', city: 'Pune', method: 'UPI' } } });
   assert.equal(r.status(), 409);
-  assert.equal((await ops('/customers?q=9000000102')).items.length, 0, 'nothing was created');
+  assert.equal((await ops('/customers?q=9000000992')).items.length, 0, 'nothing was created');
 });
 
 await test('E06', 'Checkout errors use the no-red pattern, stay on the form and take focus', async () => {
@@ -205,7 +205,8 @@ await test('E06', 'Checkout errors use the no-red pattern, stay on the form and 
   await go(p, '/checkout');
   await payNow(p);
   const errs = await p.getByTestId('error').all();
-  assert.equal(errs.length, 4);
+  assert.equal(errs.length, 5);
+  assert.equal(await p.locator('input[name=method]:checked').count(), 0, 'no payment method is chosen for you');
   for (const e of errs) {
     assert.match(await e.innerText(), /^Error: /);
     const st = await e.evaluate((x) => { const s = getComputedStyle(x); return [s.backgroundColor, s.borderLeftColor, s.color].join(' '); });
@@ -232,7 +233,7 @@ await test('E07', 'Happy path (phone width, demo payment) → OPS order WEBSITE 
   await p.waitForURL('**/checkout');
   await p.getByTestId('summary').waitFor();
   assert.equal(await p.getByTestId('total').innerText(), '₹580');
-  await fillCheckout(p, { phone: '90000 00101' });
+  await fillCheckout(p, { phone: '90000 00901' });
   const before = await avail('HAIR-OIL-90');
   await payNow(p);
   await p.waitForURL('**/pay/*');
@@ -258,7 +259,7 @@ await test('E07', 'Happy path (phone width, demo payment) → OPS order WEBSITE 
 
 await test('E08', 'A price from the browser is ignored (tampered request)', async () => {
   const p = await visitor();
-  const r = await p.request.post(`${SHOP}/api/checkout`, { data: { total: 1, bag: [{ productId: bySku('HAIR-OIL-180').id, quantity: 1, price: 1, unitPrice: 1 }], form: { phone: '9000000103', name: 'Synthetic Mallory', address: '12 Synthetic Lane', pincode: '411045', city: 'Pune', method: 'CARD', total: 1 } } });
+  const r = await p.request.post(`${SHOP}/api/checkout`, { data: { total: 1, bag: [{ productId: bySku('HAIR-OIL-180').id, quantity: 1, price: 1, unitPrice: 1 }], form: { phone: '9000000903', name: 'Synthetic Mallory', address: '12 Synthetic Lane', pincode: '411045', city: 'Pune', method: 'CARD', total: 1 } } });
   assert.equal(r.status(), 200);
   const id = (await r.json()).next.split('/').pop();
   const pay = await p.request.post(`${SHOP}/api/pay/${id}`, { data: { result: 'pay', amount: 1, total: 1 } });
@@ -273,7 +274,7 @@ await test('E09', 'A failed payment leaves the order UNPAID; retrying pays the s
   const p = await visitor();
   await addCard(p, '/shop?cat=bamboo', 'Natural Loofah');
   await go(p, '/checkout');
-  await fillCheckout(p, { phone: '9000000104', name: 'Synthetic Fail', method: 'Netbanking' });
+  await fillCheckout(p, { phone: '9000000904', name: 'Synthetic Fail', method: 'Netbanking' });
   await payNow(p);
   await p.waitForURL('**/pay/*');
   const id = orderIdOf(p);
@@ -287,7 +288,7 @@ await test('E09', 'A failed payment leaves the order UNPAID; retrying pays the s
   await p.getByRole('button', { name: /^Pay ₹65/ }).click();
   await p.waitForURL('**/order/*');
   assert.equal((await ops(`/orders/${id}`)).paymentStatus, 'PAID');
-  assert.equal((await ops('/customers?q=9000000104')).items.length, 1);
+  assert.equal((await ops('/customers?q=9000000904')).items.length, 1);
 });
 
 await test('E10', 'Two bags race for the last units: one wins, the other gets a friendly message and an updated bag', async () => {
@@ -332,9 +333,9 @@ await test('E11', 'A known phone reuses the customer, a new phone creates one, a
   assert.equal((await ops(`/orders/${id1}`)).customerId, asha[0].id);
   assert.equal((await ops('/customers?q=9000000001')).items.length, 1);
   const key = 'k'.repeat(20);
-  const same = await Promise.all([1, 2, 3].map(() => p.request.post(`${SHOP}/api/checkout`, { data: { key, bag, form: { ...form, phone: '9000000105', name: 'Synthetic New' } } }).then((r) => r.json())));
+  const same = await Promise.all([1, 2, 3].map(() => p.request.post(`${SHOP}/api/checkout`, { data: { key, bag, form: { ...form, phone: '9000000905', name: 'Synthetic New' } } }).then((r) => r.json())));
   assert.equal(new Set(same.map((s) => s.next)).size, 1);
-  const made = (await ops('/customers?q=9000000105')).items;
+  const made = (await ops('/customers?q=9000000905')).items;
   assert.equal(made.length, 1);
   assert.equal((await ops(`/orders?customerId=${made[0].id}`)).length, 1);
 });
@@ -348,13 +349,13 @@ await test('E12', 'Track order: the right pair shows the status; any wrong pair 
     await p.getByRole('button', { name: 'Track my order' }).click();
   };
   const num = paidOrder.slice(0, 8).toUpperCase();
-  await track('9000000101', num);
+  await track('9000000901', num);
   await p.getByTestId('order').waitFor();
   assert.equal(await p.getByTestId('order-number').innerText(), num);
   const text = await p.getByTestId('order').innerText();
-  for (const s of ['Synthetic Tara', '9000000101', 'Synthetic Lane']) assert.ok(!text.includes(s));
+  for (const s of ['Synthetic Tara', '9000000901', 'Synthetic Lane']) assert.ok(!text.includes(s));
   await p.screenshot({ path: `${SHOTS}/track-390.png`, fullPage: true });
-  for (const [ph, n] of [['9000000001', num], ['9000000101', 'AAAAAAAA']]) {
+  for (const [ph, n] of [['9000000001', num], ['9000000901', 'AAAAAAAA']]) {
     await track(ph, n);
     await p.getByText("We couldn't find an order").waitFor();
     assert.equal(await p.getByTestId('order').count(), 0);
@@ -372,7 +373,7 @@ await test('E12', 'Track order: the right pair shows the status; any wrong pair 
 await test('E13', 'Packing in OPS takes the stock out, and the shop shows it', async () => {
   const token = await login(STAFF.email, STAFF.password);
   const p = await visitor();
-  const r = await (await p.request.post(`${SHOP}/api/checkout`, { data: { bag: [{ productId: bySku('HAIR-PACK-100').id, quantity: 3 }], form: { phone: '9000000106', name: 'Synthetic Pack', address: '12 Synthetic Lane', pincode: '411045', city: 'Pune', method: 'UPI' } } })).json();
+  const r = await (await p.request.post(`${SHOP}/api/checkout`, { data: { bag: [{ productId: bySku('HAIR-PACK-100').id, quantity: 3 }], form: { phone: '9000000906', name: 'Synthetic Pack', address: '12 Synthetic Lane', pincode: '411045', city: 'Pune', method: 'UPI' } } })).json();
   const id = r.next.split('/').pop();
   await p.request.post(`${SHOP}/api/pay/${id}`, { data: { result: 'pay' } });
   await call('PATCH', `/orders/${id}/status`, { token, body: { status: 'CONFIRMED' } });
@@ -394,7 +395,7 @@ await test('E18', 'Pages and bridge answers hold no OPS token; the order cookie 
   p.on('response', async (r) => { seen.push([r.url(), (await r.text().catch(() => '')) + JSON.stringify(await r.allHeaders().catch(() => ({})))]); });
   await addCard(p, '/shop?cat=bamboo', 'Natural Loofah');
   await go(p, '/checkout');
-  await fillCheckout(p, { phone: '9000000111', name: 'Synthetic Token' });
+  await fillCheckout(p, { phone: '9000000911', name: 'Synthetic Token' });
   await payNow(p);
   await p.waitForURL('**/pay/*');
   await go(p, '/account');
@@ -433,7 +434,7 @@ await test('E30', 'axe: checkout errors, payment, order, account and the contact
     await go(c, '/checkout');
     await payNow(c);
     await look(c, `checkout errors@${w}`);
-    await fillCheckout(c, { phone: '9000000110', name: 'Synthetic Axe' });
+    await fillCheckout(c, { phone: '9000000910', name: 'Synthetic Axe' });
     await payNow(c);
     await c.waitForURL('**/pay/*');
     await look(c, `demo pay@${w}`);
@@ -456,10 +457,10 @@ await test('E21', 'Bridge guards: other sites, bad bodies, limits and headers', 
   assert.equal((await post('/api/checkout', {}, { Origin: 'https://evil.example' })).status(), 403);
   assert.equal((await post('/api/checkout', 'nope', { 'Content-Type': 'application/json' })).status(), 400);
   assert.equal((await post('/api/checkout', { bag: [{ productId: "x' OR 1=1", quantity: 1 }] })).status(), 400);
-  assert.equal((await post('/api/track', { phone: '9000000101', number: '%%%%%%%%' })).status(), 404);
+  assert.equal((await post('/api/track', { phone: '9000000901', number: '%%%%%%%%' })).status(), 404);
   assert.equal((await post('/api/checkout', { x: 'y'.repeat(30000) })).status(), 413);
   let last;
-  for (let i = 0; i < 12; i++) last = await post('/api/track', { phone: '9000000199', number: 'BN-0000' }, { 'X-Forwarded-For': '10.21.0.9' });
+  for (let i = 0; i < 12; i++) last = await post('/api/track', { phone: '9000000999', number: 'BN-0000' }, { 'X-Forwarded-For': '10.21.0.9' });
   assert.equal(last.status(), 429);
   const h = (await p.request.get(`${SHOP}/`)).headers();
   assert.match(h['content-security-policy'], /default-src 'self'.*frame-ancestors 'none'/);
@@ -573,7 +574,7 @@ await test('E25', 'Keyboard only: search, add to bag, check out and pay', async 
   await go(p, '/checkout');
   await p.getByTestId('summary').waitFor();
   await tabTo(/\|phone\|/);
-  await p.keyboard.type('9000000108');
+  await p.keyboard.type('9000000908');
   await tabTo(/\|name\|/);
   await p.keyboard.type('Synthetic Keys');
   await tabTo(/\|address\|/);
@@ -646,7 +647,7 @@ await test('E28', 'Payment provider "none": the order is placed UNPAID and the p
   const p = await visitor();
   await addCard(p, '/shop?cat=bamboo', 'Natural Loofah');
   await go(p, '/checkout');
-  await fillCheckout(p, { phone: '9000000109', name: 'Synthetic None' });
+  await fillCheckout(p, { phone: '9000000909', name: 'Synthetic None' });
   await payNow(p);
   await p.waitForURL('**/order/*');
   await p.getByRole('heading', { name: 'Order received' }).waitFor();
@@ -672,7 +673,7 @@ await test('E29', 'OPS unreachable: a friendly page, never a raw error; it recov
     assert.ok(!/ECONN|stack|Error:|undefined/.test(await p.locator('body').innerText()));
   }
   await p.screenshot({ path: `${SHOTS}/restocking-1440.png` });
-  const r = await p.request.post(`${SHOP}/api/track`, { data: { phone: '9000000101', number: 'ABCDEF12' } });
+  const r = await p.request.post(`${SHOP}/api/track`, { data: { phone: '9000000901', number: 'ABCDEF12' } });
   assert.equal(r.status(), 503);
   await start('api');
   await go(p, '/');
@@ -720,7 +721,8 @@ await test('E32', 'Fixed dock: Reviews, Instagram, Facebook and Chat stay put, n
   await p.waitForTimeout(400);
   assert.deepEqual(await p.getByTestId('chat').boundingBox(), before, 'Chat stays in place while scrolling');
   await p.getByTestId('reviews-tab').click();
-  await p.waitForURL('**/policies/testimonials');
+  await p.getByTestId('reviews-panel').waitFor(); // TASK-23: the tab opens the Reviews panel
+  await p.keyboard.press('Escape');
   // overlap: every width, bag shown and hidden
   const boxes = async (q) => q.evaluate(() => [...document.querySelectorAll('.bx-reviews, .bx-social a, .bx-chat, .bx-tabbar, .bx-bagbar, .bx-sticky-bar')].map((e) => { const r = e.getBoundingClientRect(); const st = getComputedStyle(e); return st.display === 'none' || !r.width ? null : { k: e.className.split(' ')[0], r: [r.left, r.top, r.right, r.bottom] }; }).filter(Boolean));
   const hits = (list) => { const out = []; for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) { const [a, b2] = [list[i], list[j]]; if (a.k !== b2.k && a.r[0] < b2.r[2] - 1 && b2.r[0] < a.r[2] - 1 && a.r[1] < b2.r[3] - 1 && b2.r[1] < a.r[3] - 1) out.push(`${a.k}×${b2.k}`); } return out; };
@@ -754,8 +756,9 @@ await test('E33', 'Our Story, Contact, FAQs, Testimonials, Terms and Refund page
   await first.locator('summary').click();
   assert.equal(await first.getAttribute('open'), '');
   await go(p, '/policies/testimonials');
-  const quotes = await p.getByTestId('testimonials').locator('blockquote').allInnerTexts();
-  assert.ok(quotes.length >= 3 && quotes.every((q) => q.includes('[From Bhini:')), 'placeholders, never invented quotes');
+  // TASK-23: reviews come from OPS; the demo has synthetic ones only, never invented real quotes.
+  const names = await p.getByTestId('testimonials').locator('figcaption b').allInnerTexts();
+  assert.ok(names.length >= 3 && names.every((n) => n.startsWith('Synthetic ')), names.join());
   for (const [slug, title] of [['terms', 'Terms & Conditions'], ['refund', 'Refund Policy'], ['privacy', 'Privacy Policy'], ['shipping', 'Shipping & Returns']]) {
     await go(p, `/policies/${slug}`);
     await p.getByRole('heading', { level: 1, name: title }).waitFor();
@@ -788,18 +791,19 @@ await test('E34', 'No market words anywhere on the website: visible text and pag
   return `${SHOP_ROUTES.length} routes clean`;
 });
 
-await test('E35', 'Our Story: one page with the founder section; Home and footer link to it', async () => {
+await test('E35', 'Our Story: one page with the founders section; Home and footer link to it', async () => {
   const p = await visitor(1440);
   await go(p, '/');
-  assert.equal(await p.getByTestId('story-tile').getAttribute('href'), '/about#founder');
-  assert.equal(await p.locator('footer').getByRole('link', { name: 'Meet the founder →' }).getAttribute('href'), '/about#founder');
+  // TASK-23: the demo has two founders → "Meet the founders", /about#founders (#founder still works).
+  assert.equal(await p.getByTestId('story-tile').getAttribute('href'), '/about#founders');
+  assert.equal(await p.locator('footer').getByRole('link', { name: 'Meet the founders →' }).getAttribute('href'), '/about#founders');
   await p.getByTestId('story-tile').click();
-  await p.waitForURL('**/about#founder');
+  await p.waitForURL('**/about#founders');
   await p.waitForTimeout(300);
   const top = await p.getByTestId('founder').evaluate((e) => e.getBoundingClientRect().top);
   assert.ok(top < 200, `the founder section is in view (${Math.round(top)})`);
-  for (const t of ['founder name', 'founder role', 'founder bio', 'a short quote from the founder']) await p.getByText(`[From Bhini: ${t}`, { exact: false }).first().waitFor();
-  assert.equal(await p.getByTestId('founder-photo').getAttribute('aria-label'), 'Photo of the founder, coming soon');
+  for (const t of ['Synthetic Founder A', 'Synthetic Founder B', 'Founder (demo)', 'Demo quote: small batches']) await p.getByText(t, { exact: false }).first().waitFor();
+  assert.equal(await p.getByRole('img', { name: 'Portrait of Synthetic Founder A' }).count(), 1);
   assert.equal(await p.locator('input[type=email]').count(), 0, 'no subscription form');
 });
 
@@ -839,6 +843,173 @@ await test('E36', 'Contact dialog: opens from the footer, copies, Map link, Esc 
   }
 });
 
+// ---------- TASK-23: website content from OPS ----------
+const site = async () => (await call('GET', '/website', { token: owner })).data;
+const opsPut = (path, body) => call('PUT', path, { token: owner, body });
+const opsPatch = (path, body) => call('PATCH', path, { token: owner, body });
+const settle = () => sleep(1600); // the shop keeps content SHOP_CONTENT_TTL_MS (1 s in this run)
+
+await test('E38', 'Content edits in OPS show on the website; empty links are hidden (dock, footer, contact dialog, quick links)', async () => {
+  const before = await site();
+  try {
+    await opsPut('/website/band', { speed: 'fast', messages: [{ text: 'Synthetic band message one', visible: true }, { text: 'Synthetic hidden message', visible: false }] });
+    await opsPut('/website/social', { instagram: '', facebook: 'https://facebook.com/example', googleReviews: '', youtube: '@synthetic' });
+    await opsPut('/website/brand', { ...before.brand, phone: '', whatsapp: '', email: 'hello@example.com' });
+    await settle();
+    const p = await visitor(1440);
+    await go(p, '/');
+    const band = p.getByTestId('promo');
+    assert.equal(await band.getAttribute('data-speed'), 'fast');
+    assert.equal(await band.locator('.bx-marquee').evaluate((e) => getComputedStyle(e).animationDuration), '18s');
+    assert.match(await band.innerText(), /Synthetic band message one/);
+    assert.ok(!(await band.innerText()).includes('Synthetic hidden message'), 'a hidden message is not shown');
+    assert.equal(await p.getByTestId('dock-social').getByTestId('social-instagram').count(), 0, 'empty Instagram hidden');
+    assert.equal(await p.getByTestId('dock-social').getByTestId('social-facebook').count(), 1);
+    assert.equal(await p.getByTestId('chat').count(), 0, 'no WhatsApp number → no Chat');
+    assert.equal(await p.locator('footer').getByTestId('social-youtube').getAttribute('href'), 'https://youtube.com/@synthetic');
+    const quick = await p.getByRole('navigation', { name: 'Quick links' }).getByRole('link').allInnerTexts();
+    assert.ok(!quick.some((q) => q.includes('Review Us')), 'no Google link → no Review Us');
+    await p.locator('footer').getByTestId('contact-button').click();
+    const d = p.getByTestId('contact-dialog');
+    await d.waitFor();
+    assert.equal(await p.getByTestId('contact-phone').count(), 0, 'empty phone row hidden');
+    assert.equal(await d.locator('a[href="mailto:hello@example.com"]').count(), 1, 'a real email gets a mailto: link');
+    await go(p, '/contact');
+    assert.equal(await p.getByTestId('contact-phone').count(), 0);
+  } finally {
+    await opsPut('/website/band', before.band);
+    await opsPut('/website/social', before.social);
+    await opsPut('/website/brand', before.brand);
+  }
+});
+
+await test('E39', 'Our Story: 1 founder alone, 3 founders side by side (stacked on phones), #founder and #founders, gallery from OPS through /media', async () => {
+  const s = await site();
+  const [a, b2] = s.people;
+  const extra = [];
+  try {
+    const p = await visitor(1440);
+    await go(p, '/about');
+    assert.equal(await p.getByTestId('founder').getAttribute('data-count'), '2');
+    await p.getByRole('heading', { level: 2, name: 'Meet the founders' }).waitFor();
+    const imgs = p.getByTestId('gallery').locator('img');
+    assert.equal(await imgs.count(), 3);
+    for (const alt of await imgs.evaluateAll((l) => l.map((i) => i.alt))) assert.ok(alt.length > 5, 'every picture has alt text');
+    assert.ok(await imgs.first().evaluate((i) => i.complete && i.naturalWidth > 0), 'the picture loads through /media');
+    // one founder
+    await opsPatch(`/website/founders/${b2.id}`, { name: b2.name, role: b2.role, bio: b2.bio, quote: b2.quote, photoId: b2.photoId, visible: false });
+    await settle();
+    await go(p, '/');
+    await go(p, '/about#founder');
+    assert.equal(await p.getByTestId('founder').getAttribute('data-count'), '1');
+    await p.getByRole('heading', { level: 2, name: 'Meet the founder' }).waitFor();
+    assert.equal(await p.locator('footer').getByRole('link', { name: 'Meet the founder →' }).getAttribute('href'), '/about#founder');
+    // three founders
+    await opsPatch(`/website/founders/${b2.id}`, { name: b2.name, role: b2.role, bio: b2.bio, quote: b2.quote, photoId: b2.photoId, visible: true });
+    extra.push((await call('POST', '/website/founders', { token: owner, body: { name: 'Synthetic Founder C', role: 'Partner (demo)', bio: 'Synthetic bio for the third demo person.', quote: '', photoId: null, visible: true } })).data.data);
+    await settle();
+    await go(p, '/');
+    await go(p, '/about#founders');
+    const cards = p.getByTestId('founder-card');
+    assert.equal(await cards.count(), 3);
+    const tops = await cards.evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
+    assert.ok(Math.max(...tops) - Math.min(...tops) < 4, `side by side on desktop (${tops})`);
+    const q = await visitor(390);
+    await go(q, '/about#founders');
+    const ys = await q.getByTestId('founder-card').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
+    assert.ok(ys[0] < ys[1] && ys[1] < ys[2], `stacked on phones (${ys})`);
+    await q.getByRole('img', { name: 'Photo of Synthetic Founder C, coming soon' }).waitFor();
+    // media headers
+    const id = s.pictures[0].mediaId;
+    const r1 = await p.request.get(`${SHOP}/media/${id}`);
+    assert.equal(r1.status(), 200);
+    assert.match(r1.headers()['cache-control'], /max-age=31536000.*immutable/);
+    assert.match(r1.headers()['content-type'], /^image\/png/);
+    const r2 = await p.request.get(`${SHOP}/media/${id}`, { headers: { 'If-None-Match': r1.headers().etag } });
+    assert.equal(r2.status(), 304);
+    assert.equal((await p.request.get(`${SHOP}/media/not-a-picture`)).status(), 404);
+    assert.equal((await p.request.get(`${SHOP}/media/00000000-0000-4000-8000-000000000000`)).status(), 404);
+  } finally {
+    for (const x of extra) if (x?.id) await call('DELETE', `/website/founders/${x.id}`, { token: owner, ok: false });
+    await opsPatch(`/website/founders/${b2.id}`, { name: b2.name, role: b2.role, bio: b2.bio, quote: b2.quote, photoId: b2.photoId, visible: true });
+    assert.ok(a);
+  }
+});
+
+await test('E40', 'Reviews panel: from the Reviews tab, focus inside, Esc closes and focus returns; side panel on desktop, bottom sheet on phones', async () => {
+  for (const w of [1440, 390]) {
+    const p = await visitor(w);
+    await go(p, '/shop');
+    const tab = p.getByTestId('reviews-tab');
+    await tab.click();
+    const d = p.getByTestId('reviews-panel');
+    await d.waitFor();
+    await d.getByTestId('review').first().waitFor();
+    await p.waitForTimeout(300);
+    assert.equal(await d.evaluate((e) => e.open && e.contains(document.activeElement)), true, 'focus is inside the panel');
+    assert.equal(await d.getAttribute('aria-labelledby'), 'reviews-panel-h');
+    assert.match(await d.getByTestId('rating').innerText(), /out of 5\s*· 9 reviews/);
+    assert.equal(await d.getByTestId('review').count(), 9);
+    assert.equal(await d.getByTestId('write-review').getAttribute('href'), 'https://g.page/r/example/review');
+    assert.equal(await d.getByTestId('write-review').getAttribute('target'), '_blank');
+    for (let i = 0; i < 8; i++) await p.keyboard.press('Tab');
+    assert.equal(await d.evaluate((e) => e.contains(document.activeElement)), true, 'Tab stays inside the panel');
+    const box = await d.boundingBox();
+    const vh = p.viewportSize().height;
+    if (w === 390) assert.ok(Math.abs(box.y + box.height - vh) < 2 && box.width >= 388, `bottom sheet (${JSON.stringify(box)})`);
+    else assert.ok(box.x < 2 && box.height >= vh - 2 && box.width <= 442, `side panel on the left (${JSON.stringify(box)})`);
+    await p.keyboard.press('Escape');
+    await d.waitFor({ state: 'detached', timeout: 2000 }); // Esc closes
+    assert.equal(await p.evaluate(() => document.activeElement?.dataset.testid), 'reviews-tab', 'focus returns to the tab');
+    assert.deepEqual(p.errors, []);
+    await p.context().close();
+  }
+  const p = await visitor(1440);
+  await go(p, '/?reviews=1');
+  await p.getByTestId('reviews-panel').waitFor();
+});
+
+await test('E41', 'Home: What customers say and the workshop strip; product reviews with the average; stars say "N out of 5"; FAQs and policies from OPS', async () => {
+  const p = await visitor(1440);
+  await go(p, '/');
+  const home = p.getByTestId('home-reviews');
+  assert.equal(await home.getByTestId('review').count(), 4, 'four featured');
+  for (const l of await home.getByRole('img').evaluateAll((x) => x.map((e) => e.getAttribute('aria-label')))) assert.match(l, /^[1-5](\.\d)? out of 5 stars$/);
+  assert.equal(await p.getByTestId('home-workshop').locator('img').count(), 3);
+  await go(p, '/p/hair-oil');
+  const pdp = p.getByTestId('pdp-reviews');
+  assert.match(await pdp.getByTestId('rating').innerText(), /4\.5 out of 5\s*· 2 reviews/);
+  assert.equal(await pdp.getByTestId('review').count(), 2);
+  const before = await site();
+  try {
+    await opsPut('/website/policies/refund', { title: 'Refund Policy', body: 'Synthetic refund text with **bold words**.\n\nSecond paragraph.', updatedOn: '2026-12-01' });
+    await call('POST', '/website/faqs', { token: owner, body: { question: 'Synthetic question?', answer: 'Synthetic *answer*.', visible: true } });
+    await settle();
+    await go(p, '/policies/refund');
+    assert.equal(await p.getByTestId('policy-body').locator('strong').innerText(), 'bold words');
+    assert.equal(await p.getByTestId('policy-body').locator('p').count(), 2);
+    assert.match(await p.getByTestId('updated-on').innerText(), /Last updated 01-12-2026/);
+    await go(p, '/policies/faqs');
+    await p.getByTestId('faqs').getByText('Synthetic question?').waitFor();
+  } finally {
+    await opsPut('/website/policies/refund', before.policies.refund);
+    for (const f of (await site()).faqs) if (f.question === 'Synthetic question?') await call('DELETE', `/website/faqs/${f.id}`, { token: owner });
+  }
+});
+
+await test('E43', 'axe: Our Story with founders and gallery, Home strips, the Reviews panel and a policy at 390 and 1440', async () => {
+  const bad = [];
+  for (const w of [390, 1440]) {
+    const p = await visitor(w);
+    for (const path of ['/about', '/', '/policies/refund', '/policies/testimonials', '/p/hair-oil']) { await go(p, path); bad.push(...(await axeBad(p, `${path}@${w}`))); }
+    await p.getByTestId('reviews-tab').click();
+    await p.getByTestId('reviews-panel').getByTestId('review').first().waitFor();
+    bad.push(...(await axeBad(p, `reviews panel@${w}`)));
+    await p.context().close();
+  }
+  assert.deepEqual(bad, []);
+});
+
 await test('E37', 'Billing is gone from the website: /staff goes to the OPS sign-in, the staff API is 404', async () => {
   const p = await visitor();
   const opsWeb = (process.env.SHOP_OPS_WEB_URL ?? '').replace(/\/+$/, '');
@@ -856,12 +1027,265 @@ await test('E37', 'Billing is gone from the website: /staff goes to the OPS sign
   assert.ok(!(await (await p.request.get(`${SHOP}/robots.txt`)).text()).includes('/staff'));
 });
 
+await test('E52', 'Green band: directly above the hero, at least 44 px, white on dark green; scrolls without a seam; stops for the mouse, the keyboard and the pause button', async () => {
+  const notes = [];
+  for (const w of [390, 834, 1440]) {
+    const p = await visitor(w);
+    await go(p, '/');
+    const m = await p.evaluate(() => {
+      const box = (s) => document.querySelector(s).getBoundingClientRect();
+      const band = document.querySelector('[data-testid=promo]'), track = band.querySelector('.bx-marquee');
+      const s = getComputedStyle(band);
+      const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((n) => { const x = n / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+      const [a, b] = [lum(s.color), lum(s.backgroundColor)].sort((x, y) => y - x);
+      // One round: how far the track moves, against where the same message comes again.
+      const anim = track.getAnimations()[0], sets = [...track.children];
+      anim.pause(); anim.currentTime = 0; const x0 = sets[0].getBoundingClientRect().left;
+      const ms = anim.effect.getComputedTiming().duration; anim.currentTime = ms - 0.001; const moved = x0 - sets[0].getBoundingClientRect().left;
+      const end = track.getBoundingClientRect().right; anim.play();
+      const width = sets[1].offsetLeft - sets[0].offsetLeft;
+      return { h: band.offsetHeight, top: box('[data-testid=promo]').top, bottom: box('[data-testid=promo]').bottom, header: box('header').bottom, hero: box('.bx-bento').top, contrast: (a + 0.05) / (b + 0.05), moved, off: Math.abs(moved / width - Math.round(moved / width)) * width, end, view: innerWidth, ms, font: s.fontFamily };
+    });
+    assert.ok(m.h >= 44, `${m.h} px high`);
+    assert.ok(m.top >= m.header - 1 && m.bottom <= m.hero, `between menu and hero at ${w}: ${JSON.stringify(m)}`);
+    assert.ok(m.contrast >= 4.5, `contrast ${m.contrast}`);
+    assert.ok(m.moved > 500 && m.off < 0.6, `seam of ${m.off} px at ${w}`);
+    assert.ok(m.end >= Math.max(m.view, 2560), `no gap at the end of a round, also on a wide screen (${m.end})`);
+    assert.equal(m.ms, 30_000);
+    assert.match(m.font, /^["']?Merriweather Sans/);
+    notes.push(`${w}: ${m.h} px, contrast ${m.contrast.toFixed(1)}, seam ${m.off.toFixed(2)} px`);
+    if (w !== 1440) continue;
+    await go(p, '/'); // the script above took the animation over
+    const x = () => p.getByTestId('promo-track').evaluate((e) => e.getBoundingClientRect().left);
+    const moves = async () => { const a = await x(); await p.waitForTimeout(350); return Math.abs((await x()) - a) > 5; };
+    assert.equal(await moves(), true, 'it scrolls');
+    await p.getByTestId('promo').hover({ position: { x: 300, y: 20 } });
+    assert.equal(await moves(), false, 'stops under the mouse');
+    await p.mouse.move(700, 600);
+    assert.equal(await moves(), true, 'goes on after the mouse');
+    const btn = p.getByTestId('promo-pause');
+    for (let i = 0; i < 30 && !(await btn.evaluate((e) => e === document.activeElement)); i++) await p.keyboard.press('Tab');
+    assert.equal(await moves(), false, 'stops when the keyboard is in it');
+    await p.keyboard.press('Enter');
+    assert.equal(await btn.getAttribute('aria-label'), 'Play the announcements');
+    await p.keyboard.press('Enter');
+    assert.equal(await moves(), true, 'Play works while the button still has the focus');
+    await btn.click();
+    await p.mouse.move(700, 600);
+    assert.equal(await moves(), false, 'stays paused');
+  }
+  return notes.join('; ');
+});
+
+await test('E53', 'Green band with reduced motion: nothing scrolls, one whole message at a time, every 4 s; all messages for screen readers', async () => {
+  const p = await visitor(390, { reducedMotion: 'reduce' });
+  await go(p, '/');
+  assert.equal(await p.getByTestId('promo-track').isVisible(), false);
+  const list = await p.getByTestId('promo').locator('li').allInnerTexts();
+  const one = p.getByTestId('promo-one');
+  const seen = new Set();
+  for (const t0 = Date.now(); seen.size < list.length && Date.now() - t0 < list.length * 4000 + 1500; await p.waitForTimeout(200)) seen.add(await one.innerText());
+  assert.deepEqual([...seen].sort(), [...list].sort());
+  assert.ok(await one.evaluate((e) => e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.parentElement.clientHeight), 'not cut');
+  return `${seen.size} messages`;
+});
+
+const carAt = (p, id = 'our-products') => p.getByTestId(`${id}-row`).evaluate((e) => Math.round(e.scrollLeft / (e.children[1].offsetLeft - e.children[0].offsetLeft)));
+await test('E54', 'Carousel on Home: live products under the hero, 1.2 / 2.5 / 4 cards, moves by itself, stops for mouse, keyboard, pause button and a hidden tab', async () => {
+  for (const [w, n] of [[390, 1.2], [834, 2.5], [1440, 4]]) {
+    const p = await visitor(w);
+    await go(p, '/');
+    const car = p.getByTestId('our-products');
+    const m = await car.evaluate((e) => { const row = e.querySelector('.bx-car-row'), s = [...row.children], gap = s[1].offsetLeft - s[0].offsetLeft - s[0].offsetWidth; return { n: (row.clientWidth + gap) / (s[0].offsetWidth + gap), top: e.getBoundingClientRect().top, hero: document.querySelector('.bx-bento').getBoundingClientRect().bottom, heights: new Set(s.map((x) => x.firstElementChild.offsetHeight)).size, labels: s.map((x) => x.getAttribute('aria-label')) }; });
+    assert.ok(Math.abs(m.n - n) < 0.15, `${m.n.toFixed(2)} cards at ${w}`);
+    assert.ok(m.top >= m.hero && m.top - m.hero < 80, 'directly below the hero');
+    assert.equal(m.heights, 1, 'one card height');
+    assert.equal(m.labels[2], `3 of ${m.labels.length}`);
+    assert.equal(m.labels.length, new Set(products.filter((x) => Number(x.sellingPrice) > 0).map((x) => x.productName)).size);
+    assert.equal(await car.locator('.bx-car-arrow').first().isVisible(), w > 600);
+    if (w !== 1440) { await p.context().close(); continue; }
+    for (const x of await car.locator('[data-testid^=slide-]').all()) {
+      const [name, price] = [await x.locator('h3').textContent(), Number((await x.locator('b').last().textContent()).replace(/[^\d.]/g, ''))];
+      assert.ok(products.some((q) => q.productName === name && Number(q.sellingPrice) === price), `${name} ₹${price} is an OPS price`);
+    }
+    await p.waitForFunction(() => document.querySelector('[data-testid=our-products-row]').scrollLeft > 100, null, { timeout: 6500 });
+    await p.waitForTimeout(700);
+    assert.equal(await carAt(p), 1, 'one card at a time');
+    const run = () => car.getAttribute('data-running');
+    await car.locator('h2').hover();
+    assert.equal(await run(), 'false', 'mouse');
+    await p.waitForTimeout(5000);
+    assert.equal(await carAt(p), 1, 'stands still under the mouse');
+    await p.mouse.move(5, 5);
+    assert.equal(await run(), 'true');
+    await p.getByTestId('cat-soaps').focus();
+    await p.keyboard.press('Shift+Tab');
+    await p.keyboard.press('Shift+Tab');
+    assert.equal(await car.evaluate((e) => e.contains(document.activeElement)), true);
+    assert.equal(await run(), 'false', 'keyboard');
+    await p.evaluate(() => document.activeElement.blur());
+    assert.equal(await run(), 'true');
+    await p.getByTestId('our-products-pause').click();
+    await p.mouse.move(5, 5);
+    assert.equal(await run(), 'false', 'paused');
+    await car.getByRole('button', { name: 'Our products: next products' }).click();
+    await car.getByRole('button', { name: 'Our products: next products' }).click();
+    await p.waitForTimeout(900);
+    assert.equal(await carAt(p), 3, 'two quick taps are two cards');
+    await car.locator('.bx-car-dot').last().click();
+    await p.waitForTimeout(1200);
+    assert.ok(await p.getByTestId('our-products-row').evaluate((e) => e.scrollLeft >= e.scrollWidth - e.clientWidth - 4), 'the last dot is the end');
+    await car.getByRole('button', { name: 'Our products: next products' }).click();
+    await p.waitForTimeout(1200);
+    assert.equal(await carAt(p), 0, 'after the last comes the first');
+    await p.getByTestId('our-products-pause').click();
+    await p.mouse.move(5, 5);
+    await p.evaluate(() => Object.defineProperty(document, 'hidden', { get: () => true }));
+    await p.waitForTimeout(5000);
+    assert.equal(await carAt(p), 0, 'waits while the tab is hidden');
+    await p.context().close();
+  }
+});
+
+await test('E55', 'Carousel on the phone: swipe, add to bag in one tap, sold out cannot be added; no layout shift', async () => {
+  const p = await visitor(390);
+  await p.addInitScript(() => { window.shift = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+  await go(p, '/');
+  const row = p.getByTestId('our-products-row');
+  await row.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  const box = await row.boundingBox();
+  const was = await carAt(p);
+  await swipeLeft(p, Math.round(box.y + 90));
+  assert.equal(await carAt(p), was + 1, 'a swipe moves it one card');
+  assert.equal(await p.getByTestId('our-products').getAttribute('data-running'), 'false', 'a finger stops it');
+  const sold = row.getByRole('button', { name: /^Sold out: / });
+  assert.ok((await sold.count()) >= 1);
+  for (const x of await sold.all()) assert.equal(await x.isDisabled(), true);
+  const name = await row.locator('[data-testid^=slide-]').nth(await carAt(p)).locator('h3').innerText();
+  await row.getByRole('button', { name: new RegExp(`^Add to bag: ${name}`) }).tap();
+  await p.waitForTimeout(300);
+  assert.deepEqual(Object.values(await p.evaluate(() => JSON.parse(localStorage.getItem('bhini.bag')))), [1]);
+  assert.match(await p.getByTestId('bag-live').innerText(), new RegExp(`${name}, 1 in bag`));
+  assert.ok((await p.evaluate(() => window.shift)) < 0.02, `layout shift ${await p.evaluate(() => window.shift)}`);
+});
+
+await test('E56', 'Carousel with reduced motion: never by itself, no pause button, arrows still work', async () => {
+  const p = await visitor(1440, { reducedMotion: 'reduce' });
+  await go(p, '/');
+  await p.waitForTimeout(5000);
+  assert.equal(await carAt(p), 0);
+  assert.equal(await p.getByTestId('our-products-pause').count(), 0);
+  await p.getByRole('button', { name: 'Our products: next products' }).click();
+  await p.waitForTimeout(200);
+  assert.equal(await carAt(p), 1);
+});
+
+await test('E57', 'You may also like: same category first, never the product itself, View opens it', async () => {
+  const p = await visitor(1440);
+  await go(p, '/p/haldi-chandan');
+  const car = p.getByTestId('you-may-like');
+  const names = await car.locator('h3').allTextContents();
+  assert.ok(!names.includes('Haldi Chandan'));
+  const cat = (n) => products.find((x) => x.productName === n).category;
+  assert.equal(cat(names[0]), 'Soaps');
+  assert.ok(names.length <= 10);
+  await car.getByRole('link', { name: `View ${names[0]}` }).click();
+  await p.waitForURL((u) => u.pathname.startsWith('/p/') && !u.pathname.includes('haldi'));
+  assert.equal(await p.locator('h1').innerText(), names[0]);
+  // Leaving the page must not break the row that is still being measured.
+  await p.getByRole('button', { name: 'Search' }).first().click();
+  await p.waitForURL('**/shop**');
+  await p.waitForTimeout(500);
+  assert.deepEqual(p.errors, []);
+});
+
+await test('E58', 'Home has the featured reviews and opens the panel; with none featured the three placeholders stay (D138)', async () => {
+  const p = await visitor(390);
+  await go(p, '/');
+  const s = p.getByTestId('home-reviews');
+  assert.equal(await s.getByTestId('review').count(), 4);
+  await s.getByRole('button', { name: 'Read all reviews' }).click();
+  await p.getByTestId('reviews-panel').getByTestId('review').first().waitFor();
+  const list = (await site()).reviews.filter((r) => r.featured);
+  const save = (r, featured) => opsPatch(`/website/reviews/${r.id}`, { name: r.name, productId: r.productId, stars: r.stars, text: r.text, reviewedOn: r.reviewedOn.slice(0, 10), source: r.source, visible: r.visible, featured });
+  try {
+    for (const r of list) await save(r, false);
+    await settle();
+    await go(p, '/');
+    assert.equal(await s.locator('figure').count(), 3);
+    assert.match(await s.innerText(), /From Bhini|Sample text/);
+    assert.equal(await s.getByRole('link', { name: 'All reviews →' }).getAttribute('href'), '/policies/testimonials');
+  } finally {
+    for (const r of list) await save(r, true);
+    await settle();
+  }
+});
+
+await test('E51', 'No market data reaches the website: pages with their scripts, every answer to the browser, sitemap, robots, own API (TASK-27)', async () => {
+  const post = async (path, body) => (await call('POST', path, { token: owner, body })).data;
+  const day = new Date(Date.now() + 40 * 864e5).toISOString().slice(0, 10);
+  const m = await post('/farmer-market/market-days', { marketDate: day, pickupPoints: [{ name: 'Zzpickup51', car: 'Zzcar51' }] });
+  const product = products.find((x) => x.sku === 'SOAP-HALDI');
+  await call('PUT', `/farmer-market/market-days/${m.id}/products`, { token: owner, body: { items: [{ productId: product.id, cap: 7 }] } });
+  const order = await post(`/farmer-market/market-days/${m.id}/pre-orders`, { customerName: 'Zzcustomer51', customerPhone: '9000005151', items: [{ productId: product.id, quantity: 1 }], note: 'Zznote51' });
+  const secret = [m.id, order.id, 'Zzpickup51', 'Zzcar51', 'Zzcustomer51', '9000005151', 'Zznote51'];
+  // Names of market fields in the OPS API: none may be in anything the website sends.
+  const fields = /"?\\?"(marketDay\w*|marketStock\w*|marketProduct\w*|marketPrice\w*|pickupPoint\w*|preOrder\w*|routeId|venue|reserved)\\?"?\s*:/i;
+  const bad = [];
+  let answers = 0;
+  const look = (where, text) => {
+    answers++;
+    for (const x of secret) if (text.includes(x)) bad.push(`${where}: ${x}`);
+    const f = fields.exec(text);
+    if (f) bad.push(`${where}: field ${f[1]}`);
+  };
+  const p = await visitor(1440);
+  const reads = [];
+  p.on('response', (r) => {
+    if (!r.url().startsWith(SHOP) || /\/_next\/static|\.(png|jpe?g|webp|avif|svg|ico|woff2?)/.test(r.url())) return;
+    reads.push(r.text().then((t) => look(r.url().slice(SHOP.length), t), () => {}));
+  });
+  await withBag(p);
+  for (const path of SHOP_ROUTES) await go(p, path);
+  for (const path of ['/sitemap.xml', '/robots.txt', '/api/bag', '/api/track?order=1&phone=9000005151']) look(path, await (await p.request.get(SHOP + path)).text());
+  look('/api/bag (post)', await (await p.request.post(`${SHOP}/api/bag`, { data: { items: [{ sku: 'SOAP-HALDI', qty: 1 }] } })).text());
+  await Promise.all(reads);
+  await call('POST', `/farmer-market/pre-orders/${order.id}/cancel`, { token: owner, body: {} });
+  assert.deepEqual([...new Set(bad)], []);
+  assert.ok(answers > SHOP_ROUTES.length, `${answers} answers read`);
+  return `${answers} answers clean`;
+});
+
 await test('E50', 'One font everywhere: the built CSS has no old font; pages, sheets and dialogs are Merriweather Sans, nothing cut', async () => {
   const dir = fileURLToPath(new URL('../.next/static', import.meta.url));
   const css = readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.css'));
   assert.ok(css.length, 'the build has CSS');
   for (const f of css) assert.doesNotMatch(readFileSync(`${dir}/${f}`, 'utf8'), STALE, f);
   return checkFonts(visitor, SHOP, `${OUT}/font-fix`);
+});
+
+await test('E44', 'OPS down: pages keep the last good content; a shop started while OPS is down shows the config defaults; reviews say they are not available', async () => {
+  await stop('api');
+  try {
+    await sleep(1600);
+    const p = await visitor(1440);
+    for (const path of ['/about', '/contact', '/policies/faqs', '/policies/refund']) assert.equal((await p.goto(SHOP + path, { waitUntil: 'domcontentloaded' })).status(), 200, path);
+    await p.goto(`${SHOP}/about`, { waitUntil: 'domcontentloaded' });
+    await p.getByText('Synthetic Founder A').first().waitFor(); // the last good copy
+    // the last good page if the shop had one, otherwise "not available right now"
+    const rv = await p.request.get(`${SHOP}/api/reviews?page=1`);
+    assert.ok(rv.status() === 503 || (rv.status() === 200 && (await rv.json()).items.length > 0), `reviews while OPS is down: ${rv.status()}`);
+    assert.equal((await p.request.get(`${SHOP}/api/reviews?page=77`)).status(), 503, 'a page never seen: not available');
+    // a fresh shop process never saw OPS: the config file defaults
+    await stop('shop');
+    await start('shop');
+    await go(p, '/about');
+    await p.getByText('[From Bhini: founder name]').first().waitFor();
+    await go(p, '/policies/faqs');
+    await p.getByTestId('faqs').getByText('[From Bhini: question]').waitFor();
+  } finally {
+    await start('api');
+  }
 });
 
 await b.close();

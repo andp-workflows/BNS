@@ -1,8 +1,9 @@
 "use client";
 
+import { fieldName, isInternal, show } from "@/lib/words";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
-import { StackTable } from "@bhini/ui";
+import { StackTable, dmyTime } from "@bhini/ui";
 
 export interface AuditEntry {
   id: string;
@@ -32,36 +33,74 @@ export const ACTION_LABELS: Record<string, string> = {
   "bulk.update": "Updated bulk batch",
   "bulk.pack": "Packed into stock",
   "bulk.wastage": "Recorded wastage",
-  "batch.update": "Updated stock lot",
+  "batch.update": "Updated stock batch",
+  "batch.create": "Added stock batch",
+  "batch.pack": "Packed into stock",
+  "batch.production": "Updated how it was made",
+  "order.create": "Created order",
+  "order.status": "Changed order status",
+  "order.shipping": "Changed shipping",
+  "packaging.packed": "Packed order",
+  "payment.create": "Recorded payment",
+  "payment.update": "Updated payment",
+  "sale.payment": "Market payment received",
+  "invoice.create": "Created invoice",
+  "invoice.update": "Updated invoice",
+  "settings.update": "Changed settings",
+  "market-day.status": "Market day started, closed or reopened",
+  "market-day.venue": "Changed pickup points",
+  "market-day.pickup-add": "Added pickup point",
+  "market-day.pickup-edit": "Changed pickup point",
+  "market-day.pickup-remove": "Removed pickup point",
+  "market-day.car-add": "Added car",
+  "market-day.car-close": "Closed car",
+  "market-day.load": "Loaded car",
+  "market-day.paper": "Entered the market sheet",
+  "market-day.products": "Changed products for the market",
+  "pre-order.create": "Added pre-order",
+  "pre-order.edit": "Corrected pre-order",
+  "pre-order.cancel": "Cancelled pre-order",
+  "pre-order.handover": "Handed over pre-order",
+  "website.update": "Changed the website",
 };
 
-function show(value: unknown): string {
-  if (value === null || value === undefined || value === "") return "—";
-  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}T/.test(value)) {
-    return new Date(value).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-  }
-  if (typeof value === "object") return JSON.stringify(value);
-  return String(value);
-}
+/** TASK-23: website entries keep the area in entityId ("band", "reviews"…); shown as "Website → Top band". */
+export const WEBSITE_AREAS: Record<string, string> = {
+  brand: "Brand and contact",
+  social: "Social and review links",
+  band: "Top band",
+  story: "Our Story",
+  founders: "Founders and team",
+  gallery: "Gallery",
+  policies: "Policies",
+  reviews: "Customer reviews",
+  faqs: "FAQs",
+  hero: "Hero (top of Home)",
+  carousel: "Moving products on Home",
+  headings: "Titles on Home",
+  footer: "Trust boxes and footer",
+  seo: "Google and sharing",
+  "product-photos": "Product photos",
+};
 
 /** Field-by-field "old → new" lines for one entry. */
 export function ChangeLines({ entry }: { entry: AuditEntry }) {
   const keys = Array.from(
     new Set([...Object.keys(entry.before ?? {}), ...Object.keys(entry.after ?? {})]),
-  );
+  ).filter((k) => !isInternal(k, entry.before?.[k], entry.after?.[k]));
   if (!keys.length) return <span className="text-grey-600">—</span>;
   return (
     <ul className="space-y-0.5">
       {keys.map((k) => (
         <li key={k}>
-          <span className="text-grey-600">{k}:</span>{" "}
+          <span className="text-grey-600">{fieldName(k)}:</span>{" "}
           {entry.before ? (
             <>
-              <span className="text-grey-600 line-through">{show(entry.before[k])}</span>{" "}
-              → <span className="font-medium text-ink">{show(entry.after?.[k])}</span>
+              <span className="text-grey-600 line-through">{show(entry.before[k], k)}</span>{" "}
+              → <span className="font-medium text-ink">{show(entry.after?.[k], k)}</span>
             </>
           ) : (
-            <span className="font-medium text-ink">{show(entry.after?.[k])}</span>
+            <span className="font-medium text-ink">{show(entry.after?.[k], k)}</span>
           )}
         </li>
       ))}
@@ -118,7 +157,7 @@ export default function AuditHistory({
             {items.map((e) => (
               <tr key={e.id}>
                 <td className="whitespace-nowrap px-4 py-2">
-                  {new Date(e.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}
+                  {dmyTime(e.createdAt)}
                 </td>
                 <td className="px-4 py-2">{e.actor.fullName}</td>
                 <td className="px-4 py-2">{ACTION_LABELS[e.action] ?? e.action}</td>

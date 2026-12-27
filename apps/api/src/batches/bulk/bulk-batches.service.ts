@@ -139,7 +139,7 @@ export class BulkBatchesService {
             ],
           }
         : {},
-      orderBy: [{ manufacturedAt: 'desc' }, { code: 'asc' }],
+      orderBy: [{ manufacturedAt: 'desc' }, { createdAt: 'desc' }],
       include: { _count: { select: { packingRuns: true, skuBatches: true } } },
     });
 

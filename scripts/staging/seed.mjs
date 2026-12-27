@@ -4,6 +4,7 @@
 //   $env:STAGING_DATABASE_URL = '<Render External Database URL>'   # must end in /bhini_staging
 //   $env:STAGING_API_URL      = 'https://<api>.onrender.com'
 //   node scripts/staging/seed.mjs
+//   node scripts/staging/seed.mjs --content-only   # TASK-23: only the website content step, on the data already there
 //
 // Logins and the website service secrets are kept in apps/shop/.demo/bhini_staging*.json (gitignored) and printed.
 import { spawnSync } from 'node:child_process';
@@ -67,6 +68,22 @@ for (let i = 0; ; i++) {
   await L.sleep(10_000);
 }
 
+// TASK-23: after the deploy that adds the website tables (migrations run at API start), add the synthetic website
+// content once (two founders, three pattern pictures, reviews) without wiping anything else.
+if (process.argv.includes('--content-only')) {
+  const { seedWebsite } = await import('../demo/website.mjs');
+  const owner = await L.login(L.OWNER.email, L.OWNER.password);
+  const view = (await L.call('GET', '/website', { token: owner })).data;
+  if (view.reviews.length || view.pictures.length || view.people.length > 1) {
+    step('website content is already there: nothing to do');
+    process.exit(0);
+  }
+  const bySku = Object.fromEntries((await L.call('GET', '/products', { token: owner })).data.map((p) => [p.sku, p.id]));
+  const w = await seedWebsite(owner, bySku);
+  step(`added ${w.founders} founders, ${w.pictures} gallery pictures and ${w.reviews} reviews (all synthetic)`);
+  process.exit(0);
+}
+
 const prisma = (args, input) => {
   const r = spawnSync(process.execPath, [join(ROOT, 'apps', 'api', 'node_modules', 'prisma', 'build', 'index.js'), ...args], {
     cwd: join(ROOT, 'apps', 'api'), env: { ...process.env, DATABASE_URL: url }, input, encoding: 'utf8',
@@ -79,7 +96,7 @@ prisma(['migrate', 'deploy']);
 
 step('loading the synthetic demo data through the staging API');
 const r = await seed();
-step(`loaded ${r.products} products, markets, customers and website orders (all synthetic)`);
+step(`loaded ${r.products} products, markets, customers, website orders and website content (all synthetic)`);
 
 const s = L.secrets();
 console.log(`

@@ -7,3 +7,4 @@ export * from "./display";
 export * from "./commerce";
 export * from "./billing/BillingPad";
 export { color, textPairs, forbiddenTextPairs } from "./tokens";
+export * from "./simple-text";

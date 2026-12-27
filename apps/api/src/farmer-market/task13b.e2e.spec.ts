@@ -141,6 +141,7 @@ describeDatabase('TASK-13 WP-B Market preparation (e2e)', () => {
     for (const [lot, k] of [
       ['A1', 'A'],
       ['A2', 'A'],
+      ['B1', 'B'], // TASK-27: a pre-order needs stock behind it
       ['C1', 'C'],
     ] as const) {
       const b = await api()

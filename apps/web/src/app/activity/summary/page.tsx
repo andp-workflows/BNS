@@ -63,7 +63,7 @@ export default function EmployeeSummaryPage() {
         setData(r.data?.data ?? null);
         setError("");
       })
-      .catch(() => setError("Unable to load the summary."));
+      .catch(() => setError("Could not load the summary. Refresh the page and try again."));
   }, [role, params]);
 
   if (role === null) return <p className="text-sm text-grey-600">Loading…</p>;

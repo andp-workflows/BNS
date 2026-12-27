@@ -161,6 +161,8 @@ export const site = {
     "Every pack shows its batch and best-before date",
     "Free delivery in Pune (demo rule)",
   ],
+  /** The green band under the menu: `promo` above, in this speed. slow 45 s, normal 30 s, fast 18 s for one round. */
+  bandSpeed: "normal" as "slow" | "normal" | "fast",
   /** Shown in "Secure payments by …" until Parth picks a gateway (D68). */
   gateway: t("[payment gateway]", "a demo payment page (no money moves)"),
   contact,

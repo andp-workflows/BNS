@@ -3,11 +3,14 @@ import { Injectable } from '@nestjs/common';
 import PDFDocument from 'pdfkit';
 
 import {
+  MODE_LABEL,
   orderCollected,
   orderDue,
+  orderItemsTotal,
   orderPaymentStatus,
   orderTotal,
 } from '../../payment/dues';
+import { dmy } from '../../common/ist';
 import { PrismaService } from '../../prisma/prisma.service';
 import { readSettings, Settings } from '../../settings/settings';
 import {
@@ -35,7 +38,9 @@ interface InvoiceData {
       phone: string | null;
       email: string | null;
       address: string | null;
+      paysAfterDelivery?: boolean;
     };
+    shippingCharge?: Prisma.Decimal;
     items: InvoiceItem[];
     payment: {
       mode: string;
@@ -145,12 +150,10 @@ export class InvoicePdfService {
         width,
         align: 'right',
       });
-      doc.text(
-        `Invoice Date: ${invoice.invoiceDate.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata' })}`,
-        left,
-        doc.y + 1,
-        { width, align: 'right' },
-      );
+      doc.text(`Invoice Date: ${dmy(invoice.invoiceDate)}`, left, doc.y + 1, {
+        width,
+        align: 'right',
+      });
 
       // 2 pt sand-500 rule under the header.
       y = Math.max(leftBottom, doc.y) + 12;
@@ -259,12 +262,31 @@ export class InvoicePdfService {
         y = doc.y + 3;
       };
       line('Payment', BOLD, 11);
+      // TASK-27: the bill goes out before the money comes in.
+      const paid = orderPaymentStatus(invoice.order);
+      const shipping = Number(invoice.order.shippingCharge ?? 0);
+      if (shipping > 0) {
+        line(`Items ${rs(orderItemsTotal(invoice.order))}`, REGULAR, 10);
+        line(`Shipping ${rs(shipping)}`, REGULAR, 10);
+      }
       line(`Total ${rs(orderTotal(invoice.order))}`, BOLD, 12);
-      line(`Collected ${rs(orderCollected(invoice.order))}`, REGULAR, 10);
-      line(`Due ${rs(orderDue(invoice.order))}`, BOLD, 11);
-      line(`Status ${orderPaymentStatus(invoice.order)}`, REGULAR, 10);
-      if (payment) {
-        line(`Mode ${payment.mode}`, REGULAR, 10);
+      line(`Paid ${rs(orderCollected(invoice.order))}`, REGULAR, 10);
+      line(`Balance due ${rs(orderDue(invoice.order))}`, BOLD, 11);
+      line(
+        paid === 'PAID'
+          ? 'Paid in full'
+          : customer.paysAfterDelivery
+            ? 'Payment due after delivery'
+            : 'Payment due',
+        REGULAR,
+        10,
+      );
+      if (payment && paid !== 'UNPAID') {
+        line(
+          `Paid by ${MODE_LABEL[payment.mode] ?? payment.mode}`,
+          REGULAR,
+          10,
+        );
       }
 
       y += 22;

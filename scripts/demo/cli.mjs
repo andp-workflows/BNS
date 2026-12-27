@@ -15,7 +15,7 @@ async function stopAll() {
 async function reset() {
   assertDemoDb(DB);
   await stopAll();
-  if (!existsSync(join(ROOT, 'apps/api/dist/main.js'))) { step('building the API'); pnpm(['--filter', 'api', 'exec', 'prisma', 'generate']); pnpm(['--filter', 'api', 'build']); }
+  if (build || !existsSync(join(ROOT, 'apps/api/dist/main.js'))) { step('building the API'); pnpm(['--filter', 'api', 'exec', 'prisma', 'generate']); pnpm(['--filter', 'api', 'build']); }
   step(`recreating ${DB} and running migrations`);
   recreateDb();
   step('starting the API to load the data through it');

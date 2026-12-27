@@ -2,14 +2,16 @@ import "server-only";
 
 import { cookies } from "next/headers";
 
-import { buildCatalogue } from "../catalogue.ts";
+import { buildCatalogue, withPhotos } from "../catalogue.ts";
 import type { OpsBatch, OpsProduct } from "../catalogue.ts";
 import { todayIst } from "../format.ts";
+import { photosOf } from "../photos.ts";
 import type { PayMethod, ShopItem } from "../types.ts";
 import { cached } from "./cache.ts";
 import { availability } from "./checkout.ts";
 import { OpsClient } from "./ops.ts";
 import { seal, unseal } from "./seal.ts";
+import { getSiteContent } from "./site.ts";
 
 export const opsBase = () => (process.env.SHOP_OPS_API_URL ?? "http://localhost:4000").replace(/\/+$/, "");
 
@@ -26,8 +28,8 @@ export const state = () => (g.__bhiniShop ??= createState());
 
 export async function getCatalogue(): Promise<ShopItem[]> {
   const s = state();
-  const [products, stock, batches] = await Promise.all([s.products(), s.stock(), s.batches()]);
-  return buildCatalogue(products, stock, batches, todayIst());
+  const [products, stock, batches, content] = await Promise.all([s.products(), s.stock(), s.batches(), getSiteContent()]);
+  return withPhotos(buildCatalogue(products, stock, batches, todayIst()), content.productPhotos, photosOf);
 }
 
 /** After an order or a payment, the next page shows fresh stock. */

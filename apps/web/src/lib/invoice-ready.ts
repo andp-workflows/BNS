@@ -1,7 +1,6 @@
 /**
- * TASK-26: what still has to happen before an order can be invoiced, in plain words.
- * Same rule as the API (invoice.service.ts): confirmed (or already shipped), and a payment recorded.
- * Packing is NOT needed first. null = ready.
+ * TASK-27: an order can be invoiced as soon as it is confirmed, paid or not.
+ * Same rule as the API (invoice.service.ts). null = ready.
  */
 export interface InvoiceBlocker {
   short: string;
@@ -10,34 +9,20 @@ export interface InvoiceBlocker {
   link: string;
 }
 
-export function invoiceBlocker(order: {
-  id: string;
-  status: string;
-  paymentStatus?: string;
-}): InvoiceBlocker | null {
-  if (order.status === "CANCELLED") {
-    return {
-      short: "cancelled",
-      text: "This order is cancelled, so it cannot have an invoice.",
-      href: "/orders",
-      link: "Open Orders",
-    };
-  }
-  if (!["CONFIRMED", "DISPATCHED", "DELIVERED"].includes(order.status)) {
+export function invoiceBlocker(order: { id: string; status: string }): InvoiceBlocker | null {
+  if (order.status === "PENDING")
     return {
       short: "confirm the order first",
-      text: "Confirm this order before creating its invoice: open the order and change Status to CONFIRMED.",
-      href: `/orders?order=${order.id}`,
+      text: "Confirm this order first, then create its invoice.",
+      href: `/orders/${order.id}`,
       link: "Open the order",
     };
-  }
-  if (order.paymentStatus === "UNPAID") {
+  if (order.status === "CANCELLED")
     return {
-      short: "record a payment first",
-      text: "Record a payment for this order before creating its invoice. Part of the amount is enough.",
-      href: `/payments?order=${order.id}`,
-      link: "Record a payment",
+      short: "cancelled",
+      text: "This order is cancelled, so it can’t have an invoice.",
+      href: `/orders/${order.id}`,
+      link: "Open the order",
     };
-  }
   return null;
 }

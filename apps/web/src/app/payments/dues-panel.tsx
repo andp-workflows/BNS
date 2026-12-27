@@ -1,9 +1,13 @@
 "use client";
 
+import { word } from "@/lib/words";
+import Link from "next/link";
 import ExportButtons from "@/components/export-buttons";
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import api from "@/lib/api";
-import { StackTable, StatusPill } from "@bhini/ui";
+import { apiError as errorText, MODE_LABEL, RECEIVED_MODES, rupees } from "@/lib/money";
+import { Button, StackTable, StatusPill, dmy, dmyTime } from "@bhini/ui";
+
 
 /** TASK-08 P6: one dues view — orders + market sales, from the one dues rule. */
 interface DueRow {
@@ -20,10 +24,12 @@ interface DueRow {
   saleId?: string;
   orderId?: string;
   paymentId?: string | null;
+  paysAfterDelivery: boolean;
+  expected: { amount: number; mode: string | null } | null;
 }
 interface Dues {
   rows: DueRow[];
-  customerTotals: { customerId: string | null; customerName: string | null; due: number }[];
+  customerTotals: { customerId: string | null; customerName: string | null; due: number; paysAfterDelivery: boolean }[];
   totalDue: number;
 }
 interface HistoryLine {
@@ -31,15 +37,8 @@ interface HistoryLine {
   text: string;
 }
 
-const rupees = (v: number) => `₹${Number(v || 0).toFixed(2)}`;
-const day = (d: string) =>
-  new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+const day = (d: string) => dmy(d);
 const input = "rounded-lg border border-line bg-white px-2 py-1.5 text-sm";
-
-function errorText(err: unknown) {
-  const m = (err as { response?: { data?: { message?: string | string[] } } })?.response?.data?.message;
-  return Array.isArray(m) ? m.join(", ") : m || "Something went wrong.";
-}
 
 export default function DuesPanel() {
   const [filters, setFilters] = useState({ customerId: "", marketDayId: "", source: "", status: "", from: "", to: "" });
@@ -47,7 +46,7 @@ export default function DuesPanel() {
   const [days, setDays] = useState<{ id: string; marketDate: string; venue: string }[]>([]);
   const [collect, setCollect] = useState<DueRow | null>(null);
   const [amount, setAmount] = useState("");
-  const [mode, setMode] = useState("CASH");
+  const [mode, setMode] = useState("");
   const [history, setHistory] = useState<{ row: DueRow; lines: HistoryLine[] } | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -85,24 +84,23 @@ export default function DuesPanel() {
     setNotice("");
     setHistory(null);
     setCollect(row);
-    setMode("CASH");
-    // Order: the field is the NEW cumulative collected amount. Market sale: the amount received now.
-    setAmount(String(row.type === "ORDER" ? row.total ?? 0 : row.due));
+    // Only what was said before; never a guess.
+    setMode(row.expected?.mode ?? "");
+    setAmount(String(row.due));
   }
 
   async function saveCollect() {
     if (!collect) return;
+    if (!mode) return setError("Choose how it was paid.");
     setError("");
     try {
       const value = Number(amount);
       if (collect.type === "MARKET") {
         await api.patch(`/sales/${collect.saleId}/payment`, { amountReceived: value, mode });
-      } else if (collect.paymentId) {
-        await api.patch(`/payments/${collect.paymentId}`, { amount: value, mode });
       } else {
-        await api.post("/payments", { orderId: collect.orderId, amount: value, mode });
+        await api.post("/payments/record", { orderId: collect.orderId, received: true, amount: value, mode });
       }
-      setNotice(`Saved: ${collect.reference}.`);
+      setNotice(`${rupees(value)} received from ${collect.customerName ?? "walk-in"} by ${MODE_LABEL[mode]}.`);
       setCollect(null);
       await load();
     } catch (err) {
@@ -120,7 +118,7 @@ export default function DuesPanel() {
         lines = (res.data?.data?.transactions ?? []).map(
           (t: { paymentDate: string; amount: string; mode: string }) => ({
             when: t.paymentDate,
-            text: `Received ${rupees(Number(t.amount))} (${t.mode})`,
+            text: `Received ${rupees(Number(t.amount))} (${MODE_LABEL[t.mode] ?? t.mode})`,
           }),
         );
       } else if (row.paymentId) {
@@ -133,7 +131,7 @@ export default function DuesPanel() {
             actor?: { fullName: string };
           }) => ({
             when: h.createdAt,
-            text: `${h.before ? `${rupees(h.before.amount ?? 0)} ${h.before.mode ?? ""}` : "—"} → ${rupees(h.after?.amount ?? 0)} ${h.after?.mode ?? ""} · ${h.actor?.fullName ?? ""}`,
+            text: `${h.before ? `${rupees(h.before.amount ?? 0)} ${MODE_LABEL[h.before.mode ?? ""] ?? ""}` : "—"} → ${rupees(h.after?.amount ?? 0)} ${MODE_LABEL[h.after?.mode ?? ""] ?? ""} · ${h.actor?.fullName ?? ""}`,
           }),
         );
       }
@@ -142,6 +140,12 @@ export default function DuesPanel() {
       setError(errorText(err));
     }
   }
+
+  // TASK-27: customers who pay after delivery are not late, so they have their own group.
+  const groups: [string, DueRow[]][] = [
+    ["Due now", dues.rows.filter((r) => !r.paysAfterDelivery)],
+    ["Pays after delivery", dues.rows.filter((r) => r.paysAfterDelivery)],
+  ];
 
   return (
     <section data-testid="dues-panel" className="space-y-4 rounded-2xl border border-line bg-white p-6 shadow-sm">
@@ -184,8 +188,8 @@ export default function DuesPanel() {
       {notice && <p className="rounded-lg border border-leaf-200 bg-leaf-100 px-3 py-2 text-sm text-leaf-700">{notice}</p>}
 
       {collect && (
-        <div role="dialog" aria-label="Collect payment" className="rounded-xl border border-sand-200 bg-sand-100 p-4 text-sm">
-          <p className="font-semibold text-sand-700">Collect · {collect.reference} · {collect.customerName ?? "Walk-in"}</p>
+        <div role="dialog" aria-label="Mark received" className="rounded-xl border border-sand-200 bg-sand-100 p-4 text-sm">
+          <p className="font-semibold text-sand-700">Mark received · {collect.reference} · {collect.customerName ?? "Walk-in"}</p>
           <p className="mt-1 text-sand-700">
             {collect.type === "ORDER"
               ? `Order total ${rupees(collect.total ?? 0)} · collected so far ${rupees(collect.collected)} · due ${rupees(collect.due)}`
@@ -193,16 +197,17 @@ export default function DuesPanel() {
           </p>
           <div className="mt-3 flex flex-wrap items-end gap-2">
             <label className="text-xs text-sand-700">
-              {collect.type === "ORDER" ? "Total collected so far (new)" : "Amount received now"}
-              <input aria-label="Collect amount" type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} className={`${input} ml-2 w-32`} />
+              Amount received now
+              <input aria-label="Amount received now" max={collect.due} type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} className={`${input} ml-2 w-32`} />
             </label>
-            <select aria-label="Mode" value={mode} onChange={(e) => setMode(e.target.value)} className={input}>
-              <option value="CASH">Cash</option>
-              <option value="UPI">UPI</option>
-              <option value="HDFC">HDFC</option>
+            <select aria-label="How it was paid" value={mode} onChange={(e) => setMode(e.target.value)} className={input}>
+              <option value="" disabled>How was it paid?</option>
+              {(collect.type === "ORDER" ? RECEIVED_MODES : (["CASH", "UPI", "HDFC", "BANK_TRANSFER"] as const)).map((m) => (
+                <option key={m} value={m}>{MODE_LABEL[m]}</option>
+              ))}
             </select>
-            <button type="button" onClick={() => void saveCollect()} className="rounded-lg bg-sand-500 px-3 py-1.5 text-xs font-semibold text-ink">Save</button>
-            <button type="button" onClick={() => setCollect(null)} className="rounded-lg border border-sand-200 bg-white px-3 py-1.5 text-xs">Cancel</button>
+            <Button onClick={() => void saveCollect()}>Save</Button>
+            <Button variant="quiet" onClick={() => setCollect(null)}>Cancel</Button>
           </div>
         </div>
       )}
@@ -219,7 +224,7 @@ export default function DuesPanel() {
             <ol className="mt-2 space-y-1">
               {history.lines.map((l, i) => (
                 <li key={i} className="rounded bg-white px-2 py-1">
-                  <span className="text-grey-600">{new Date(l.when).toLocaleString("en-IN")}</span> · {l.text}
+                  <span className="text-grey-600">{dmyTime(l.when)}</span> · {l.text}
                 </li>
               ))}
             </ol>
@@ -254,31 +259,47 @@ export default function DuesPanel() {
           <thead className="bg-paper text-xs uppercase text-grey-600">
             <tr>
               {["Type", "Reference", "Customer", "Date", "Total", "Collected", "Due", "Status", ""].map((h) => (
-                <th key={h} className={`px-3 py-2 ${["Total", "Collected", "Due"].includes(h) ? "text-right" : ""}`}>{h}</th>
+                <th key={h} className={`px-3 py-2 ${["Total", "Collected", "Due"].includes(h) ? "text-right" : ""}`}>{h || <span className="sr-only">What to do</span>}</th>
               ))}
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
             {dues.rows.length === 0 && (
-              <tr><td colSpan={9} className="px-3 py-4 text-center text-grey-600">No dues.</td></tr>
+              <tr><td colSpan={9} className="px-3 py-4 text-center text-grey-600">Nothing is due.</td></tr>
             )}
-            {dues.rows.map((r) => (
+            {groups.map(([title, rows]) => (
+              <Fragment key={title}>
+                {rows.length > 0 && groups[1][1].length > 0 && (
+                  <tr>
+                    <th colSpan={9} scope="colgroup" className="bg-paper px-3 py-2 text-left text-sm font-semibold text-ink">
+                      {title}: {rupees(rows.reduce((t, r) => t + r.due, 0))}
+                    </th>
+                  </tr>
+                )}
+                {rows.map((r) => (
               <tr key={`${r.type}-${r.id}`}>
                 <td className="px-3 py-2 text-xs font-medium text-grey-700">{r.type === "ORDER" ? "Order" : "Market"}</td>
-                <td className="px-3 py-2">{r.reference}</td>
+                <td className="px-3 py-2">{r.orderId ? <Link href={`/orders/${r.orderId}`} className="underline">{r.reference.replace(/^[A-Z_]{3,}(?= #)/, word)}</Link> : r.reference.split(/(\d\d-\d\d-\d{4})/).map((t, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{t}</span> : t))}</td>
                 <td className="px-3 py-2">{r.customerName ?? "Walk-in"}</td>
                 <td className="whitespace-nowrap px-3 py-2 text-grey-700">{day(r.date)}</td>
                 <td className="px-3 py-2 text-right">{r.total === null ? "—" : rupees(r.total)}</td>
                 <td className="px-3 py-2 text-right">{rupees(r.collected)}</td>
                 <td className="px-3 py-2 text-right font-semibold text-sand-700">{rupees(r.due)}</td>
                 <td className="px-3 py-2">
-                  <StatusPill status={r.status} size="sm">{r.status}</StatusPill>
+                  <StatusPill status={r.status} size="sm">{r.status === "PARTIAL" ? "Part paid" : "Not paid"}</StatusPill>
+                  {r.expected && (
+                    <span className="mt-1 block text-xs text-grey-700">
+                      {r.expected.mode ? `Expected by ${MODE_LABEL[r.expected.mode]}` : "Pay later"}
+                    </span>
+                  )}
                 </td>
                 <td className="whitespace-nowrap px-3 py-2 text-right">
-                  <button type="button" onClick={() => openCollect(r)} className="rounded border border-line px-2 py-1 text-xs">Collect</button>
-                  <button type="button" onClick={() => void openHistory(r)} className="ml-1 rounded border border-line px-2 py-1 text-xs">History</button>
+                  <button type="button" onClick={() => openCollect(r)} className="min-h-[44px] rounded-lg border border-line px-3 text-sm font-semibold">Mark received</button>
+                  <button type="button" onClick={() => void openHistory(r)} className="ml-1 min-h-[44px] rounded-lg border border-line px-3 text-sm">History</button>
                 </td>
               </tr>
+            ))}
+              </Fragment>
             ))}
           </tbody>
         </table></StackTable>

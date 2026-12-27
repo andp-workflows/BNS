@@ -2,35 +2,18 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 import { BhiniLogo } from "@bhini/ui/brand";
 
-import { chat, contact, contactRows, quickLinks, site, social, waLink } from "../../content/shop.config";
+import { contactRows, quickLinksFor, site, waLink } from "../../content/shop.config";
 import { c } from "@/lib/c";
 import { items } from "@/lib/format";
-import { Back, Bag, ChatI, FacebookI, GridI, Heart, HomeI, InfoI, InstaI, PhoneI, Search, StarI, User } from "./icons";
+import { Back, Bag, ChatI, FacebookI, GridI, Heart, HomeI, InfoI, InstaI, PhoneI, Search, StarI, User, YoutubeI } from "./icons";
+import { PromoStrip, useOpenReviews, useSite } from "./site";
 import { bagLabel, useBag, useWishlist } from "./store";
 
-export function PromoStrip() {
-  return (
-    <div style={{ background: c.leaf7, color: c.white, overflow: "hidden", height: 34, display: "flex", alignItems: "center", fontSize: 13, fontWeight: 500, flex: "none" }} data-testid="promo">
-      <div className="bx-marquee" style={{ display: "flex", gap: 44, whiteSpace: "nowrap", paddingLeft: 24, width: "max-content" }}>
-        {/* The row repeats so the strip can loop by half its width; only the first copy is read out. */}
-        {[0, 1, 2, 3].map((copy) => (
-          <span key={copy} aria-hidden={copy > 0 || undefined} style={{ display: "flex", gap: 44 }}>
-            {site.promo.map((t) => (
-              <span key={t} style={{ display: "flex", gap: 44 }}>
-                <span>{t}</span>
-                <span aria-hidden="true" style={{ color: c.leaf2 }}>✦</span>
-              </span>
-            ))}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
+export { PromoStrip } from "./site";
 
 /** The official logo (TASK-19), ink on light. `height` is the logo's height in px. */
 export function Logo({ height = 44, className }: { height?: number; className?: string }) {
@@ -143,11 +126,14 @@ export function TabBar({ active, tabletOnly = false }: { active?: NavKey | "acco
   );
 }
 
-/** Instagram and Facebook links from config; an empty link is left out. */
-export function SocialLinks({ tone = "light", size = 44 }: { tone?: "light" | "dark"; size?: number }) {
+/** Instagram, Facebook and (optional) YouTube from OPS (TASK-23); an empty link is left out. The dock shows no YouTube. */
+export function SocialLinks({ tone = "light", size = 44, youtube = true }: { tone?: "light" | "dark"; size?: number; youtube?: boolean }) {
+  const { social, brand } = useSite();
+  const name = brand.displayName || site.name;
   const list = [
-    { href: social.instagram, label: "Bhini Naturals on Instagram (opens in a new tab)", Icon: InstaI, key: "instagram" },
-    { href: social.facebook, label: "Bhini Naturals on Facebook (opens in a new tab)", Icon: FacebookI, key: "facebook" },
+    { href: social.instagram, label: `${name} on Instagram (opens in a new tab)`, Icon: InstaI, key: "instagram" },
+    { href: social.facebook, label: `${name} on Facebook (opens in a new tab)`, Icon: FacebookI, key: "facebook" },
+    { href: youtube ? social.youtube : "", label: `${name} on YouTube (opens in a new tab)`, Icon: YoutubeI, key: "youtube" },
   ].filter((s) => s.href);
   const st: CSSProperties = tone === "light"
     ? { width: size, height: size, borderRadius: 999, background: c.white, border: `1px solid ${c.line}`, display: "grid", placeItems: "center" }
@@ -167,13 +153,16 @@ export function SocialLinks({ tone = "light", size = 44 }: { tone?: "light" | "d
  * the bag bar and sticky buttons (one offset variable, safe area included).
  */
 export function FloatingDock() {
-  const wa = waLink(chat.whatsapp);
+  const { brand } = useSite();
+  const openReviews = useOpenReviews();
+  const wa = waLink(brand.whatsapp);
   return (
     <div className="bx-dock" data-testid="dock">
-      <Link href="/policies/testimonials" className="bx-reviews" data-testid="reviews-tab" aria-label="Reviews: what customers say">
+      {/* TASK-23: opens the Reviews panel (a side panel; a bottom sheet on phones). */}
+      <button type="button" onClick={openReviews} className="bx-reviews" data-testid="reviews-tab" aria-haspopup="dialog" aria-label="Reviews: what customers say">
         <StarI size={16} /><span aria-hidden="true">Reviews</span>
-      </Link>
-      <div className="bx-social bx-float-b" data-testid="dock-social"><SocialLinks /></div>
+      </button>
+      <div className="bx-social bx-float-b" data-testid="dock-social"><SocialLinks youtube={false} /></div>
       {wa && (
         <a href={wa} target="_blank" rel="noopener noreferrer" className="bx-chat bx-float-b" data-testid="chat" aria-label="Chat with us on WhatsApp (opens in a new tab)">
           <ChatI size={22} /><span>Chat</span>
@@ -199,7 +188,8 @@ export function ContactButton() {
       setCopied(`Copy not available: select the ${label.toLowerCase()} instead`);
     }
   };
-  const rows = contactRows(contact);
+  const { brand } = useSite();
+  const rows = contactRows(brand).filter((r) => r.value.trim());
   return (
     <>
       <button type="button" data-testid="contact-button" aria-haspopup="dialog" onClick={() => { setCopied(""); ref.current?.showModal(); }}
@@ -230,6 +220,9 @@ export function ContactButton() {
 }
 
 export function Footer() {
+  const { brand, social, founders, footer } = useSite();
+  const quickLinks = quickLinksFor(social.googleReviews);
+  const many = founders.people.length > 1;
   const a: CSSProperties = { color: c.line, textDecoration: "none" };
   const col: CSSProperties = { display: "flex", flexDirection: "column", gap: 8, fontSize: 14 };
   return (
@@ -237,20 +230,20 @@ export function Footer() {
       <div className="bx-wrap" style={{ paddingTop: 40, paddingBottom: 20, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 26 }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
           <span style={{ color: c.white }}><BhiniLogo height={48} /></span>
-          <span style={{ fontSize: 14, lineHeight: 1.6 }}>Natural care, made by hand in Pune.</span>
+          {brand.tagline.trim() && <span data-testid="tagline" style={{ fontSize: 14, lineHeight: 1.6 }}>{brand.tagline}</span>}
           <div style={{ display: "flex", gap: 10 }}><SocialLinks tone="dark" /></div>
         </div>
-        <div style={col} className="bx-linklist"><b style={{ color: c.white }}>Shop</b><Link href="/shop" style={a}>All products</Link><Link href="/shop?cat=soaps" style={a}>Soaps</Link><Link href="/shop?cat=hair-care" style={a}>Hair care &amp; dye</Link><Link href="/shop?cat=face-body" style={a}>Face, body &amp; lips</Link><Link href="/about" style={a}>Our Story</Link><Link href="/about#founder" style={a}>Meet the founder →</Link></div>
+        <div style={col} className="bx-linklist"><b style={{ color: c.white }}>Shop</b><Link href="/shop" style={a}>All products</Link><Link href="/shop?cat=soaps" style={a}>Soaps</Link><Link href="/shop?cat=hair-care" style={a}>Hair care &amp; dye</Link><Link href="/shop?cat=face-body" style={a}>Face, body &amp; lips</Link><Link href="/about" style={a}>Our Story</Link>{founders.people.length > 0 && <Link href={many ? "/about#founders" : "/about#founder"} style={a}>{many ? "Meet the founders →" : "Meet the founder →"}</Link>}</div>
         <nav aria-label="Quick links" style={col} className="bx-linklist"><b style={{ color: c.white }}>Quick links</b><Link href="/account" style={a}>Track my order</Link>{quickLinks.map((q) => (q.external ? <a key={q.label} href={q.href} target="_blank" rel="noopener noreferrer" style={a}>{q.label} ↗</a> : <Link key={q.label} href={q.href} style={a}>{q.label}</Link>))}</nav>
-        <div style={col} className="bx-linklist"><b style={{ color: c.white }}>Contact</b><span>{contact.phone}</span><span>{contact.email}</span><span>{contact.address}</span><Link href="/contact" style={a}>Contact page</Link><ContactButton /></div>
+        <div style={col} className="bx-linklist"><b style={{ color: c.white }}>Contact</b>{[brand.phone, brand.email, brand.address].filter((x) => x.trim()).map((x) => <span key={x} style={{ overflowWrap: "anywhere" }}>{x}</span>)}<Link href="/contact" style={a}>Contact page</Link><ContactButton /></div>
         {/* Room for the email sign-up (P3, after the scope OK). Nothing visible until then. */}
       </div>
-      <div className="bx-wrap" style={{ paddingTop: 14, paddingBottom: 22, borderTop: `1px solid ${c.lineDark}`, fontSize: 13, color: c.grey3, display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}><span>© 2026 Bhini Naturals</span><span>Secure payments by {site.gateway}</span></div>
+      <div className="bx-wrap" style={{ paddingTop: 14, paddingBottom: 22, borderTop: `1px solid ${c.lineDark}`, fontSize: 13, color: c.grey3, display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}><span>© 2026 {brand.displayName || site.name}</span><span data-testid="footer-note">{footer.note.trim() || `Secure payments by ${site.gateway}`}</span></div>
     </footer>
   );
 }
 
-/** Page frame: skip link, optional promo strip and header, main, footer, bag bar, tab bar, fixed dock. */
+/** Page frame: skip link, optional header and green band, main, footer, bag bar, tab bar, fixed dock. */
 export function Page({
   children, header, promo = false, footer = true, tab, bagBar = true, bagNote = true, tabletTabs = false, dock = true,
 }: {
@@ -259,8 +252,8 @@ export function Page({
   return (
     <div className="bx-page bx-paper">
       <a href="#main" className="bx-skip">Skip to content</a>
-      {promo && <PromoStrip />}
       {header}
+      {promo && <PromoStrip />}
       <main id="main" tabIndex={-1} style={{ outline: "none" }}>{children}</main>
       {footer && <Footer />}
       {bagBar && <BagBar note={bagNote} />}

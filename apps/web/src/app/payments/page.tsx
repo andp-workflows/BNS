@@ -1,17 +1,22 @@
 "use client";
 
+import { word } from "@/lib/words";
 import { FormEvent, useEffect, useState } from "react";
 import api from "@/lib/api";
 import DuesPanel from "./dues-panel";
 import PendingByMarket from "./pending-by-market";
-import { StackTable } from "@bhini/ui";
+import RecordPayment, { type PayableOrder } from "@/components/record-payment";
+import { apiError as getErrorMessage, MODE_LABEL, orderMoney, ORDER_STATUS, rupees as formatAmount } from "@/lib/money";
+import Link from "next/link";
+import { StackTable, dmyTime } from "@bhini/ui";
 
-type PaymentMode = "CASH" | "UPI" | "HDFC" | "PENDING";
+type PaymentMode = "UPI" | "BANK_TRANSFER" | "HDFC" | "CASH" | "PENDING";
 
 interface Customer {
   id: string;
   customerName: string;
   phone?: string | null;
+  paysAfterDelivery?: boolean;
   email?: string | null;
 }
 
@@ -25,12 +30,12 @@ interface OrderItem {
   };
 }
 
-interface Order {
-  id: string;
+interface Order extends PayableOrder {
   orderType: "DIRECT" | "WEBSITE";
   status: string;
   customer?: Customer | null;
   items?: OrderItem[];
+  shippingCharge?: string;
 }
 
 interface Payment {
@@ -39,6 +44,9 @@ interface Payment {
   mode: PaymentMode;
   amount: string;
   paymentDate: string;
+  pendingAmount: string | null;
+  pendingMode: string | null;
+  reference: string | null;
   createdAt: string;
   updatedAt: string;
   order?: Order | null;
@@ -51,54 +59,16 @@ interface PaymentForm {
   paymentDate: string;
 }
 
-const paymentModes: PaymentMode[] = ["CASH", "UPI", "HDFC", "PENDING"];
+const paymentModes: PaymentMode[] = ["UPI", "BANK_TRANSFER", "HDFC", "CASH", "PENDING"];
 
 const initialForm: PaymentForm = {
   orderId: "",
-  mode: "UPI",
+  mode: "PENDING", // replaced by the payment being corrected
   amount: "",
   paymentDate: new Date().toISOString().slice(0, 16),
 };
 
-function getErrorMessage(error: unknown, fallback: string) {
-  const responseData = (
-    error as {
-      response?: {
-        data?: {
-          message?: string | string[];
-        };
-      };
-    }
-  )?.response?.data;
-
-  if (Array.isArray(responseData?.message)) {
-    return responseData.message.join(", ");
-  }
-
-  if (typeof responseData?.message === "string") {
-    return responseData.message;
-  }
-
-  return fallback;
-}
-
-function formatDate(value: string) {
-  if (!value) {
-    return "-";
-  }
-
-  return new Date(value).toLocaleString();
-}
-
-function formatAmount(value: string | number) {
-  const amount = Number(value);
-
-  if (Number.isNaN(amount)) {
-    return "₹0.00";
-  }
-
-  return `₹${amount.toFixed(2)}`;
-}
+const formatDate = (value: string) => dmyTime(value);
 
 export default function PaymentsPage() {
   const [tab, setTab] = useState<"payments" | "dues">("payments");
@@ -130,7 +100,6 @@ export default function PaymentsPage() {
 
       setPayments(paymentsResponse.data?.data ?? []);
       setOrders(ordersResponse.data?.data ?? []);
-      return (paymentsResponse.data?.data ?? []) as Payment[];
     } catch (err) {
       console.error("Failed to load payment data:", err);
 
@@ -142,23 +111,12 @@ export default function PaymentsPage() {
 
   useEffect(() => {
     const initialize = async () => {
-      const loaded = await loadData();
-      // From an order or the Invoices page: that order is already chosen. One order has one
-      // payment record, so an order saved as PENDING opens that record to update it.
-      const wanted = new URLSearchParams(window.location.search).get("order");
-      if (!wanted) return;
-      const existing = loaded?.find((p) => p.orderId === wanted);
-      if (existing) {
-        setEditingPaymentId(existing.id);
-        setForm({
-          orderId: wanted,
-          mode: existing.mode === "PENDING" ? "UPI" : existing.mode,
-          amount: Number(existing.amount) > 0 ? String(existing.amount) : "",
-          paymentDate: new Date().toISOString().slice(0, 16),
-        });
-      } else {
-        setForm((current) => ({ ...current, orderId: wanted }));
-      }
+      await loadData();
+      // From an order: that order is already chosen. ?tab=dues opens Dues.
+      const params = new URLSearchParams(window.location.search);
+      const wanted = params.get("order");
+      if (wanted) setForm((current) => ({ ...current, orderId: wanted }));
+      if (params.get("tab") === "dues") setTab("dues");
     };
 
     void initialize();
@@ -183,16 +141,7 @@ export default function PaymentsPage() {
   function getOrderDisplay(order: Order) {
     const customerName = order.customer?.customerName || "No customer";
 
-    return `${customerName} — ${order.orderType} — ${order.id.slice(0, 8)}`;
-  }
-
-  function getOrderTotal(order: Order) {
-    return (
-      order.items?.reduce(
-        (total, item) => total + Number(item.quantity) * Number(item.unitPrice),
-        0,
-      ) ?? 0
-    );
+    return `${customerName}, ${formatAmount(order.due)} due (#${order.id.slice(0, 8)})`;
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -218,31 +167,12 @@ export default function PaymentsPage() {
     setSaving(true);
 
     try {
-      if (editingPaymentId) {
-        const payload: {
-          mode: PaymentMode;
-          amount: number;
-          paymentDate: string;
-        } = {
-          mode: form.mode,
-          amount,
-          paymentDate: new Date(form.paymentDate).toISOString(),
-        };
-
-        await api.patch(`/payments/${editingPaymentId}`, payload);
-
-        setSuccess("Payment updated successfully.");
-      } else {
-        const createPayload = {
-          orderId: form.orderId,
-          mode: form.mode,
-          amount,
-        };
-
-        await api.post("/payments", createPayload);
-
-        setSuccess("Payment created successfully.");
-      }
+      await api.patch(`/payments/${editingPaymentId}`, {
+        mode: form.mode,
+        amount,
+        paymentDate: new Date(form.paymentDate).toISOString(),
+      });
+      setSuccess("Payment corrected.");
 
       resetForm();
       await loadData();
@@ -250,12 +180,7 @@ export default function PaymentsPage() {
       console.error("Payment save failed:", err);
 
       setError(
-        getErrorMessage(
-          err,
-          editingPaymentId
-            ? "Failed to update payment."
-            : "Failed to create payment.",
-        ),
+        getErrorMessage(err, "Failed to update payment."),
       );
     } finally {
       setSaving(false);
@@ -307,6 +232,11 @@ export default function PaymentsPage() {
     setSuccess("");
   }
 
+  // Orders with something still to pay; a chosen order stays listed.
+  const payable = orders.filter((o) => o.id === form.orderId || (o.status !== "CANCELLED" && Number(o.due) > 0));
+  const chosen = orders.find((o) => o.id === form.orderId && Number(o.due) > 0);
+  const waiting = (p: Payment) => Number(p.pendingAmount ?? 0) > 0 && p.order?.status !== "CANCELLED";
+
   const totalPayments = payments.length;
 
   const totalPaid = payments.reduce(
@@ -315,7 +245,7 @@ export default function PaymentsPage() {
   );
 
   const pendingPayments = payments.filter(
-    (payment) => payment.mode === "PENDING",
+    (payment) => payment.mode === "PENDING" || waiting(payment),
   ).length;
 
   const paidPayments = payments.filter(
@@ -323,7 +253,7 @@ export default function PaymentsPage() {
   ).length;
 
   return (
-    <main className="space-y-6">
+    <div className="space-y-6">
       {/* HEADER */}
       <section>
         <p className="text-sm font-medium text-grey-600">Finance</p>
@@ -333,7 +263,7 @@ export default function PaymentsPage() {
         </h1>
 
         <p className="mt-2 text-sm text-grey-600">
-          Manage order payments, payment modes and payment records.
+          Money received for orders, and what is still due.
         </p>
 
         <div role="tablist" className="mt-4 inline-flex rounded-lg border border-line bg-white p-1 text-sm">
@@ -412,13 +342,13 @@ export default function PaymentsPage() {
         <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-xl font-semibold text-ink">
-              {editingPaymentId ? "Edit Payment" : "Create Payment"}
+              {editingPaymentId ? "Correct a payment" : "Record payment"}
             </h2>
 
             <p className="mt-1 text-sm text-grey-600">
               {editingPaymentId
-                ? "Update the selected payment details."
-                : "Record a payment against an existing order."}
+                ? "Fix a mistake in the total received so far. For new money, use Record payment."
+                : "Choose the order, then say if the money is here or not received yet."}
             </p>
           </div>
 
@@ -428,14 +358,13 @@ export default function PaymentsPage() {
               onClick={handleCancelEdit}
               className="rounded-xl border border-line px-4 py-2 text-sm font-medium text-ink transition hover:bg-paper"
             >
-              Cancel Edit
+              Cancel
             </button>
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-2">
           {/* ORDER */}
-          <div className="md:col-span-2">
+          <div className="mb-5">
             <label htmlFor="payment-order" className="mb-2 block text-sm font-medium text-ink">
               Order
             </label>
@@ -451,32 +380,42 @@ export default function PaymentsPage() {
             >
               <option value="">Select an order</option>
 
-              {orders.map((order) => (
+              {payable.map((order) => (
                 <option key={order.id} value={order.id}>
                   {getOrderDisplay(order)}
                 </option>
               ))}
             </select>
 
-            {form.orderId && (
-              <p className="mt-2 text-xs text-grey-600">
-                Order total:{" "}
-                {formatAmount(
-                  getOrderTotal(
-                    orders.find((order) => order.id === form.orderId) as Order,
-                  ),
-                )}
+            {!editingPaymentId && !loading && payable.length === 0 && (
+              <p className="mt-2 text-sm text-grey-700">
+                Every order is paid. <Link href="/orders" className="font-semibold underline">Open Orders</Link>
               </p>
             )}
           </div>
 
+          {!editingPaymentId && chosen && (
+            <RecordPayment
+              key={chosen.id}
+              order={chosen}
+             
+              onDone={(message) => {
+                resetForm();
+                void loadData().then(() => setSuccess(message));
+              }}
+            />
+          )}
+
+        {editingPaymentId && (
+        <form onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-2">
           {/* AMOUNT */}
           <div>
-            <label className="mb-2 block text-sm font-medium text-ink">
-              Amount
+            <label htmlFor="payment-amount" className="mb-2 block text-sm font-medium text-ink">
+              Total received so far
             </label>
 
             <input
+              id="payment-amount"
               type="number"
               min="0"
               step="0.01"
@@ -493,7 +432,7 @@ export default function PaymentsPage() {
           {/* MODE */}
           <div>
             <label htmlFor="payment-mode" className="mb-2 block text-sm font-medium text-ink">
-              Payment Mode
+              How it was paid
             </label>
 
             <select
@@ -504,20 +443,20 @@ export default function PaymentsPage() {
             >
               {paymentModes.map((mode) => (
                 <option key={mode} value={mode}>
-                  {mode}
+                  {MODE_LABEL[mode]}
                 </option>
               ))}
             </select>
           </div>
 
           {/* PAYMENT DATE */}
-          {editingPaymentId && (
             <div>
-              <label className="mb-2 block text-sm font-medium text-ink">
-                Payment Date
+              <label htmlFor="payment-date" className="mb-2 block text-sm font-medium text-ink">
+                Payment date
               </label>
 
               <input
+                id="payment-date"
                 type="datetime-local"
                 value={form.paymentDate}
                 onChange={(event) =>
@@ -526,7 +465,6 @@ export default function PaymentsPage() {
                 className="h-12 w-full rounded-xl border border-line bg-white px-4 text-sm outline-none transition focus:border-grey-600 focus:ring-4 focus:ring-line"
               />
             </div>
-          )}
 
           <div className="bh-actionbar flex items-end md:col-span-2">
             <button
@@ -534,14 +472,11 @@ export default function PaymentsPage() {
               disabled={saving}
               className="h-12 w-full rounded-xl bg-sand-500 px-5 text-sm font-semibold text-ink transition hover:bg-sand-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-60 md:w-auto"
             >
-              {saving
-                ? "Saving..."
-                : editingPaymentId
-                  ? "Update Payment"
-                  : "Create Payment"}
+              {saving ? "Saving..." : "Save correction"}
             </button>
           </div>
         </form>
+        )}
       </section>
 
       {/* PAYMENT LIST */}
@@ -553,7 +488,7 @@ export default function PaymentsPage() {
             </h2>
 
             <p className="mt-1 text-sm text-grey-600">
-              All payment records from the backend.
+              Newest first.
             </p>
           </div>
 
@@ -575,7 +510,7 @@ export default function PaymentsPage() {
           </div>
         ) : payments.length === 0 ? (
           <div className="p-8 text-center text-sm text-grey-600">
-            No payments found.
+            No payments yet. Choose an order above to record one.
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -595,12 +530,12 @@ export default function PaymentsPage() {
                 {payments.map((payment) => (
                   <tr key={payment.id} className="transition hover:bg-paper">
                     <td className="px-6 py-4">
-                      <p className="font-medium text-ink">
-                        {payment.orderId.slice(0, 8)}
-                      </p>
+                      <Link href={`/orders/${payment.orderId}`} className="font-medium text-ink underline">
+                        #{payment.orderId.slice(0, 8)}
+                      </Link>
 
                       <p className="text-xs text-grey-600">
-                        {payment.order?.orderType ?? "-"}
+                        of {formatAmount(orderMoney(payment.order).total)}
                       </p>
                     </td>
 
@@ -610,6 +545,12 @@ export default function PaymentsPage() {
 
                     <td className="px-6 py-4 font-semibold text-ink">
                       {formatAmount(payment.amount)}
+                      {waiting(payment) && (
+                        <span className="block text-xs font-medium text-sand-700">
+                          {formatAmount(payment.pendingAmount)} not received yet
+                          {payment.pendingMode ? ` (${MODE_LABEL[payment.pendingMode]})` : ""}
+                        </span>
+                      )}
                     </td>
 
                     <td className="px-6 py-4">
@@ -620,11 +561,11 @@ export default function PaymentsPage() {
                             : "bg-leaf-200 text-leaf-700"
                         }`}
                       >
-                        {payment.mode}
+                        {MODE_LABEL[payment.mode] ?? payment.mode}
                       </span>
                     </td>
 
-                    <td className="px-6 py-4 text-grey-700">
+                    <td className="whitespace-nowrap px-6 py-4 text-grey-700">
                       {formatDate(payment.paymentDate)}
                     </td>
 
@@ -640,12 +581,26 @@ export default function PaymentsPage() {
                           View
                         </button>
 
+                        {waiting(payment) && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              resetForm();
+                              setSuccess("");
+                              handleFormChange("orderId", payment.orderId);
+                              window.scrollTo({ top: 0, behavior: "smooth" });
+                            }}
+                            className="rounded-lg border border-leaf-700 bg-white text-leaf-700 hover:bg-leaf-100 px-3 py-2 text-xs font-semibold transition"
+                          >
+                            Mark received
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => handleEditPayment(payment)}
-                          className="rounded-lg bg-sand-500 px-3 py-2 text-xs font-semibold text-ink transition hover:bg-sand-700 hover:text-white"
+                          className="rounded-lg border border-line px-3 py-2 text-xs font-semibold text-ink transition hover:bg-paper"
                         >
-                          Edit
+                          Correct
                         </button>
                       </div>
                     </td>
@@ -712,7 +667,8 @@ export default function PaymentsPage() {
                 <p className="text-xs text-grey-600">Payment Mode</p>
 
                 <p className="mt-1 text-sm font-semibold text-ink">
-                  {selectedPayment.mode}
+                  {MODE_LABEL[selectedPayment.mode]}
+                  {selectedPayment.reference && <span className="block text-xs font-normal">Ref. {selectedPayment.reference}</span>}
                 </p>
               </div>
 
@@ -728,7 +684,7 @@ export default function PaymentsPage() {
                 <p className="text-xs text-grey-600">Order Type</p>
 
                 <p className="mt-1 text-sm font-semibold text-ink">
-                  {selectedPayment.order?.orderType ?? "-"}
+                  {word(selectedPayment.order?.orderType ?? "-")}
                 </p>
               </div>
 
@@ -744,7 +700,7 @@ export default function PaymentsPage() {
                 <p className="text-xs text-grey-600">Order Status</p>
 
                 <p className="mt-1 text-sm font-semibold text-ink">
-                  {selectedPayment.order?.status ?? "-"}
+                  {ORDER_STATUS[selectedPayment.order?.status ?? ""] ?? "-"}
                 </p>
               </div>
             </div>
@@ -753,6 +709,6 @@ export default function PaymentsPage() {
       )}
       </>
       )}
-    </main>
+    </div>
   );
 }

@@ -102,9 +102,8 @@ try {
     await row.first().waitFor();
     await row.first().scrollIntoViewIfNeeded();
     await shot('ops-order-list');
-    await row.first().getByRole('button', { name: 'View' }).click();
-    await p.getByText('Order Details').waitFor();
-    await p.getByText('Order Details').scrollIntoViewIfNeeded();
+    await row.first().getByRole('link', { name: 'Open' }).click();
+    await p.getByTestId('order-steps').waitFor();
     const o = await ops(`/orders/${order}`);
     assert.deepEqual([o.orderType, o.paymentStatus, Number(o.total)], ['WEBSITE', 'PAID', 535]);
     await shot('ops-order');
@@ -112,8 +111,8 @@ try {
   await step('7 Pack it: the stock leaves the batch and the shop shows Only 4 left', async () => {
     const before = (await ops('/batches')).find((x) => x.batchNumber === 'CD-2610');
     // Everything by hand in OPS: confirm on the order, create the packaging, choose the batches, save.
-    await p.locator('select', { has: p.locator('option', { hasText: 'CONFIRMED' }) }).last().selectOption('CONFIRMED');
-    await p.getByText('Order status updated successfully.').waitFor();
+    if ((await ops(`/orders/${order}`)).status === 'PENDING') await p.getByRole('button', { name: 'Confirm order' }).click();
+    await p.getByText(/^Order confirmed/).waitFor();
     await go(`${WEB}/packaging`);
     await p.locator('#order').selectOption(order);
     await p.getByRole('button', { name: 'Create Packaging' }).click();
@@ -148,10 +147,9 @@ try {
     const day = (await ops('/farmer-market/market-days')).find((d) => d.status === 'LOCKED');
     const left = async () => (await ops(`/farmer-market/market-days/${day.id}/stock-lines`)).find((l) => l.batchNumber === 'HC-2609').remaining;
     const x = await left();
-    await go(`${WEB}/market-events`);
-    const row = p.locator('tr', { hasText: day.venue }).first();
-    await row.waitFor();
-    await row.getByRole('button', { name: 'View' }).click();
+    await go(`${WEB}/market-events/${day.id}?step=sell`);
+    if (await p.getByTestId('stop-picker').count()) await p.getByTestId('stop-picker').getByRole('button').first().click();
+    await p.getByRole('radio', { name: 'Walk-in sale' }).click();
     const pad = p.getByTestId('billing-pad');
     await pad.scrollIntoViewIfNeeded();
     await pad.getByTestId('tile-HC-2609').waitFor();
@@ -173,7 +171,44 @@ try {
         await shot(`${name}-${w}`);
       }
   });
-  log.push(`\nAll 10 steps passed on ${DB}; order ${order.slice(0, 8).toUpperCase()}`);
+  await step('11 The website from OPS: edit the top band and add a review, then see both on the website', async () => {
+    // TASK-23: Settings → Website. The shop keeps content up to a minute, so it is reloaded until the change shows.
+    await wide();
+    await go(`${WEB}/settings#website`);
+    const band = p.getByTestId('website-band');
+    await band.scrollIntoViewIfNeeded();
+    await band.getByRole('textbox', { name: 'Message 1' }).fill('Fresh batches every week');
+    await shot('ops-website-band-edit');
+    await band.getByRole('button', { name: 'Save', exact: true }).click();
+    await p.getByText('Saved', { exact: true }).first().waitFor();
+    const rev = p.getByTestId('website-reviews');
+    await rev.scrollIntoViewIfNeeded();
+    await rev.getByRole('button', { name: 'Add a review' }).click();
+    const sheet = p.getByRole('dialog', { name: 'Add a review' });
+    await sheet.getByRole('textbox', { name: 'Name as shown' }).fill('Synthetic Demo');
+    await sheet.getByRole('textbox', { name: 'Review' }).fill('Demo review added during the walkthrough: lovely hair oil.');
+    await sheet.getByRole('combobox', { name: 'Product (optional)' }).selectOption({ label: 'Hair Oil 90 g (HAIR-OIL-90)' });
+    await sheet.getByRole('switch', { name: /Feature on Home/ }).click();
+    await shot('ops-website-review-add');
+    await sheet.getByRole('button', { name: 'Save', exact: true }).click();
+    await sheet.waitFor({ state: 'detached' });
+    await phone();
+    for (let i = 0; i < 16; i++) {
+      await go(SHOP);
+      const ok = (await p.getByTestId('promo').innerText()).includes('Fresh batches every week') && (await p.getByTestId('home-reviews').innerText()).includes('Synthetic Demo');
+      if (ok) break;
+      if (i === 15) throw new Error('the website did not show the change within 80 s');
+      await p.waitForTimeout(5000);
+    }
+    await p.getByTestId('home-reviews').scrollIntoViewIfNeeded();
+    await shot('shop-band-and-review');
+    await p.getByTestId('reviews-tab').click();
+    await p.getByTestId('reviews-panel').getByText('Synthetic Demo').first().waitFor();
+    await shot('shop-reviews-panel');
+    await p.keyboard.press('Escape');
+    await wide();
+  });
+  log.push(`\nAll 11 steps passed on ${DB}; order ${order.slice(0, 8).toUpperCase()}`);
 } catch (e) {
   log.push(`FAIL ${e.message}`);
   await p.screenshot({ path: `${OUT}/fail.png` }).catch(() => {});

@@ -1,6 +1,8 @@
 import { BadRequestException } from '@nestjs/common';
 import { Prisma, PrismaClient, StockMovementType } from '@prisma/client';
 
+import { inCars, openPreOrders, productLabel } from '../common/shared-stock';
+
 type Db = Prisma.TransactionClient | PrismaClient;
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -40,18 +42,19 @@ export async function marketBreakdown(
   marketDayId: string,
   productId: string,
   batchId: string,
+  routeId?: string,
 ): Promise<MarketBreakdown> {
   const where = { productId, batchId };
   const [sent, sold, pending, moves] = await Promise.all([
     db.marketStock.aggregate({
-      where: { marketDayId, ...where },
+      where: { marketDayId, ...where, ...(routeId ? { routeId } : {}) },
       _sum: { quantitySent: true },
     }),
     db.sale.aggregate({
       where: {
         source: 'FARMER_MARKET',
         ...where,
-        farmerMarketOrder: { marketDayId },
+        farmerMarketOrder: { marketDayId, ...(routeId ? { routeId } : {}) },
       },
       _sum: { quantity: true },
     }),
@@ -60,7 +63,7 @@ export async function marketBreakdown(
         source: 'FARMER_MARKET',
         paymentStatus: 'PENDING',
         ...where,
-        farmerMarketOrder: { marketDayId },
+        farmerMarketOrder: { marketDayId, ...(routeId ? { routeId } : {}) },
       },
       _sum: { quantity: true },
     }),
@@ -69,6 +72,7 @@ export async function marketBreakdown(
       where: {
         marketDayId,
         ...where,
+        ...(routeId ? { marketRouteId: routeId } : {}),
         movementType: { in: ['GIFT', 'SAMPLE', 'DAMAGE', 'RETURN'] },
       },
       _sum: { quantity: true },
@@ -105,12 +109,13 @@ export async function assertMarketAvailable(
   productId: string,
   batchId: string,
   quantity: number,
+  routeId?: string,
 ): Promise<MarketBreakdown> {
   await tx.$queryRaw`
     SELECT id FROM "public"."market_stocks"
     WHERE "marketDayId" = ${marketDayId} AND "productId" = ${productId} AND "batchId" = ${batchId}
     FOR UPDATE`;
-  const b = await marketBreakdown(tx, marketDayId, productId, batchId);
+  const b = await marketBreakdown(tx, marketDayId, productId, batchId, routeId);
   if (quantity > b.remaining) {
     const [product, batch] = await Promise.all([
       tx.product.findUnique({
@@ -132,6 +137,33 @@ export async function assertMarketAvailable(
   return b;
 }
 
+/**
+ * TASK-27: a walk-in sale, gift or sample comes from the car's extra crate, never from what is
+ * kept for the pre-orders that car still has to hand over. Call after assertMarketAvailable
+ * (it holds the row locks).
+ */
+export async function assertFreeToSell(
+  tx: Prisma.TransactionClient,
+  routeId: string,
+  productId: string,
+  quantity: number,
+) {
+  const key = `${routeId}|${productId}`;
+  const cars = await inCars(tx, [routeId], [productId]);
+  const kept = (
+    await openPreOrders(tx, { routeId, productIds: [productId] })
+  ).get(key);
+  const left = Math.max(0, round2((cars.get(key) ?? 0) - (kept ?? 0)));
+  if (!kept || quantity <= left) return;
+  const [product, route] = await Promise.all([
+    tx.product.findUniqueOrThrow({ where: { id: productId } }),
+    tx.marketRoute.findUniqueOrThrow({ where: { id: routeId } }),
+  ]);
+  throw new BadRequestException(
+    `Only ${left} ${productLabel(product)} left to sell in ${route.name}: ${kept} ${kept === 1 ? 'is' : 'are'} kept for pre-orders.`,
+  );
+}
+
 export interface MarketLine extends MarketBreakdown {
   productId: string;
   productName: string;
@@ -142,36 +174,92 @@ export interface MarketLine extends MarketBreakdown {
   unaccounted: boolean;
 }
 
-/** Every product batch sent to this market day, with its breakdown. */
+/** Every product batch sent to this market day (or in one car), with its breakdown. */
 export async function marketDayLines(
   db: Db,
   marketDayId: string,
+  routeId?: string,
 ): Promise<MarketLine[]> {
-  const stocks = await db.marketStock.findMany({
-    where: { marketDayId },
-    include: {
-      product: { select: { productName: true, variantOrSize: true } },
-      batch: { select: { batchNumber: true } },
-    },
-    orderBy: { createdAt: 'asc' },
-  });
-  const seen = new Map<string, (typeof stocks)[number]>();
-  stocks.forEach((s) => {
+  const [stocks, sales, moves] = await Promise.all([
+    db.marketStock.findMany({
+      where: { marketDayId, ...(routeId ? { routeId } : {}) },
+      include: {
+        product: { select: { productName: true, variantOrSize: true } },
+        batch: { select: { batchNumber: true } },
+      },
+      orderBy: { createdAt: 'asc' },
+    }),
+    db.sale.findMany({
+      where: {
+        source: 'FARMER_MARKET',
+        farmerMarketOrder: { marketDayId, ...(routeId ? { routeId } : {}) },
+      },
+      select: {
+        productId: true,
+        batchId: true,
+        quantity: true,
+        paymentStatus: true,
+      },
+    }),
+    db.stockMovement.findMany({
+      where: {
+        marketDayId,
+        ...(routeId ? { marketRouteId: routeId } : {}),
+        movementType: { in: ['GIFT', 'SAMPLE', 'DAMAGE', 'RETURN'] },
+      },
+      select: {
+        productId: true,
+        batchId: true,
+        quantity: true,
+        movementType: true,
+      },
+    }),
+  ]);
+  const lines = new Map<string, MarketLine>();
+  for (const s of stocks) {
     const key = `${s.productId}|${s.batchId}`;
-    if (!seen.has(key)) seen.set(key, s);
-  });
-  const lines: MarketLine[] = [];
-  for (const s of seen.values()) {
-    const b = await marketBreakdown(db, marketDayId, s.productId, s.batchId);
-    lines.push({
+    const line = lines.get(key) ?? {
       productId: s.productId,
       productName: s.product.productName,
       variantOrSize: s.product.variantOrSize,
       batchId: s.batchId,
       batchNumber: s.batch.batchNumber,
-      ...b,
-      unaccounted: b.remaining !== 0,
-    });
+      sent: 0,
+      sold: 0,
+      pending: 0,
+      gift: 0,
+      sample: 0,
+      damage: 0,
+      returned: 0,
+      remaining: 0,
+      unaccounted: false,
+    };
+    line.sent = round2(line.sent + Number(s.quantitySent));
+    lines.set(key, line);
   }
-  return lines;
+  for (const s of sales) {
+    const line = lines.get(`${s.productId}|${s.batchId}`);
+    if (!line) continue;
+    line.sold = round2(line.sold + Number(s.quantity));
+    if (s.paymentStatus === 'PENDING')
+      line.pending = round2(line.pending + Number(s.quantity));
+  }
+  const field = {
+    GIFT: 'gift',
+    SAMPLE: 'sample',
+    DAMAGE: 'damage',
+    RETURN: 'returned',
+  } as const;
+  for (const m of moves) {
+    const line = lines.get(`${m.productId}|${m.batchId}`);
+    if (!line) continue;
+    const f = field[m.movementType as keyof typeof field];
+    line[f] = round2(line[f] + Number(m.quantity));
+  }
+  return [...lines.values()].map((l) => {
+    const remaining = round2(
+      l.sent - l.sold - l.gift - l.sample - l.damage - l.returned,
+    );
+    return { ...l, remaining, unaccounted: remaining !== 0 };
+  });
 }

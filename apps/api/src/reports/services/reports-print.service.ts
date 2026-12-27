@@ -1,10 +1,23 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
+import { dayDmy, dmy, dmyText } from '../../common/ist';
 import { marketProductTotals } from '../../farmer-market/product-totals';
 import { logoSvg } from '../../invoice/services/invoice-pdf.service';
 import type { dailySummary } from '../owner-reports';
 import { PrismaService } from '../../prisma/prisma.service';
 import { ReportsRepository } from '../repositories/reports.repository';
+
+/** What the sheets print for the stored codes. */
+const WORDS: Record<string, string> = {
+  PRE_ORDER: 'Pre-order',
+  WALK_IN: 'Walk-in',
+  OPEN: 'Open',
+  COMPLETED: 'Handed over',
+  CANCELLED: 'Cancelled',
+  DRAFT: 'Planning',
+  LOCKED: 'Market is on',
+  CLOSED: 'Closed',
+};
 
 @Injectable()
 export class ReportsPrintService {
@@ -58,8 +71,8 @@ export class ReportsPrintService {
             <td>${this.escape(item.product.productName)}</td>
             <td>${this.escape(item.product.variantOrSize)}</td>
             <td>${item.quantity.toString()}</td>
-            <td>${this.escape(order.orderType)}</td>
-            <td>${this.escape(order.status)}</td>
+            <td>${this.escape(WORDS[order.orderType])}</td>
+            <td>${this.escape(order.orderType === 'WALK_IN' ? 'Sold' : WORDS[order.status])}</td>
           </tr>
         `,
         ),
@@ -73,7 +86,7 @@ export class ReportsPrintService {
             <td>${this.escape(stock.product.productName)}</td>
             <td>${this.escape(stock.product.variantOrSize)}</td>
             <td>${this.escape(stock.batch.batchNumber)}</td>
-            <td>${stock.batch.expiryDate.toISOString().split('T')[0]}</td>
+            <td>${dmy(stock.batch.expiryDate)}</td>
             <td>${stock.quantitySent.toString()}</td>
           </tr>
         `,
@@ -83,17 +96,17 @@ export class ReportsPrintService {
     const totals = await this.totalsByProduct(marketDayId);
 
     return this.buildHtml(
-      `Market Day Sheet - ${marketDay.marketDate.toISOString().split('T')[0]}`,
+      `Market Day Sheet - ${dmy(marketDay.marketDate)}`,
       `
         ${this.brand()}
         <h2>Market Day Sheet</h2>
 
         <div class="meta">
           <p><strong>Market Date:</strong>
-            ${marketDay.marketDate.toISOString().split('T')[0]}
+            ${dmy(marketDay.marketDate)}
           </p>
           <p><strong>Status:</strong>
-            ${this.escape(marketDay.status)}
+            ${this.escape(WORDS[marketDay.status])}
           </p>
         </div>
 
@@ -155,7 +168,7 @@ export class ReportsPrintService {
             <td>${this.escape(stock.product.productName)}</td>
             <td>${this.escape(stock.product.variantOrSize)}</td>
             <td>${this.escape(stock.batch.batchNumber)}</td>
-            <td>${stock.batch.expiryDate.toISOString().split('T')[0]}</td>
+            <td>${dmy(stock.batch.expiryDate)}</td>
             <td>${stock.quantitySent.toString()}</td>
             <td class="check"></td>
             <td class="check"></td>
@@ -167,17 +180,17 @@ export class ReportsPrintService {
     const totals = await this.totalsByProduct(marketDayId);
 
     return this.buildHtml(
-      `Packing Checking Sheet - ${marketDay.marketDate.toISOString().split('T')[0]}`,
+      `Packing Checking Sheet - ${dmy(marketDay.marketDate)}`,
       `
         ${this.brand()}
         <h2>Packing / Checking Sheet</h2>
 
         <div class="meta">
           <p><strong>Market Date:</strong>
-            ${marketDay.marketDate.toISOString().split('T')[0]}
+            ${dmy(marketDay.marketDate)}
           </p>
           <p><strong>Status:</strong>
-            ${this.escape(marketDay.status)}
+            ${this.escape(WORDS[marketDay.status])}
           </p>
         </div>
 
@@ -236,10 +249,10 @@ export class ReportsPrintService {
       )
       .join('');
     return this.buildHtml(
-      `Daily Business Summary - ${s.date}`,
+      `Daily Business Summary - ${dmyText(s.date)}`,
       `
         ${this.brand()}
-        <h2>Daily Business Summary — ${this.escape(s.date)}</h2>
+        <h2>Daily Business Summary — ${this.escape(dmyText(s.date))}</h2>
         <h3>Orders created</h3>
         <table><thead>${tr(['Source', 'Orders', 'Order value'], true)}</thead><tbody>${created}</tbody></table>
         <h3>Fulfilment</h3>
@@ -269,6 +282,74 @@ export class ReportsPrintService {
   }
 
   /** TASK-19: the print header is the official logo in ink (readable in black and white). */
+  /**
+   * TASK-27: A4 packing list. One page per car: the order crate (totals to put in), then every
+   * pickup point with its customers and what each one gets.
+   */
+  async generateCarPacking(marketDayId: string): Promise<string> {
+    const day = await this.prisma.marketDay.findUnique({
+      where: { id: marketDayId },
+      include: {
+        routes: { orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }] },
+        pickupPoints: { orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }] },
+        orders: {
+          where: { orderType: 'PRE_ORDER', status: { not: 'CANCELLED' } },
+          include: { items: { include: { product: true } } },
+          orderBy: { customerName: 'asc' },
+        },
+      },
+    });
+    if (!day) throw new NotFoundException('Market day not found');
+    const name = (p: { productName: string; variantOrSize: string }) =>
+      this.escape(`${p.productName} ${p.variantOrSize}`.trim());
+    const pages = day.routes.map((route) => {
+      const orders = day.orders.filter((o) => o.routeId === route.id);
+      const totals = new Map<string, number>();
+      for (const o of orders)
+        for (const i of o.items)
+          totals.set(
+            name(i.product),
+            (totals.get(name(i.product)) ?? 0) + Number(i.quantity),
+          );
+      const crate = [...totals]
+        .sort((a, b) => a[0].localeCompare(b[0]))
+        .map(
+          ([label, q]) =>
+            `<tr><td>${label}</td><td>${q}</td><td class="check"></td></tr>`,
+        )
+        .join('');
+      const stops = day.pickupPoints
+        .filter((p) => p.routeId === route.id)
+        .map((p) => {
+          const rows = orders
+            .filter((o) => o.pickupPointId === p.id)
+            .map(
+              (o) =>
+                `<tr><td>${this.escape(o.customerName ?? '-')}<br>${this.escape(o.customerPhone ?? '')}</td><td>${o.items
+                  .map((i) => `${Number(i.quantity)} × ${name(i.product)}`)
+                  .join('<br>')}</td><td class="check"></td></tr>`,
+            )
+            .join('');
+          return `<h3>${this.escape(p.name)}${p.pickupTime ? `, ${this.escape(p.pickupTime)}` : ''}</h3>
+          <table><thead><tr><th>Customer</th><th>Items</th><th>Packed</th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="3">No pre-orders here</td></tr>'}</tbody></table>`;
+        })
+        .join('');
+      return `<section class="car">${this.brand()}
+        <h2>Packing list: ${this.escape(route.name)}</h2>
+        <div class="meta"><p>${dayDmy(day.marketDate)}</p>
+        <p>${orders.length} pre-order${orders.length === 1 ? '' : 's'}</p></div>
+        <h3>Order crate</h3>
+        <table><thead><tr><th>Product</th><th>Quantity</th><th>In crate</th></tr></thead>
+        <tbody>${crate || '<tr><td colspan="3">Nothing to pack</td></tr>'}</tbody></table>
+        ${stops}</section>`;
+    });
+    return this.buildHtml(
+      'Packing list',
+      `<style>.car + .car { page-break-before: always; }</style>${pages.join('')}`,
+    );
+  }
+
   private brand(): string {
     return `<h1 class="brand">${logoSvg(44)}</h1>`;
   }
@@ -481,7 +562,7 @@ export class ReportsPrintService {
     const totals = await this.totalsByProduct(marketDayId);
 
     return this.buildHtml(
-      `Day Close Summary - ${marketDay.marketDate.toISOString().split('T')[0]}`,
+      `Day Close Summary - ${dmy(marketDay.marketDate)}`,
       `
       ${this.brand()}
       <h2>Day-Close Summary</h2>
@@ -489,12 +570,12 @@ export class ReportsPrintService {
       <div class="meta">
         <p>
           <strong>Market Date:</strong>
-          ${marketDay.marketDate.toISOString().split('T')[0]}
+          ${dmy(marketDay.marketDate)}
         </p>
 
         <p>
           <strong>Status:</strong>
-          ${this.escape(marketDay.status)}
+          ${this.escape(WORDS[marketDay.status])}
         </p>
       </div>
 

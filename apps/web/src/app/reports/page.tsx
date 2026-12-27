@@ -1,10 +1,11 @@
 "use client";
 
+import { fieldName, isInternal, show, word } from "@/lib/words";
 import ExportButtons from "@/components/export-buttons";
 import { XLSX_TYPE } from "@/lib/download";
 import { useEffect, useRef, useState } from "react";
 import api from "@/lib/api";
-import { StackTable } from "@bhini/ui";
+import { StackTable, dmy } from "@bhini/ui";
 
 type MarketDay = {
   id: string;
@@ -54,10 +55,10 @@ type ReportConfig = {
 function flatten(value: unknown, prefix = ""): ReportData {
   if (value === null || typeof value !== "object") return [{ Item: prefix, Value: value as unknown }];
   if (Array.isArray(value)) {
-    return value.flatMap((v, i) => flatten(v, `${prefix}[${i + 1}]`));
+    return value.flatMap((v, i) => flatten(v, `${prefix} ${i + 1}`));
   }
   return Object.entries(value as Record<string, unknown>).flatMap(([k, v]) =>
-    flatten(v, prefix ? `${prefix} › ${k}` : k),
+    isInternal(k, v) ? [] : flatten(v, [prefix, word(k) === k ? fieldName(k) : word(k)].filter(Boolean).join(" › ")),
   );
 }
 
@@ -230,18 +231,6 @@ function getErrorMessage(error: unknown) {
   }
 
   return "Something went wrong";
-}
-
-function formatValue(value: unknown) {
-  if (value === null || value === undefined) {
-    return "-";
-  }
-
-  if (typeof value === "object") {
-    return JSON.stringify(value);
-  }
-
-  return String(value);
 }
 
 function downloadFile(blob: Blob, filename: string) {
@@ -484,6 +473,8 @@ export default function ReportsPage() {
     );
   }
 
+  const columns = Object.keys(data[0] ?? {}).filter((k) => !isInternal(k, ...data.map((r) => r[k])));
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -560,8 +551,8 @@ export default function ReportsPage() {
 
               {marketDays.map((marketDay) => (
                 <option key={marketDay.id} value={marketDay.id}>
-                  {new Date(marketDay.marketDate).toLocaleDateString("en-IN")}
-                  {marketDay.venue ? ` · ${marketDay.venue}` : ""} — {marketDay.status}
+                  {dmy(marketDay.marketDate)}
+                  {marketDay.venue ? ` · ${marketDay.venue}` : ""} — {word(marketDay.status)}
                 </option>
               ))}
             </select>
@@ -707,12 +698,12 @@ export default function ReportsPage() {
               <StackTable><table className="min-w-full text-left text-sm">
                 <thead className="border-b border-line bg-paper">
                   <tr>
-                    {Object.keys(data[0]).map((key) => (
+                    {columns.map((key) => (
                       <th
                         key={key}
                         className="whitespace-nowrap px-5 py-3 font-medium text-grey-700"
                       >
-                        {key}
+                        {fieldName(key)}
                       </th>
                     ))}
                   </tr>
@@ -724,13 +715,13 @@ export default function ReportsPage() {
                       key={rowIndex}
                       className="border-b border-line last:border-0 hover:bg-paper"
                     >
-                      {Object.keys(data[0]).map((key) => (
+                      {columns.map((key) => (
                         <td
                           key={`${rowIndex}-${key}`}
                           className="max-w-[300px] whitespace-nowrap px-5 py-3 text-ink"
                         >
                           <span className="block truncate">
-                            {formatValue(row[key])}
+                            {show(row[key], key)}
                           </span>
                         </td>
                       ))}

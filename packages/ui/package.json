@@ -8,7 +8,8 @@
     "./theme.css": "./theme.css",
     "./palette-lock.css": "./palette-lock.css",
     "./tokens": "./src/tokens.ts",
-    "./brand": "./src/brand.tsx"
+    "./brand": "./src/brand.tsx",
+    "./simple-text": "./src/simple-text.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Banknote, Check, Clock, CreditCard, Lock, QrCode, Trash2 } from "lucide-react";
+import { ArrowLeft, Banknote, Check, Clock, CreditCard, QrCode, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { Icon } from "../brand";
@@ -58,6 +58,7 @@ export function BillingPad({
   marketName,
   marketDate,
   sellerName,
+  place,
   onSaved,
 }: {
   adapter: BillingAdapter;
@@ -65,6 +66,8 @@ export function BillingPad({
   marketName: string;
   marketDate?: string;
   sellerName?: string;
+  /** Where the stock is, for the tiles: "0 left in Car 1". */
+  place?: string;
   onSaved?: () => void;
 }) {
   const [lines, setLines] = useState<StallLine[]>([]);
@@ -267,7 +270,7 @@ export function BillingPad({
       </span>
       <span className="font-display text-[34px] font-extrabold tracking-[-0.02em]">Sale saved</span>
       {last && <span className="text-base tabular-nums">{rupees(last.total, 0)} · {last.mode}</span>}
-      <span className="max-w-xs text-[13px] text-grey-600">Stall stock is updated. Pending amounts show in Dues for the owner.</span>
+      <span className="max-w-xs text-[13px] text-grey-600">The stock is updated. Money still to come shows in Dues.</span>
       <button type="button" onClick={() => setScreen("sell")} className="bh-press mt-2.5 h-[60px] w-full max-w-sm rounded-[18px] bg-sand-500 text-lg font-extrabold text-ink">
         Next customer →
       </button>
@@ -287,9 +290,6 @@ export function BillingPad({
             <b className="truncate text-[15px]">{marketName}</b>
             <span className="text-xs text-leaf-200">{[marketDate, sellerName].filter(Boolean).join(" · ")}</span>
           </div>
-          <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-leaf-200 px-2.5 py-1.5 text-xs font-extrabold text-leaf-700">
-            <Icon icon={Lock} size={14} strokeWidth={2.4} /> Locked
-          </span>
         </div>
         <ol className="flex max-w-[520px] flex-[1_1_300px] gap-1.5" aria-label="Steps">
           {steps.map((s, i) => (
@@ -312,11 +312,11 @@ export function BillingPad({
             ))}
           </div>
           {loading ? (
-            <p className="p-4 text-sm text-grey-600">Loading stall stock…</p>
+            <p className="p-4 text-sm text-grey-600">Loading what is in the car…</p>
           ) : lines.length === 0 ? (
-            <div className="p-3"><Banner tone="info">No stock has been sent to this market yet.</Banner></div>
+            <div className="p-3"><Banner tone="info">Nothing is loaded to sell yet.</Banner></div>
           ) : (
-            <div className="grid flex-1 content-start grid-cols-3 gap-2 overflow-y-auto px-3 pb-3.5 pt-2 @[601px]:grid-cols-[repeat(auto-fill,minmax(140px,1fr))] @[1025px]:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] @[601px]:gap-2.5">
+            <div className="grid flex-1 content-start grid-cols-2 gap-2 overflow-y-auto px-3 pb-3.5 pt-2 @[601px]:grid-cols-[repeat(auto-fill,minmax(140px,1fr))] @[1025px]:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] @[601px]:gap-2.5">
               {tiles.map((t, i) => {
                 const q = bill[key(t)] ?? 0;
                 const left = t.remaining - q;
@@ -328,7 +328,7 @@ export function BillingPad({
                     disabled={left <= 0}
                     data-testid={`tile-${t.batchNumber}`}
                     className={cx(
-                      "bh-press relative flex h-[118px] flex-col justify-between rounded-[18px] p-3 text-left disabled:opacity-60",
+                      "bh-press relative flex min-h-[118px] flex-col justify-between rounded-[18px] p-3 text-left disabled:opacity-60",
                       q ? "border-2 border-leaf-700 bg-leaf-100" : cx("border border-line bg-white", ["bh-leaf", "bh-grain", "bh-tri"][i % 3]),
                     )}
                   >
@@ -338,7 +338,7 @@ export function BillingPad({
                     </span>
                     <span className="flex flex-col">
                       <b className="text-[17px] tabular-nums text-ink">{rupees(t.price, 0)}</b>
-                      <span className="text-xs text-grey-600">{t.size} · {left <= 0 ? "none left" : `${left} at stall`}</span>
+                      <span className="text-xs text-grey-600">{t.size} · {place ? `${Math.max(0, left)} left in ${place}` : left <= 0 ? "none left" : `${left} at stall`}</span>
                     </span>
                     {q > 0 && (
                       <span className="absolute -right-1.5 -top-1.5 grid h-7 min-w-7 animate-[var(--animate-pop)] place-items-center rounded-full border-2 border-white bg-leaf-700 px-1.5 text-sm font-extrabold text-white">{q}</span>

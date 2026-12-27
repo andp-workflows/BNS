@@ -10,7 +10,7 @@ import {
   getErrorMessage,
   getPhoneConflict,
 } from "./customer-utils";
-import { StackTable } from "@bhini/ui";
+import { Checkbox, StackTable } from "@bhini/ui";
 
 type CustomerRow = {
   id: string;
@@ -35,6 +35,7 @@ type CustomerForm = {
   email: string;
   address: string;
   notes: string;
+  paysAfterDelivery: boolean;
 };
 
 const emptyForm: CustomerForm = {
@@ -43,6 +44,7 @@ const emptyForm: CustomerForm = {
   email: "",
   address: "",
   notes: "",
+  paysAfterDelivery: false,
 };
 
 const PAGE_SIZE = 25;
@@ -86,7 +88,7 @@ export default function CustomersPage() {
         if (!cancelled) setList(response.data?.data ?? null);
       } catch (err) {
         if (!cancelled) {
-          setError(getErrorMessage(err, "Unable to load customers."));
+          setError(getErrorMessage(err, "Could not load customers. Refresh the page and try again."));
         }
       } finally {
         if (!cancelled) setLoading(false);
@@ -106,7 +108,7 @@ export default function CustomersPage() {
 
     try {
       const body = Object.fromEntries(
-        Object.entries(form).filter(([, value]) => value.trim() !== ""),
+        Object.entries(form).filter(([, value]) => (typeof value === "string" ? value.trim() : value)),
       );
       await api.post("/customers", {
         ...body,
@@ -257,6 +259,10 @@ export default function CustomersPage() {
               />
             </div>
 
+            <Checkbox className="md:col-span-2" checked={form.paysAfterDelivery}
+              onChange={(e) => setForm({ ...form, paysAfterDelivery: e.target.checked })}
+              label="Pays after delivery (their invoices say so, and Dues lists them separately)" />
+
             {conflict && (
               <div
                 role="alert"
@@ -370,7 +376,7 @@ export default function CustomersPage() {
                       )}
                     </td>
                     <td className="px-4 py-3 text-grey-700">{customer.phone ?? "—"}</td>
-                    <td className="px-4 py-3 text-grey-700">
+                    <td className="whitespace-nowrap px-4 py-3 text-grey-700">
                       {formatDate(customer.lastActivity)}
                     </td>
                     <td

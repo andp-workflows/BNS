@@ -228,7 +228,9 @@ export class SalesService {
 
   async clearPayment(id: string, dto: ClearSalePaymentDto, actorId?: string) {
     if (dto.mode === PaymentMode.PENDING) {
-      throw new BadRequestException('Payment mode must be CASH, UPI, or HDFC.');
+      throw new BadRequestException(
+        'Choose how it was paid: Cash, UPI, Card or Bank transfer.',
+      );
     }
 
     try {

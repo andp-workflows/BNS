@@ -1,10 +1,11 @@
 "use client";
 
+import { word } from "@/lib/words";
 import { FormEvent, useEffect, useState } from "react";
 
 import api from "@/lib/api";
 import CsvExport from "@/components/csv-export";
-import { StackTable } from "@bhini/ui";
+import { StackTable, dmyTime } from "@bhini/ui";
 
 type DispatchStatus = "PENDING" | "READY" | "DISPATCHED" | "DELIVERED";
 
@@ -78,13 +79,7 @@ function getErrorMessage(error: unknown) {
   return "Something went wrong.";
 }
 
-function formatDate(value?: string | null) {
-  if (!value) {
-    return "-";
-  }
-
-  return new Date(value).toLocaleString();
-}
+const formatDate = (value?: string | null) => dmyTime(value);
 
 function getCustomerName(order?: Order) {
   return order?.customer?.customerName || "Walk-in / No customer";
@@ -264,7 +259,7 @@ export default function DispatchPage() {
   ).length;
 
   return (
-    <main className="min-h-screen bg-paper px-6 py-8">
+    <div className="space-y-0">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
@@ -381,7 +376,7 @@ export default function DispatchPage() {
                   {availableOrders.map((order) => (
                     <option key={order.id} value={order.id}>
                       {order.id.slice(0, 8)} — {getCustomerName(order)} —{" "}
-                      {order.status}
+                      {word(order.status)}
                     </option>
                   ))}
                 </select>
@@ -475,16 +470,16 @@ export default function DispatchPage() {
                       </td>
 
                       <td className="px-6 py-4 text-ink">
-                        {dispatch.order?.orderType || "-"}
+                        {word(dispatch.order?.orderType) || "—"}
                       </td>
 
                       <td className="px-6 py-4">
                         <span className="rounded-full bg-paper px-3 py-1 text-xs font-medium text-ink">
-                          {dispatch.status}
+                          {dispatch.status === "PENDING" ? "Not packed yet" : word(dispatch.status)}
                         </span>
                       </td>
 
-                      <td className="px-6 py-4 text-ink">
+                      <td className="whitespace-nowrap px-6 py-4 text-ink">
                         {formatDate(dispatch.dispatchDate)}
                       </td>
 
@@ -561,7 +556,7 @@ export default function DispatchPage() {
                 <div className="rounded-lg bg-paper p-4">
                   <p className="text-xs uppercase text-grey-600">Order Type</p>
                   <p className="mt-1 text-sm font-medium text-ink">
-                    {selectedDispatch.order?.orderType || "-"}
+                    {word(selectedDispatch.order?.orderType || "-")}
                   </p>
                 </div>
 
@@ -634,10 +629,10 @@ export default function DispatchPage() {
                     }
                     className="flex-1 rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-grey-600"
                   >
-                    <option value="PENDING">PENDING</option>
-                    <option value="READY">READY</option>
-                    <option value="DISPATCHED">DISPATCHED</option>
-                    <option value="DELIVERED">DELIVERED</option>
+                    <option value="PENDING">Not packed yet</option>
+                    <option value="READY">Ready</option>
+                    <option value="DISPATCHED">Dispatched</option>
+                    <option value="DELIVERED">Delivered</option>
                   </select>
 
                   <button
@@ -671,6 +666,6 @@ export default function DispatchPage() {
           </div>
         )}
       </div>
-    </main>
+    </div>
   );
 }

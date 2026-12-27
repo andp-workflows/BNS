@@ -10,6 +10,8 @@ import {
   formatQty,
   formulationKey,
   getErrorMessage,
+  sizeLabel,
+  suggestBatchCode,
   unitLabel,
 } from "./batch-utils";
 import { BulkProgress } from "./bulk-progress";
@@ -55,7 +57,6 @@ const inputClass =
 const labelClass = "mb-1.5 block text-sm font-medium text-ink";
 
 const emptyBulk = {
-  code: "",
   formulationName: "",
   unit: "G" as PackUnit,
   manufacturedQuantity: "",
@@ -73,7 +74,6 @@ const emptyLot = {
 
 export default function BatchesPage() {
   const [tab, setTab] = useState<Tab>("manufacturing");
-  const [bulks, setBulks] = useState<BulkRow[]>([]);
   const [batches, setBatches] = useState<Batch[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [meId, setMeId] = useState("");
@@ -84,6 +84,9 @@ export default function BatchesPage() {
   const [bulkForm, setBulkForm] = useState(emptyBulk);
   const [showLotForm, setShowLotForm] = useState(false);
   const [lotForm, setLotForm] = useState(emptyLot);
+  /** null = the suggested code is used until she types her own. */
+  const [ownCode, setOwnCode] = useState<string | null>(null);
+  const [allBulks, setAllBulks] = useState<BulkRow[]>([]);
   const [saving, setSaving] = useState(false);
   const [filter, setFilter] = useState<"open" | "all">("all");
   const [productionLot, setProductionLot] = useState<Batch | null>(null);
@@ -92,21 +95,21 @@ export default function BatchesPage() {
   const load = useCallback(async () => {
     try {
       const [b, l, p, me] = await Promise.all([
-        api.get("/bulk-batches", { params: { status: filter } }),
+        api.get("/bulk-batches", { params: { status: "all" } }),
         api.get("/batches"),
         api.get("/products"),
         api.get("/users/me"),
       ]);
-      setBulks(b.data?.data ?? []);
+      setAllBulks(b.data?.data ?? []);
       setBatches(l.data?.data ?? []);
       setProducts(p.data?.data ?? []);
       setMeId(me.data?.data?.id ?? "");
     } catch (err) {
-      setError(getErrorMessage(err, "Unable to load batches."));
+      setError(getErrorMessage(err, "Could not load batches. Refresh the page and try again."));
     } finally {
       setLoading(false);
     }
-  }, [filter]);
+  }, []);
 
   useEffect(() => {
     async function run() {
@@ -122,7 +125,7 @@ export default function BatchesPage() {
     setSaving(true);
     try {
       await api.post("/bulk-batches", {
-        code: bulkForm.code,
+        code,
         formulationName: bulkForm.formulationName,
         unit: bulkForm.unit,
         manufacturedQuantity: Number(bulkForm.manufacturedQuantity),
@@ -130,8 +133,9 @@ export default function BatchesPage() {
         expiryDate: bulkForm.expiryDate,
         ...(bulkForm.notes.trim() ? { notes: bulkForm.notes.trim() } : {}),
       });
-      setSuccess(`Bulk batch ${bulkForm.code.trim().toUpperCase()} recorded.`);
+      setSuccess(`Bulk batch ${code.trim().toUpperCase()} recorded.`);
       setBulkForm(emptyBulk);
+      setOwnCode(null);
       setShowBulkForm(false);
       await load();
     } catch (err) {
@@ -154,20 +158,29 @@ export default function BatchesPage() {
         plannedQuantity: Number(lotForm.plannedQuantity),
         batchOwnerId: meId,
       });
-      setSuccess("Stock lot created.");
+      setSuccess("Stock batch created.");
       setLotForm(emptyLot);
       setShowLotForm(false);
       await load();
     } catch (err) {
-      setError(getErrorMessage(err, "Could not create the stock lot."));
+      setError(getErrorMessage(err, "Could not create the stock batch."));
     } finally {
       setSaving(false);
     }
   }
 
+  const bulks = allBulks.filter((b) => filter === "all" || b.summary.unpacked > 0);
   // TASK-26: a bulk batch can only be packed into products with the same name and unit. Say so while typing.
   const families = packFamilies(products.filter((p) => p.isActive));
   const typed = formulationKey(bulkForm.formulationName);
+  const code =
+    ownCode ??
+    suggestBatchCode(
+      bulkForm.formulationName,
+      products.find((p) => formulationKey(p.productName) === typed)?.sku,
+      allBulks,
+      bulkForm.manufacturedAt,
+    );
   const named = families.filter((f) => formulationKey(f.name) === typed);
   const packsInto = named.find((f) => f.unit === bulkForm.unit);
 
@@ -181,7 +194,7 @@ export default function BatchesPage() {
           Batches
         </h1>
         <p className="mt-2 text-sm text-grey-600">
-          Manufacture bulk lots, pack them into sizes, and track sellable stock lots.
+          Make a bulk batch, pack it into packets, and see the stock of every batch.
         </p>
       </div>
 
@@ -189,7 +202,7 @@ export default function BatchesPage() {
         {(
           [
             ["manufacturing", "Manufacturing"],
-            ["lots", "Stock lots"],
+            ["lots", "Stock batches"],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -257,12 +270,15 @@ export default function BatchesPage() {
               <form onSubmit={createBulk} className="mt-5 grid gap-4 md:grid-cols-3">
                 <div>
                   <label htmlFor="bulk-code" className={labelClass}>Batch code</label>
-                  <input id="bulk-code" required value={bulkForm.code}
-                    onChange={(e) => setBulkForm({ ...bulkForm, code: e.target.value })}
-                    className={`${inputClass} uppercase`} placeholder="HO2-26" />
+                  <input id="bulk-code" required value={code} aria-describedby="bulk-code-help"
+                    onChange={(e) => setOwnCode(e.target.value)}
+                    className={`${inputClass} uppercase`} placeholder="AN2-26" />
+                  <p id="bulk-code-help" className="mt-1.5 text-xs text-grey-700">
+                    Batch code, e.g. AN2-26 (short name + batch number - year). You can change it.
+                  </p>
                 </div>
                 <div>
-                  <label htmlFor="bulk-formulation" className={labelClass}>Formulation (product name)</label>
+                  <label htmlFor="bulk-formulation" className={labelClass}>Product name</label>
                   <input id="bulk-formulation" required list="bulk-products" autoComplete="off"
                     aria-describedby="bulk-formulation-help" value={bulkForm.formulationName}
                     onChange={(e) => {
@@ -341,7 +357,7 @@ export default function BatchesPage() {
               <thead className="border-b border-line bg-paper text-grey-700">
                 <tr>
                   <th className="px-4 py-3">Code</th>
-                  <th className="px-4 py-3">Formulation</th>
+                  <th className="px-4 py-3">Product</th>
                   <th className="px-4 py-3">Manufactured</th>
                   <th className="px-4 py-3">Packed</th>
                   <th className="px-4 py-3">Wasted</th>
@@ -349,14 +365,15 @@ export default function BatchesPage() {
                   <th className="w-48 px-4 py-3">Progress</th>
                   <th className="px-4 py-3">Expiry</th>
                   <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3">Next step</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-line">
                 {loading && (
-                  <tr><td colSpan={9} className="px-4 py-6 text-center text-grey-600">Loading…</td></tr>
+                  <tr><td colSpan={10} className="px-4 py-6 text-center text-grey-600">Loading…</td></tr>
                 )}
                 {!loading && bulks.length === 0 && (
-                  <tr><td colSpan={9} className="px-4 py-6 text-center text-grey-600">No bulk batches yet.</td></tr>
+                  <tr><td colSpan={10} className="px-4 py-6 text-center text-grey-600">No bulk batches yet.</td></tr>
                 )}
                 {bulks.map((b) => (
                   <tr key={b.id} className="hover:bg-paper">
@@ -371,13 +388,21 @@ export default function BatchesPage() {
                     <td className="px-4 py-3">{formatQty(b.summary.wasted, b.unit)}</td>
                     <td className="px-4 py-3 font-semibold">{formatQty(b.summary.unpacked, b.unit)}</td>
                     <td className="px-4 py-3"><BulkProgress s={b.summary} /></td>
-                    <td className="px-4 py-3">{formatDate(b.expiryDate)}</td>
+                    <td className="whitespace-nowrap px-4 py-3">{formatDate(b.expiryDate)}</td>
                     <td className="px-4 py-3">
                       {b.summary.unpacked > 0 ? (
                         <StatusPill tone="warning" size="sm">Open</StatusPill>
                       ) : (
                         <StatusPill tone="success" size="sm">Fully packed</StatusPill>
                       )}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3">
+                      <Link
+                        href={b.summary.unpacked > 0 ? `/batches/bulk/${b.id}#pack` : `/stock?q=${encodeURIComponent(b.code)}`}
+                        className="inline-flex min-h-[44px] items-center rounded-lg border border-line bg-white px-3 text-sm font-semibold text-ink hover:bg-paper"
+                      >
+                        {b.summary.unpacked > 0 ? "Pack into packets" : "View in Stock"}
+                      </Link>
                     </td>
                   </tr>
                 ))}
@@ -396,12 +421,12 @@ export default function BatchesPage() {
         <>
           <div className="flex justify-between gap-3">
             <p className="text-sm text-grey-600">
-              Sellable stock lots. Lots packed from a bulk batch link back to it. Use a direct
-              lot only for bought-in goods.
+              Batches you can sell from. Those packed from a bulk batch link back to it. Use a new
+              stock batch only for bought-in goods.
             </p>
             <button type="button" onClick={() => setShowLotForm((v) => !v)}
               className="shrink-0 rounded-lg border border-line bg-white px-4 py-2 text-sm font-medium text-ink hover:bg-paper">
-              {showLotForm ? "Close form" : "New direct stock lot"}
+              {showLotForm ? "Close form" : "New stock batch"}
             </button>
           </div>
 
@@ -425,7 +450,7 @@ export default function BatchesPage() {
                 <div className="md:col-span-4">
                   <button type="submit" disabled={saving || !meId}
                     className="rounded-lg bg-sand-500 px-4 py-2 text-sm font-medium text-ink disabled:opacity-50">
-                    Create stock lot
+                    Create stock batch
                   </button>
                 </div>
               </form>
@@ -446,14 +471,14 @@ export default function BatchesPage() {
               </thead>
               <tbody className="divide-y divide-line">
                 {batches.length === 0 && (
-                  <tr><td colSpan={6} className="px-4 py-6 text-center text-grey-600">No stock lots yet.</td></tr>
+                  <tr><td colSpan={6} className="px-4 py-6 text-center text-grey-600">No stock batches yet.</td></tr>
                 )}
                 {batches.map((b) => {
                   const p = productById.get(b.productId);
                   return (
                     <tr key={b.id}>
                       <td className="px-4 py-3 font-medium text-ink">{b.batchNumber}</td>
-                      <td className="px-4 py-3">{p ? `${p.productName} ${p.variantOrSize}` : "—"}</td>
+                      <td className="px-4 py-3">{p ? `${p.productName} ${sizeLabel(p)}` : "—"}</td>
                       <td className="px-4 py-3">
                         {b.bulkBatch ? (
                           <Link href={`/batches/bulk/${b.bulkBatch.id}`} className="text-ink underline">
@@ -463,7 +488,7 @@ export default function BatchesPage() {
                           <span className="text-grey-600">Direct</span>
                         )}
                       </td>
-                      <td className="px-4 py-3">{formatDate(b.expiryDate)}</td>
+                      <td className="whitespace-nowrap px-4 py-3">{formatDate(b.expiryDate)}</td>
                       <td className="px-4 py-3 text-right font-semibold">{Number(b.currentQuantity)}</td>
                       <td className="px-4 py-3">
                         <button

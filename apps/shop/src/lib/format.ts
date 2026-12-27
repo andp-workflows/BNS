@@ -1,4 +1,5 @@
-const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** "2027-08-31…" → "31-08-2027": every date people read is dd-mm-yyyy (TASK-29). */
+export const dmy = (iso: string) => iso.slice(0, 10).split("-").reverse().join("-");
 
 /** ₹ with Indian grouping; paise only when there are any. */
 export function inr(n: number) {
@@ -11,7 +12,7 @@ export function bestBeforeText(iso: string | null): string {
   if (!iso) return "";
   const year = Number(iso.slice(0, 4));
   if (year >= 2090) return "No expiry";
-  return `Best before ${MON[Number(iso.slice(5, 7)) - 1]} ${year}`;
+  return `Best before ${dmy(iso)}`;
 }
 
 /** Calendar date (YYYY-MM-DD) of an OPS timestamp. Expiries are stored as UTC midnight. */
@@ -23,8 +24,7 @@ export function todayIst(now = Date.now()) {
 }
 
 export function placedText(iso: string) {
-  const d = new Date(new Date(iso).getTime() + 5.5 * 3600_000);
-  return `${d.getUTCDate()} ${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  return dmy(new Date(new Date(iso).getTime() + 5.5 * 3600_000).toISOString());
 }
 
 export const items = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;

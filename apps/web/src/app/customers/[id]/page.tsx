@@ -1,5 +1,6 @@
 "use client";
 
+import { word } from "@/lib/words";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { FormEvent, useCallback, useEffect, useState } from "react";
@@ -12,7 +13,8 @@ import {
   getErrorMessage,
   getPhoneConflict,
 } from "../customer-utils";
-import { StackTable } from "@bhini/ui";
+import { MODE_LABEL, orderMoney } from "@/lib/money";
+import { Checkbox, StackTable } from "@bhini/ui";
 
 type Product = { id: string; productName: string; variantOrSize: string };
 
@@ -23,6 +25,7 @@ type Customer = {
   email: string | null;
   address: string | null;
   notes: string | null;
+  paysAfterDelivery?: boolean;
   isActive: boolean;
   mergedIntoId: string | null;
 };
@@ -136,6 +139,7 @@ export default function CustomerProfilePage() {
     email: "",
     address: "",
     notes: "",
+    paysAfterDelivery: false,
   });
   const [editConflict, setEditConflict] = useState<ExistingCustomerRef[] | null>(
     null,
@@ -156,7 +160,7 @@ export default function CustomerProfilePage() {
       setDuplicates(dupRes.data?.data ?? []);
       setIsOwner(meRes.data?.data?.role === "ADMIN");
     } catch (err) {
-      setError(getErrorMessage(err, "Unable to load the customer."));
+      setError(getErrorMessage(err, "Could not load the customer. Refresh the page and try again."));
     } finally {
       setLoading(false);
     }
@@ -178,6 +182,7 @@ export default function CustomerProfilePage() {
       email: c.email ?? "",
       address: c.address ?? "",
       notes: c.notes ?? "",
+      paysAfterDelivery: c.paysAfterDelivery ?? false,
     });
     setEditConflict(null);
     setEditing(true);
@@ -193,6 +198,7 @@ export default function CustomerProfilePage() {
         ...(form.email ? { email: form.email } : {}),
         address: form.address,
         notes: form.notes,
+        paysAfterDelivery: form.paysAfterDelivery,
         ...(confirmDifferentPerson ? { confirmDifferentPerson: true } : {}),
       });
       setEditing(false);
@@ -407,6 +413,9 @@ export default function CustomerProfilePage() {
               rows={2}
               placeholder="Notes"
             />
+            <Checkbox className="md:col-span-2" checked={form.paysAfterDelivery}
+              onChange={(e) => setForm({ ...form, paysAfterDelivery: e.target.checked })}
+              label="Pays after delivery" />
             {editConflict && (
               <div className="rounded-lg border border-sand-200 bg-sand-100 p-3 text-sm text-sand-700 md:col-span-2">
                 A customer with this phone exists:{" "}
@@ -534,8 +543,8 @@ export default function CustomerProfilePage() {
                 {profile.liveOrders.length === 0 && <EmptyRow cols={5} />}
                 {profile.liveOrders.map((o) => (
                   <tr key={o.id}>
-                    <td className="px-4 py-3">{formatDate(o.createdAt)}</td>
-                    <td className="px-4 py-3">{o.status}</td>
+                    <td className="whitespace-nowrap px-4 py-3">{formatDate(o.createdAt)}</td>
+                    <td className="px-4 py-3">{word(o.status)}</td>
                     <td className="px-4 py-3">
                       {o.items.map((i) => (
                         <div key={i.id}>
@@ -544,12 +553,10 @@ export default function CustomerProfilePage() {
                       ))}
                     </td>
                     <td className="px-4 py-3">
-                      {o.payment ? `${o.payment.mode} ${formatInr(o.payment.amount)}` : "—"}
+                      {o.payment ? `${MODE_LABEL[o.payment.mode] ?? o.payment.mode} ${formatInr(o.payment.amount)}` : "—"}
                     </td>
                     <td className="px-4 py-3 text-right font-medium">
-                      {formatInr(
-                        o.items.reduce((s, i) => s + Number(i.quantity) * Number(i.unitPrice), 0),
-                      )}
+                      {formatInr(orderMoney(o).total)}
                     </td>
                   </tr>
                 ))}
@@ -572,8 +579,8 @@ export default function CustomerProfilePage() {
                 {profile.marketPurchases.length === 0 && <EmptyRow cols={5} />}
                 {profile.marketPurchases.map((o) => (
                   <tr key={o.id}>
-                    <td className="px-4 py-3">{formatDate(o.marketDay?.marketDate ?? o.createdAt)}</td>
-                    <td className="px-4 py-3">{o.orderType}</td>
+                    <td className="whitespace-nowrap px-4 py-3">{formatDate(o.marketDay?.marketDate ?? o.createdAt)}</td>
+                    <td className="px-4 py-3">{word(o.orderType)}</td>
                     <td className="px-4 py-3">
                       {o.customerName ?? "—"} {o.customerPhone ? `· ${o.customerPhone}` : ""}
                     </td>
@@ -586,7 +593,7 @@ export default function CustomerProfilePage() {
                             </div>
                           ))}
                     </td>
-                    <td className="px-4 py-3">{o.status}</td>
+                    <td className="px-4 py-3">{o.orderType === "WALK_IN" ? "Sold" : word(o.status)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -608,8 +615,8 @@ export default function CustomerProfilePage() {
                 {profile.giftsAndSamples.length === 0 && <EmptyRow cols={5} />}
                 {profile.giftsAndSamples.map((g) => (
                   <tr key={g.id}>
-                    <td className="px-4 py-3">{formatDate(g.createdAt)}</td>
-                    <td className="px-4 py-3">{g.movementType}</td>
+                    <td className="whitespace-nowrap px-4 py-3">{formatDate(g.createdAt)}</td>
+                    <td className="px-4 py-3">{word(g.movementType)}</td>
                     <td className="px-4 py-3">{productLabel(g.product)}</td>
                     <td className="px-4 py-3">{Number(g.quantity)}</td>
                     <td className="px-4 py-3">{g.note ?? "—"}</td>
@@ -674,7 +681,7 @@ export default function CustomerProfilePage() {
                       .map((h) => (
                         <tr key={h.id} className="align-top">
                           <td className="px-4 py-3 text-xs text-grey-600">{h.paymentStatus}</td>
-                          <td className="px-4 py-3">{formatDate(h.marketDate)}</td>
+                          <td className="whitespace-nowrap px-4 py-3">{formatDate(h.marketDate)}</td>
                           <td className="px-4 py-3 font-mono">{h.receiptNo ?? "—"}</td>
                           <td className="px-4 py-3">{h.channel ?? "—"}</td>
                           <td className="px-4 py-3 text-right font-medium">{formatInr(h.totalAmount)}</td>
@@ -720,7 +727,7 @@ export default function CustomerProfilePage() {
                           <div className="text-xs text-grey-600">{h.pickUpPoint}</div>
                         )}
                       </td>
-                      <td className="px-4 py-3">{formatDate(h.marketDate)}</td>
+                      <td className="whitespace-nowrap px-4 py-3">{formatDate(h.marketDate)}</td>
                       <td className="px-4 py-3">
                         {h.lines.length === 0
                           ? "—"

@@ -6,8 +6,11 @@ import { accordionFallback, categoryContent } from "../../../../content/shop.con
 import { Header, Page } from "@/components/chrome";
 import { ProductView } from "@/components/product-view";
 import { Restocking } from "@/components/restocking";
+import { RatingLine, ReviewCard } from "@/components/site";
+import { c } from "@/lib/c";
 import { defaultVariant, related } from "@/lib/catalogue";
 import { getCatalogue } from "@/lib/server/app";
+import { getReviews } from "@/lib/server/site";
 import { OpsError, OpsUnreachable } from "@/lib/server/ops";
 import type { ShopItem } from "@/lib/types";
 
@@ -33,7 +36,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: item.name,
     description: item.description?.slice(0, 150) ?? `${item.name} (${item.variants.map((v) => v.size).join(", ")}) from ₹${Math.min(...prices)}. Handmade in small batches in Pune, best-before date shown.`,
     alternates: { canonical: `/p/${item.slug}` },
+    ...(item.photos[0] ? { openGraph: { title: item.name, images: [{ url: item.photos[0].src, alt: item.photos[0].alt }] } } : {}),
   };
+}
+
+/** TASK-23: visible reviews of every size of this product (newest first, six shown), and their average. */
+async function productReviews(item: ShopItem) {
+  const pages = (await Promise.all(item.variants.map((v) => getReviews(1, v.id)))).filter((p) => p !== null);
+  const count = pages.reduce((n, p) => n + p.count, 0);
+  if (!count) return null;
+  const average = Math.round((pages.reduce((n, p) => n + (p.average ?? 0) * p.count, 0) / count) * 10) / 10;
+  const items = pages.flatMap((p) => p.items).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+  return (
+    <section style={{ paddingBottom: 40 }} aria-labelledby="pdp-reviews" id="reviews" data-testid="pdp-reviews">
+      <h2 id="pdp-reviews" className="bx-display" style={{ margin: "0 0 8px", fontSize: 26, fontWeight: 800, letterSpacing: "-0.02em" }}>Reviews</h2>
+      <p style={{ margin: "0 0 14px", color: c.ink }}><RatingLine average={average} count={count} /></p>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: 12 }}>
+        {items.map((r) => <ReviewCard key={r.id} r={r} showProduct={item.variants.length > 1} />)}
+      </div>
+    </section>
+  );
 }
 
 export default async function ProductPage({ params, searchParams }: Props) {
@@ -51,6 +73,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
     "@type": "Product",
     name: item.name,
     category: item.catLabel,
+    ...(item.photos.length ? { image: item.photos.map((x) => `${base}${x.src}`) } : {}),
     ...(item.description ? { description: item.description } : {}),
     brand: { "@type": "Brand", name: "Bhini Naturals" },
     offers: item.variants.map((v) => ({
@@ -66,8 +89,9 @@ export default async function ProductPage({ params, searchParams }: Props) {
         key={item.slug}
         item={item}
         startSku={start.sku}
-        related={related(list, item)}
-        content={{ about: item.description ?? extra?.about ?? accordionFallback.about, ingredients: accordionFallback.ingredients, howTo: extra?.howTo ?? accordionFallback.howTo, shipping: accordionFallback.shipping }}
+        related={related(list, item, 10)}
+        reviews={await productReviews(item)}
+        content={{ about: item.description ?? extra?.about ?? accordionFallback.about, ingredients: item.ingredients ?? accordionFallback.ingredients, howTo: item.howToUse ?? extra?.howTo ?? accordionFallback.howTo, shipping: accordionFallback.shipping }}
       />
     </Page>
   );

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import { Ellipsis, Globe, LogOut, PanelLeftClose, PanelLeftOpen } from "lucide-react";
-import { AppShell as Shell, BhiniMark, Icon, Logo, Sheet, cx } from "@bhini/ui";
+import { AppShell as Shell, Banner, BhiniMark, Button, Icon, Logo, Sheet, cx } from "@bhini/ui";
 
 import api from "@/lib/api";
 import { clearAuth, getRefreshToken } from "@/lib/auth";
@@ -21,6 +21,9 @@ interface CurrentUser {
   role: string;
   isActive: boolean;
 }
+
+/** Pages that would say "Owner only" when they don't know who is signed in. */
+const NEEDS_ROLE = /^\/(reports|activity|users|settings|imports|stock\/import)/;
 
 const PIN_KEY = "bh-ops-rail-pinned";
 
@@ -47,6 +50,13 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<CurrentUser | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const [pinned, setPinned] = useState(readPinned);
+  const [who, setWho] = useState({ path: "", message: "" }); // why we could not ask who is signed in, on which page
+
+  useEffect(() => {
+    const failed = (e: Event) => setWho({ path: window.location.pathname, message: (e as CustomEvent<string>).detail });
+    window.addEventListener("bhini:who", failed);
+    return () => window.removeEventListener("bhini:who", failed);
+  }, []);
 
   // Same role source as before: GET /users/me; anything but ADMIN (or a failed call) is Staff.
   useEffect(() => {
@@ -157,7 +167,15 @@ export default function AppShell({ children }: { children: ReactNode }) {
         </ul>
       }
     >
-      <div className="mx-auto w-full max-w-[1280px] px-4 py-5 @tablet:px-6 @tablet:py-7 @desktop:px-8">{children}</div>
+      {/* TASK-27: Staff read these screens on a phone, so nothing in them is under 16 px. */}
+      <div className={cx("mx-auto w-full max-w-[1280px] px-4 py-5 @tablet:px-6 @tablet:py-7 @desktop:px-8", user && !isOwner && "bh-read")}>
+        {who.path === pathname && (
+          <div className="mb-4">
+            <Banner tone="error" title="This page could not be loaded completely" action={<Button variant="quiet" onClick={() => window.location.reload()}>Try again</Button>}>{who.message}</Banner>
+          </div>
+        )}
+        {who.path === pathname && NEEDS_ROLE.test(pathname) ? null : children}
+      </div>
 
       <Sheet
         open={moreOpen}

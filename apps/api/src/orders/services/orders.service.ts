@@ -63,13 +63,14 @@ export class OrdersService {
         ? []
         : short(await this.orderRepository.availability(productIds));
 
-    // Every new order must start in PENDING.
-    // The client must not create an already confirmed/dispatched order.
+    // A new order starts as PENDING (a draft), or CONFIRMED with "Save and confirm" (TASK-27).
+    // The client must not create an already dispatched order.
     const order = await this.orderRepository.createOrder({
       customerId: dto.customerId,
       orderType: dto.orderType,
       notes: dto.notes,
-      status: OrderStatus.PENDING,
+      status: dto.confirm ? OrderStatus.CONFIRMED : OrderStatus.PENDING,
+      shippingCharge: dto.shippingCharge,
       actorId,
       items: dto.items.map((i) => ({
         productId: i.productId,
@@ -96,6 +97,21 @@ export class OrdersService {
     });
     return { ...withDerivedStatuses(order), warnings };
   }
+
+  /** TASK-27: one shipping charge per order; an existing invoice needs a yes. */
+  async setShipping(
+    id: string,
+    amount: number,
+    updateInvoice?: boolean,
+    actorId?: string,
+  ) {
+    await this.orderRepository.setShipping(id, amount, {
+      actorId,
+      updateInvoice,
+    });
+    return this.getOrderById(id);
+  }
+
   /**
    * O4. Without page/pageSize the full filtered list is returned (other modules —
    * dispatch, packaging, invoices, payments, dashboard — read every order).

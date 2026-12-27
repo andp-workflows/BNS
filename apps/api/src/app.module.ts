@@ -25,6 +25,7 @@ import { ReportsModule } from './reports/reports.module';
 import { AuditModule } from './audit/audit.module';
 import { RawMaterialsModule } from './raw-materials/raw-materials.module';
 import { SettingsModule } from './settings/settings.module';
+import { WebsiteModule } from './website/website.module';
 import { GlobalJwtAuthGuard } from './auth/guards/global-jwt-auth.guard';
 import { RolesGuard } from './auth/guards/roles.guard';
 
@@ -62,6 +63,7 @@ import { RolesGuard } from './auth/guards/roles.guard';
     RawMaterialsModule,
     ReportsModule,
     SettingsModule,
+    WebsiteModule,
     ExcelModule,
   ],
   controllers: [],

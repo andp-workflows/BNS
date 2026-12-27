@@ -6,7 +6,7 @@ import { ChangeEvent, Suspense, useEffect, useState } from "react";
 
 import api from "@/lib/api";
 import { saveBlob } from "@/lib/download";
-import { StackTable } from "@bhini/ui";
+import { StackTable, dmy } from "@bhini/ui";
 
 /**
  * TASK-21 WP-D: Excel imports, three steps each: 1 Download template → 2 Fill it in → 3 Upload.
@@ -25,6 +25,7 @@ interface Result {
   dryRun: boolean;
   fileName: string;
   fatal: string | null;
+  notes?: string[];
   summary: { rows: number; new: number; updated: number; unchanged: number; errors: number; imported: number };
   lines: Line[];
   errors: { row: number; column: string; message: string }[];
@@ -70,7 +71,7 @@ const KINDS: { kind: Kind; title: string; ownerOnly: boolean; what: string; fill
     kind: "pre-orders",
     title: "Pre-orders",
     ownerOnly: false,
-    what: "Pre-orders for one market day that is still DRAFT. Rows with the same customer become one pre-order.",
+    what: "Pre-orders for one market day that is still being planned. Rows with the same customer become one pre-order.",
     fill: [
       "One row per product a customer ordered: name, phone, SKU (pick from the list) and quantity.",
       "A customer who already has a pre-order on that day is skipped.",
@@ -256,11 +257,11 @@ function Wizard() {
         <Step n={3} title="Upload">
           {kind === "pre-orders" && (
             <label className="block">
-              <span className="text-xs font-medium text-grey-700">Market day (DRAFT)</span>
+              <span className="text-xs font-medium text-grey-700">Market day (in planning)</span>
               <select value={dayId} onChange={(e) => { setDayId(e.target.value); setResult(null); }} className="mt-1 block min-h-[44px] w-full rounded-lg border border-line bg-white px-2 text-sm">
-                {days.length === 0 && <option value="">No DRAFT market day</option>}
+                {days.length === 0 && <option value="">No market day in planning</option>}
                 {days.map((d) => (
-                  <option key={d.id} value={d.id}>{d.marketDate.slice(0, 10)} · {d.venue}</option>
+                  <option key={d.id} value={d.id}>{dmy(d.marketDate)} · {d.venue}</option>
                 ))}
               </select>
             </label>
@@ -300,6 +301,9 @@ function Wizard() {
                   </div>
                 ))}
               </dl>
+              {(result.notes ?? []).map((n) => (
+                <p key={n} role="status" data-testid="import-note" className="rounded-lg bg-sand-100 p-3 text-sm text-ink">{n}</p>
+              ))}
               {result.dryRun ? (
                 <div className="flex flex-wrap items-center gap-3">
                   <button

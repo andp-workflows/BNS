@@ -266,7 +266,7 @@ describeDatabase('TASK-09 Invoices / Packaging / Dispatch (e2e)', () => {
     }
   });
 
-  it('E2 allowed on CONFIRMED/DISPATCHED/DELIVERED; refused on PENDING/CANCELLED/no payment', async () => {
+  it('E2 allowed on CONFIRMED/DISPATCHED/DELIVERED; refused on PENDING/CANCELLED; TASK-27: no payment needed', async () => {
     const dispatched = await confirmedPaid();
     const d1 = await packReady(dispatched);
     await dispatchTo(d1.dispatchId, 'DISPATCHED');
@@ -298,9 +298,9 @@ describeDatabase('TASK-09 Invoices / Packaging / Dispatch (e2e)', () => {
     ).toBe(400);
     const unpaid = await confirmedPaid(0);
     expect(
-      (await call('E2', 'invoice with no payment', 400, invoice(unpaid)))
+      (await call('E2', 'invoice with no payment', 201, invoice(unpaid)))
         .status,
-    ).toBe(400);
+    ).toBe(201);
   });
 
   it('E3 PDF payment section from the dues rule; business lines only when set', async () => {
@@ -338,10 +338,10 @@ describeDatabase('TASK-09 Invoices / Packaging / Dispatch (e2e)', () => {
     const plain = await capture();
     for (const line of [
       'Total Rs. 1,000.00',
-      'Collected Rs. 400.00',
-      'Due Rs. 600.00',
-      'Status PARTIAL',
-      'Mode CASH',
+      'Paid Rs. 400.00',
+      'Balance due Rs. 600.00',
+      'Payment due',
+      'Paid by Cash',
     ]) {
       expect(plain).toContain(line);
     }
@@ -352,8 +352,8 @@ describeDatabase('TASK-09 Invoices / Packaging / Dispatch (e2e)', () => {
     note(
       'E3',
       'PDF payment lines (no env)',
-      'Total Rs. 1,000.00 / Collected Rs. 400.00 / Due Rs. 600.00 / Status PARTIAL; no business lines',
-      `${plain.filter((l) => /^(Total|Collected|Due|Status|Mode) /.test(l)).join(' / ')}; business lines: none`,
+      'Total Rs. 1,000.00 / Paid Rs. 400.00 / Balance due Rs. 600.00 / Payment due; no business lines',
+      `${plain.filter((l) => /^(Total|Paid|Balance|Payment) /.test(l)).join(' / ')}; business lines: none`,
     );
 
     Object.assign(process.env, {
@@ -425,6 +425,7 @@ describeDatabase('TASK-09 Invoices / Packaging / Dispatch (e2e)', () => {
       'Collected',
       'Due',
       'Status',
+      'Shipping Charge',
     ]);
     expect([lines.length - 1, sum('Total')]).toEqual([list.length, apiTotal]);
     expect(

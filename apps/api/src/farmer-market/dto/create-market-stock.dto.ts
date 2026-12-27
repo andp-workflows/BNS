@@ -1,5 +1,11 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNumber, IsPositive, IsUUID } from 'class-validator';
+import {
+  IsIn,
+  IsNumber,
+  IsOptional,
+  IsPositive,
+  IsUUID,
+} from 'class-validator';
 
 export class CreateMarketStockDto {
   @ApiProperty({
@@ -30,4 +36,17 @@ export class CreateMarketStockDto {
   @IsNumber()
   @IsPositive()
   quantitySent!: number;
+
+  @ApiProperty({
+    required: false,
+    description: 'The car (first car when left out)',
+  })
+  @IsOptional()
+  @IsUUID()
+  routeId?: string;
+
+  @ApiProperty({ required: false, enum: ['ORDER', 'EXTRA'] })
+  @IsOptional()
+  @IsIn(['ORDER', 'EXTRA'])
+  crate?: 'ORDER' | 'EXTRA';
 }

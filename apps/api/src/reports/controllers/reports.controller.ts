@@ -732,6 +732,7 @@ export class ReportsController {
         'Collected',
         'Due',
         'Status',
+        'Shipping Charge',
       ],
       invoices.map((i) => ({
         'Invoice No': i.invoiceNumber,
@@ -742,6 +743,7 @@ export class ReportsController {
         Collected: orderCollected(i.order),
         Due: orderDue(i.order),
         Status: orderPaymentStatus(i.order),
+        'Shipping Charge': i.order.shippingCharge,
       })),
     );
     return new StreamableFile(Buffer.from(csv, 'utf-8'), {
@@ -889,6 +891,19 @@ export class ReportsController {
     return new StreamableFile(Buffer.from(html, 'utf-8'), {
       type: 'text/html',
       disposition: 'inline',
+    });
+  }
+
+  @Get('print/car-packing/:marketDayId')
+  @Roles(UserRole.ADMIN, UserRole.EMPLOYEE)
+  @ApiOperation({
+    summary: 'A4 packing list per car and pickup point (TASK-27)',
+  })
+  async printCarPacking(@Param('marketDayId') marketDayId: string) {
+    const html = await this.reportsPrintService.generateCarPacking(marketDayId);
+    return new StreamableFile(Buffer.from(html, 'utf-8'), {
+      type: 'text/html',
+      disposition: 'inline; filename="packing-list.html"',
     });
   }
 

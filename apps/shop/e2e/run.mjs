@@ -4,6 +4,8 @@ process.env.DEMO_DB ??= 'bhini_t17_e2e';
 process.env.DEMO_API_PORT ??= '4100';
 process.env.DEMO_SHOP_PORT ??= '5101';
 process.env.DEMO_WEB_PORT ??= '5001';
+// TASK-23: the shop keeps website content 60 s; the tests edit it and look straight away.
+process.env.SHOP_CONTENT_TTL_MS ??= '1000';
 const { spawnSync } = await import('node:child_process');
 const { fileURLToPath } = await import('node:url');
 const { DB, dropDb, pnpm, recreateDb, start, stop } = await import('../../../scripts/demo/lib.mjs');

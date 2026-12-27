@@ -1,0 +1,54 @@
+# PRODUCTION on Render: PostgreSQL + the OPS API, on paid plans. PREPARED ONLY (TASK-29): nothing is applied until Parth
+# chooses the hosting (D41). Steps and every setting: docs/GO_LIVE.md. The staging Blueprint stays render.yaml.
+# To use it: Render → New → Blueprint → the repository → Blueprint path "render.production.yaml".
+# Plan names as in https://render.com/docs/blueprint-spec on 27-12-2026; check the current price before applying.
+#
+# BACKUPS: a paid database has point-in-time recovery. The recovery window is 7 days only in a Pro (or higher) workspace;
+# in a Hobby workspace it is 3 days. The rule here is at least 7 days, so use a Pro workspace. The free plan has no backups.
+databases:
+  - name: bhini-production-db
+    plan: 0.5c-1g
+    region: singapore
+    databaseName: bhini_production
+    postgresMajorVersion: "17"
+    # Only Render's own network. For a backup or a data load from the laptop, add its address here for that hour.
+    ipAllowList: []
+
+services:
+  - type: web
+    name: bhini-production-api
+    runtime: node
+    plan: 0.5c-512mb # paid: it never sleeps
+    region: singapore
+    branch: main # the release branch, after Parth has approved it
+    autoDeployTrigger: "off" # a release is deployed by hand, after a backup
+    buildCommand: corepack enable && pnpm install --frozen-lockfile --prod=false && pnpm --filter api exec prisma generate && pnpm --filter api build
+    # Paid plans have a pre-deploy step: if a migration fails, the old version keeps running.
+    preDeployCommand: pnpm --filter api exec prisma migrate deploy
+    startCommand: node apps/api/dist/main.js
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: bhini-production-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY # one proxy in front of the service (D42)
+        value: "1"
+      - key: SWAGGER_ENABLED
+        value: "false"
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_EXPIRES_IN
+        value: 15m
+      - key: JWT_REFRESH_EXPIRES_IN
+        value: 7d
+      - key: CORS_ORIGINS # typed in the dashboard: https://<staff system address>
+        sync: false
+
+# The staff system (apps/web) and the website (apps/shop) are two Vercel projects, as on staging; their settings are in
+# docs/GO_LIVE.md. The website runs with SHOP_PAYMENT_PROVIDER=none until a payment gateway is chosen.
+# Never set the demo switches STAGING or SHOP_DEMO on production.

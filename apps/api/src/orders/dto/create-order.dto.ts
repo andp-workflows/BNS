@@ -2,13 +2,16 @@ import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
 import { OrderStatus, OrderType } from '@prisma/client';
 import { Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsEmpty,
   IsEnum,
   IsInt,
   IsNotEmpty,
+  IsNumber,
   IsOptional,
   IsString,
   IsUUID,
+  Max,
   Min,
   ValidateNested,
 } from 'class-validator';
@@ -70,6 +73,22 @@ export class CreateOrderDto {
   @IsEnum(OrderStatus)
   status?: OrderStatus;
 
+  /** "Save and confirm": most orders arrive on WhatsApp, already agreed. */
+  @ApiProperty({ required: false, example: true })
+  @IsOptional()
+  @IsBoolean()
+  confirm?: boolean;
+
+  @ApiProperty({ required: false, example: 80, description: 'Shipping (₹)' })
+  @IsOptional()
+  @IsNumber(
+    { maxDecimalPlaces: 2 },
+    { message: 'Write the shipping charge in rupees, like 80.' },
+  )
+  @Min(0)
+  @Max(100000)
+  shippingCharge?: number;
+
   @ApiProperty({
     type: () => [CreateOrderItemDto],
     description: 'Products included in the order (price from Product Master)',
@@ -77,4 +96,19 @@ export class CreateOrderDto {
   @ValidateNested({ each: true })
   @Type(() => CreateOrderItemDto)
   items!: CreateOrderItemDto[];
+}
+
+export class ShippingDto {
+  @IsNumber(
+    { maxDecimalPlaces: 2 },
+    { message: 'Write the shipping charge in rupees, like 80.' },
+  )
+  @Min(0)
+  @Max(100000)
+  amount!: number;
+
+  /** Yes to "Update the invoice?" when the order already has one. */
+  @IsOptional()
+  @IsBoolean()
+  updateInvoice?: boolean;
 }

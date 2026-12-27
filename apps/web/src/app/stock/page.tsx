@@ -3,12 +3,16 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import api from "@/lib/api";
+import { formatDate, PackUnit, sizeLabel } from "../batches/batch-utils";
 import { StackTable } from "@bhini/ui";
 
 interface Product {
   id: string;
   productName: string;
   variantOrSize: string | null;
+  sku: string;
+  packWeightValue: string | number | null;
+  packWeightUnit: PackUnit | null;
 }
 
 interface Batch {
@@ -18,6 +22,7 @@ interface Batch {
   expiryDate: string | null;
   plannedQuantity: number | string;
   currentQuantity: number | string;
+  createdAt: string;
   product?: Product;
 }
 
@@ -58,9 +63,16 @@ export default function StockPage() {
   const [lowThreshold, setLowThreshold] = useState(10);
   const [isOwner, setIsOwner] = useState(false);
 
+  // TASK-27 (R12): newest first; soonest expiry stays one tap away. ?q= comes from "View in Stock".
+  const [sort, setSort] = useState<"latest" | "expiry">("latest");
+  const [search, setSearch] = useState("");
+
   // ?expiry=expired|soon (dashboard links) picks the starting filter, after mount.
   useEffect(() => {
-    const v = new URLSearchParams(window.location.search).get("expiry");
+    const params = new URLSearchParams(window.location.search);
+    const v = params.get("expiry");
+    const q = params.get("q");
+    if (q) queueMicrotask(() => setSearch(q));
     if (v === "expired" || v === "soon") queueMicrotask(() => setExpiryFilter(v));
   }, []);
 
@@ -100,11 +112,11 @@ export default function StockPage() {
     void initialize();
   }, []);
 
-  function getProductName(productId: string) {
-    const product = products.find((item) => item.id === productId);
-
-    return product?.productName ?? productId;
-  }
+  const byId = new Map(products.map((p) => [p.id, p]));
+  const nameOf = (b: Batch) => {
+    const p = byId.get(b.productId);
+    return p ? `${p.productName} ${sizeLabel(p)}` : "Unknown product";
+  };
 
   const totalPlanned = batches.reduce(
     (total, batch) => total + Number(batch.plannedQuantity),
@@ -125,13 +137,13 @@ export default function StockPage() {
     (batch) => Number(batch.currentQuantity) <= 0,
   ).length;
 
-  // Sorted by expiry (soonest first, no expiry last); filters are view-only.
   const [now] = useState(() => Date.now());
   const in30 = now + 30 * 24 * 60 * 60 * 1000;
   const expiryTime = (b: Batch) =>
     b.expiryDate ? new Date(b.expiryDate).getTime() : Number.POSITIVE_INFINITY;
   const visible = [...batches]
-    .sort((a, b) => expiryTime(a) - expiryTime(b))
+    .sort((a, b) => (sort === "expiry" ? expiryTime(a) - expiryTime(b) : b.createdAt.localeCompare(a.createdAt)))
+    .filter((b) => `${nameOf(b)} ${b.batchNumber} ${byId.get(b.productId)?.sku ?? ""}`.toLowerCase().includes(search.trim().toLowerCase()))
     .filter((b) => {
       const t = expiryTime(b);
       if (expiryFilter === "expired") return t < now;
@@ -245,7 +257,19 @@ export default function StockPage() {
                 {label}
               </button>
             ))}
-            <span className="self-center text-xs text-grey-600">Sorted by expiry, soonest first</span>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
+            <input type="search" aria-label="Search stock" placeholder="Search product or batch" value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="min-h-[44px] w-full rounded-lg border border-line px-3 sm:w-72" />
+            <label className="flex items-center gap-2">
+              Show first
+              <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}
+                className="min-h-[44px] rounded-lg border border-line bg-white px-3">
+                <option value="latest">Latest</option>
+                <option value="expiry">Expiring soonest</option>
+              </select>
+            </label>
           </div>
         </div>
 
@@ -260,8 +284,11 @@ export default function StockPage() {
             </p>
 
             <p className="mt-1 text-sm text-grey-600">
-              Create a batch first to start tracking stock.
+              Stock appears here when a batch is packed into packets.
             </p>
+            <Link href="/batches" className="mt-4 inline-flex min-h-[44px] items-center rounded-lg bg-sand-500 px-4 text-sm font-semibold text-ink">
+              Open Batches
+            </Link>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -295,13 +322,23 @@ export default function StockPage() {
               </thead>
 
               <tbody>
+                {visible.length === 0 && (
+                  <tr>
+                    <td colSpan={6} className="px-5 py-8 text-center text-sm text-grey-600">
+                      Nothing matches.{" "}
+                      <button type="button" onClick={() => { setSearch(""); setExpiryFilter("all"); }} className="min-h-[44px] font-semibold text-ink underline">
+                        Show all stock
+                      </button>
+                    </td>
+                  </tr>
+                )}
                 {visible.map((batch) => {
                   const currentQuantity = Number(batch.currentQuantity);
 
                   const status =
                     currentQuantity <= 0
                       ? "Out of Stock"
-                      : currentQuantity <= 10
+                      : currentQuantity <= lowThreshold
                         ? "Low Stock"
                         : "In Stock";
 
@@ -312,11 +349,11 @@ export default function StockPage() {
                     >
                       <td className="px-5 py-4">
                         <p className="font-medium text-ink">
-                          {getProductName(batch.productId)}
+                          {nameOf(batch)}
                         </p>
 
                         <p className="mt-1 text-xs text-grey-600">
-                          {batch.productId}
+                          Code {byId.get(batch.productId)?.sku}
                         </p>
                       </td>
 
@@ -324,16 +361,12 @@ export default function StockPage() {
                         {batch.batchNumber}
                       </td>
 
-                      <td className="px-5 py-4 text-sm text-grey-700">
-                        {batch.expiryDate
-                          ? new Date(batch.expiryDate).toLocaleDateString(
-                              "en-IN",
-                            )
-                          : "—"}
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-grey-700">
+                        {formatDate(batch.expiryDate)}
                       </td>
 
                       <td className="px-5 py-4 text-right text-sm text-ink">
-                        {Number(batch.plannedQuantity)}
+                        {Number(batch.plannedQuantity) || "—"}
                       </td>
 
                       <td className="px-5 py-4 text-right text-sm font-bold text-ink">

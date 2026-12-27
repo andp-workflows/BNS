@@ -18,6 +18,8 @@ export type ColumnType = 'text' | 'int' | 'number' | 'date' | 'yesno' | 'enum';
 export interface ColumnSpec {
   key: string;
   header: string;
+  /** Other headers that mean the same column (docs/templates/product-master.xlsx). */
+  aliases?: string[];
   type?: ColumnType;
   required?: boolean;
   /** Allowed values for 'enum' (case-insensitive on upload; stored as written here). */
@@ -271,55 +273,65 @@ export function convert(
   }
 }
 
+/** The cells of an upload (.xlsx or .csv), header row first; or why it can't be read. */
+export async function readTable(
+  buf: Buffer,
+  fileName: string,
+  sheet?: string,
+  limits = uploadLimits(),
+): Promise<{ table: unknown[][]; fatal?: string }> {
+  const no = (fatal: string) => ({ table: [], fatal });
+  if (buf.length > limits.maxBytes)
+    return no(
+      `The file is larger than ${Math.round(limits.maxBytes / 1024 / 1024)} MB. Split it into smaller files.`,
+    );
+  if (isXlsx(buf, fileName)) {
+    const wb = new ExcelJS.Workbook();
+    try {
+      await wb.xlsx.load(buf as unknown as ArrayBuffer);
+    } catch {
+      return no(
+        'This is not a readable .xlsx file. Save it from Excel as .xlsx, or as .csv.',
+      );
+    }
+    const ws =
+      (sheet ? wb.getWorksheet(sheet) : undefined) ??
+      wb.worksheets.find((w) => w.state === 'visible');
+    if (!ws) return no('The file has no sheet to read.');
+    const table: unknown[][] = [];
+    ws.eachRow({ includeEmpty: true }, (row, n) => {
+      const vals = row.values as unknown[];
+      table[n - 1] = vals.slice(1);
+    });
+    for (let i = 0; i < table.length; i++) table[i] ??= [];
+    return { table };
+  }
+  if (/\.csv$/i.test(fileName) || !buf.includes(0))
+    return { table: parseCsv(buf.toString('utf-8')) };
+  return no('Upload an .xlsx or .csv file.');
+}
+
 /** Read an upload (.xlsx or .csv) against a spec. Row numbers are the sheet's own. */
 export async function readUpload(
   buf: Buffer,
   fileName: string,
   spec: SheetSpec,
   limits = uploadLimits(),
-): Promise<{ rows: UploadRow[]; errors: CellError[]; fatal?: string }> {
-  if (buf.length > limits.maxBytes)
-    return {
-      rows: [],
-      errors: [],
-      fatal: `The file is larger than ${Math.round(limits.maxBytes / 1024 / 1024)} MB. Split it into smaller files.`,
-    };
-  let table: unknown[][];
-  if (isXlsx(buf, fileName)) {
-    const wb = new ExcelJS.Workbook();
-    try {
-      await wb.xlsx.load(buf as unknown as ArrayBuffer);
-    } catch {
-      return {
-        rows: [],
-        errors: [],
-        fatal:
-          'This is not a readable .xlsx file. Save it from Excel as .xlsx, or as .csv.',
-      };
-    }
-    const ws =
-      wb.getWorksheet(spec.sheet) ??
-      wb.worksheets.find((w) => w.state === 'visible');
-    if (!ws)
-      return { rows: [], errors: [], fatal: 'The file has no sheet to read.' };
-    table = [];
-    ws.eachRow({ includeEmpty: true }, (row, n) => {
-      const vals = row.values as unknown[];
-      table[n - 1] = vals.slice(1);
-    });
-    for (let i = 0; i < table.length; i++) table[i] ??= [];
-  } else if (/\.csv$/i.test(fileName) || !buf.includes(0)) {
-    table = parseCsv(buf.toString('utf-8'));
-  } else {
-    return { rows: [], errors: [], fatal: 'Upload an .xlsx or .csv file.' };
-  }
+): Promise<{
+  rows: UploadRow[];
+  errors: CellError[];
+  /** Headers of columns this import has no place for. */
+  ignored?: string[];
+  fatal?: string;
+}> {
+  const { table, fatal } = await readTable(buf, fileName, spec.sheet, limits);
+  if (fatal) return { rows: [], errors: [], fatal };
   const header = (table[0] ?? []).map((h) => norm(String(cellValue(h) ?? '')));
   const index = new Map<string, number>();
   const missing: string[] = [];
   for (const c of spec.columns) {
-    const at = header.findIndex(
-      (h) => h === norm(c.header) || h === norm(c.key),
-    );
+    const names = [c.header, c.key, ...(c.aliases ?? [])].map(norm);
+    const at = header.findIndex((h) => names.includes(h));
     if (at >= 0) index.set(c.key, at);
     else if (c.required) missing.push(c.header);
   }
@@ -329,6 +341,10 @@ export async function readUpload(
       errors: [],
       fatal: `Missing column${missing.length > 1 ? 's' : ''}: ${missing.join(', ')}. Download the template and keep its header row.`,
     };
+  const used = new Set(index.values());
+  const ignored = (table[0] ?? [])
+    .map((h) => String(cellValue(h) ?? '').trim())
+    .filter((h, i) => h && !used.has(i));
   const exampleKey = spec.columns.map((c) => norm(String(c.example))).join('|');
   const rows: UploadRow[] = [];
   const errors: CellError[] = [];
@@ -358,7 +374,7 @@ export async function readUpload(
     });
     rows.push({ row: i + 1, values });
   }
-  return { rows, errors };
+  return { rows, errors, ignored };
 }
 
 export const errorText = (e: CellError) =>
@@ -433,5 +449,38 @@ export async function csvToXlsx(
     );
     ws.getColumn(c + 1).width = Math.min(50, Math.max(10, longest + 2));
   });
+  return Buffer.from(await wb.xlsx.writeBuffer());
+}
+
+/** TASK-27: several tables in one .xlsx (the day report), each on its own sheet. */
+export async function sheetsWorkbook(
+  sheets: { name: string; rows: (string | number | null)[][] }[],
+): Promise<Buffer> {
+  const wb = new ExcelJS.Workbook();
+  const used = new Set<string>();
+  for (const { name, rows } of sheets) {
+    const base = name.replace(/[\\/?*[\]:]/g, ' ').slice(0, 28) || 'Sheet';
+    let title = base;
+    for (let i = 2; used.has(title.toLowerCase()); i++) title = `${base} ${i}`;
+    used.add(title.toLowerCase());
+    const ws = wb.addWorksheet(title);
+    for (const r of rows) ws.addRow(r);
+    // A row whose second cell is text is a heading row.
+    ws.eachRow((row) => {
+      if (row.cellCount === 1 || typeof row.getCell(2).value === 'string')
+        row.font = { bold: true };
+    });
+    const width = Math.max(1, ...rows.map((r) => r.length));
+    for (let c = 0; c < width; c++)
+      ws.getColumn(c + 1).width = Math.min(
+        44,
+        Math.max(
+          9,
+          ...rows
+            .filter((r) => r.length > 1)
+            .map((r) => String(r[c] ?? '').length + 2),
+        ),
+      );
+  }
   return Buffer.from(await wb.xlsx.writeBuffer());
 }

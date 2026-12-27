@@ -1,15 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+
+import { SimpleText } from "@bhini/ui/simple-text";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { delivery } from "../../content/shop.config";
-import { c, patOf, toneOf } from "@/lib/c";
+import { c, toneOf } from "@/lib/c";
 import { bestBeforeText, inr, items } from "@/lib/format";
 import { deliveryFor, stockState, stockText } from "@/lib/rules";
 import type { ShopItem } from "@/lib/types";
 import { BigArt } from "./art";
+import { ProductCarousel } from "./carousel";
 import { ErrorBox } from "./form";
 import { CalCheck, ZoomI } from "./icons";
 import { HeartButton, lineOf } from "./product-card";
@@ -17,7 +21,7 @@ import { rememberViewed, useBag } from "./store";
 
 const label: React.CSSProperties = { fontSize: 14, fontWeight: 700 };
 
-export function ProductView({ item, startSku, related, content }: { item: ShopItem; startSku: string; related: ShopItem[]; content: { about: string; ingredients: string; howTo: string; shipping: string } }) {
+export function ProductView({ item, startSku, related, content, reviews }: { item: ShopItem; startSku: string; related: ShopItem[]; content: { about: string; ingredients: string; howTo: string; shipping: string }; reviews?: React.ReactNode }) {
   const router = useRouter();
   const { bag, setQty } = useBag();
   const [sku, setSku] = useState(startSku);
@@ -68,6 +72,8 @@ export function ProductView({ item, startSku, related, content }: { item: ShopIt
 
   const thumbs = [["bx-grain", c.sand2], ["bx-leafpat", c.leaf1], ["bx-tri", c.sand1], ["", c.leaf2]] as const;
   const [thumb, setThumb] = useState(0);
+  const photos = item.photos.slice(0, 8);
+  const views = photos.length ? photos : thumbs;
   const art = (height: number) => (item.kind ? <BigArt kind={item.kind} name={item.name} tone={c.leaf} height={height} /> : <span role="img" aria-label={`${item.name} (illustration)`} className="bx-display" style={{ position: "relative", fontSize: height * 0.6, fontWeight: 800, color: c.sand7, lineHeight: 1 }}>{item.name.charAt(0)}</span>);
   const accordion = [["About this product", content.about], ["Ingredients", content.ingredients], ["How to use", content.howTo], ["Shipping & returns", content.shipping]];
 
@@ -83,14 +89,20 @@ export function ProductView({ item, startSku, related, content }: { item: ShopIt
         <div className="bx-pdp">
           <div style={{ display: "flex", flexDirection: "column", gap: 12, minWidth: 0 }}>
             <div className={`bx-gallery ${thumbs[thumb][0]}`} style={{ position: "relative", backgroundColor: thumbs[thumb][1], display: "grid", placeItems: "center", overflow: "hidden" }}>
-              <div className="bx-leafpat" style={{ position: "absolute", width: "62%", aspectRatio: "1", borderRadius: 999, backgroundColor: c.paper, maxHeight: "92%" }} />
-              {art(266)}
+              {photos.length ? <Image src={photos[thumb].src} alt={photos[thumb].alt} fill preload sizes="(max-width: 600px) 100vw, 660px" className="bx-photo" /> : (
+                <>
+                  <div className="bx-leafpat" style={{ position: "absolute", width: "62%", aspectRatio: "1", borderRadius: 999, backgroundColor: c.paper, maxHeight: "92%" }} />
+                  {art(266)}
+                </>
+              )}
               <HeartButton slug={item.slug} name={item.name} size={44} icon={20} style={{ top: 14, right: 14 }} />
-              <button type="button" onClick={() => zoom.current?.showModal()} aria-haspopup="dialog" className="bx-hit" style={{ position: "absolute", left: 14, bottom: 14, display: "flex", alignItems: "center", gap: 6, background: c.white, border: 0, borderRadius: 999, padding: "6px 10px", font: "inherit", fontSize: 12, fontWeight: 600, color: c.ink }}><ZoomI />Tap to zoom</button>
+              <button type="button" onClick={() => zoom.current?.showModal()} aria-haspopup="dialog" className="bx-hit" style={{ position: "absolute", right: 14, bottom: 14, display: "flex", alignItems: "center", gap: 6, background: c.white, border: 0, borderRadius: 999, padding: "6px 10px", font: "inherit", fontSize: 12, fontWeight: 600, color: c.ink }}><ZoomI />Tap to zoom</button>
             </div>
-            <div className="bx-wide" role="group" aria-label="Views" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 10 }}>
-              {thumbs.map(([p, color], i) => (
-                <button key={i} type="button" aria-label={`View ${i + 1}`} aria-pressed={thumb === i} onClick={() => setThumb(i)} className={p} style={{ height: 104, borderRadius: 16, backgroundColor: color, border: thumb === i ? `2px solid ${c.leaf7}` : "2px solid transparent" }} />
+            <div className={photos.length > 1 ? undefined : "bx-wide"} hidden={photos.length === 1} role="group" aria-label="Views" style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 10 }}>
+              {views.map((_, i) => (
+                <button key={i} type="button" aria-label={`View ${i + 1}`} aria-pressed={thumb === i} onClick={() => setThumb(i)} className={photos.length ? undefined : thumbs[i][0]} style={{ position: "relative", overflow: "hidden", height: photos.length ? 88 : 104, borderRadius: 16, backgroundColor: photos.length ? c.white : thumbs[i][1], border: thumb === i ? `2px solid ${c.leaf7}` : "2px solid transparent" }}>
+                  {photos[i] && <Image src={photos[i].src} alt="" fill sizes="160px" className="bx-photo" />}
+                </button>
               ))}
             </div>
           </div>
@@ -147,33 +159,21 @@ export function ProductView({ item, startSku, related, content }: { item: ShopIt
               {accordion.map(([t, body], i) => (
                 <details key={t} open={i === 0} style={{ borderBottom: `1px solid ${c.line}`, padding: "2px 0" }}>
                   <summary style={{ fontWeight: 700, fontSize: 15, cursor: "pointer" }}>{t}</summary>
-                  <p style={{ margin: "-2px 0 12px", fontSize: 14, lineHeight: 1.6 }}>{body}</p>
+                  <SimpleText text={body} paragraphStyle={{ margin: "-2px 0 12px", fontSize: 14, lineHeight: 1.6 }} linkStyle={{ color: c.leaf7, fontWeight: 600 }} />
                 </details>
               ))}
             </div>
           </div>
         </div>
 
-        <section style={{ paddingBottom: 48 }} aria-labelledby="related">
-          <h2 id="related" className="bx-display" style={{ margin: "0 0 14px", fontSize: 26, fontWeight: 800, letterSpacing: "-0.02em" }}>Goes well with</h2>
-          <div className="bx-related">
-            {related.map((r) => {
-              const [rbg, rfg] = toneOf(r.index);
-              const min = Math.min(...r.variants.map((x) => x.price));
-              return (
-                <Link key={r.slug} href={`/p/${r.slug}`} data-testid="related" className="bx-card" style={{ textDecoration: "none", color: c.ink, background: c.white, border: `1px solid ${c.line}`, borderRadius: 18, padding: 10, display: "flex", flexDirection: "column", gap: 6 }}>
-                  <span className={patOf(r.index)} style={{ height: 110, borderRadius: 12, backgroundColor: rbg, display: "grid", placeItems: "center" }}><span aria-hidden="true" className="bx-display" style={{ fontSize: 40, fontWeight: 800, color: rfg }}>{r.name.charAt(0)}</span></span>
-                  <b style={{ fontSize: 14 }}>{r.name}</b><span style={{ fontSize: 13, color: c.grey6 }}>{r.variants.length > 1 ? "from " : ""}{inr(min)}</span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
+        {reviews}
+
+        <div style={{ paddingBottom: 48 }}><ProductCarousel id="you-may-like" title="You may also like" items={related} small /></div>
       </div>
 
       <dialog ref={zoom} className="bx-zoom bx-grain" aria-label={`${item.name}, larger view`} onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}>
         <div style={{ width: "100%", height: "100%", display: "grid", placeItems: "center", position: "relative", backgroundColor: bg, color: fg }}>
-          {art(460)}
+          {photos.length ? <Image src={photos[thumb].src} alt={photos[thumb].alt} fill sizes="90vw" style={{ objectFit: "contain" }} /> : art(460)}
           <button type="button" autoFocus onClick={() => zoom.current?.close()} style={{ position: "absolute", top: 14, right: 14, height: 44, padding: "0 16px", borderRadius: 999, border: 0, background: c.white, color: c.ink, font: "inherit", fontWeight: 700 }}>Close</button>
         </div>
       </dialog>

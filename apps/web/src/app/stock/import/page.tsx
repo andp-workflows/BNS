@@ -1,10 +1,11 @@
 "use client";
 
+import { word } from "@/lib/words";
 import Link from "next/link";
 import { ChangeEvent, useEffect, useState } from "react";
 
 import api from "@/lib/api";
-import { StackTable } from "@bhini/ui";
+import { StackTable, dmy } from "@bhini/ui";
 
 /**
  * TASK-13 WP-D (BRD 10.3, §13): Owner imports opening stock from the template.
@@ -162,10 +163,10 @@ export default function OpeningStockImportPage() {
                       <td className="px-3 py-2">{r.line}</td>
                       <td className="px-3 py-2">{r.sku}</td>
                       <td className="px-3 py-2">{r.batchNumber}</td>
-                      <td className="px-3 py-2">{r.expiryDate}</td>
+                      <td className="whitespace-nowrap px-3 py-2">{dmy(r.expiryDate)}</td>
                       <td className="px-3 py-2 text-right">{r.quantity ?? "—"}</td>
                       <td className="px-3 py-2">
-                        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${badge(r.status)}`}>{r.status}</span>{" "}
+                        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${badge(r.status)}`}>{word(r.status)}</span>{" "}
                         <span className="text-xs text-grey-700">{r.messages.join("; ")}</span>
                       </td>
                     </tr>

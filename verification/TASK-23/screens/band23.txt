@@ -1,0 +1,8 @@
+OK   chrome 390 scrolling: moved 69 px in 1 s
+OK   chrome 390 reduced motion: one message, changed "Handmade in small batches in Pune" → "Every pack shows its batch and best-before date", scrolling track visible: false
+OK   chrome 1440 scrolling: moved 69 px in 1 s
+OK   chrome 1440 reduced motion: one message, changed "Handmade in small batches in Pune" → "Every pack shows its batch and best-before date", scrolling track visible: false
+OK   msedge 390 scrolling: moved 69 px in 1 s
+OK   msedge 390 reduced motion: one message, changed "Handmade in small batches in Pune" → "Every pack shows its batch and best-before date", scrolling track visible: false
+OK   msedge 1440 scrolling: moved 68 px in 1 s
+OK   msedge 1440 reduced motion: one message, changed "Handmade in small batches in Pune" → "Every pack shows its batch and best-before date", scrolling track visible: false
