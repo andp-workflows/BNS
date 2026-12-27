@@ -14,7 +14,7 @@ const shot = (p, n, w) => p.screenshot({ path: `${OUT}/shop-${n}-${w}.png` });
 const at = (row) => row.evaluate((e) => Math.round(e.scrollLeft / (e.children[1].offsetLeft - e.children[0].offsetLeft)));
 await fetch(SHOP).catch(() => {}); // wakes the server
 
-await Promise.all([1440, 390].map(async (w) => {
+if (process.env.ONLY !== 'S6') await Promise.all([1440, 390].map(async (w) => {
   await test(`S1 ${w} Merriweather Sans on every text, no market words`, async () => {
     const p = await visitor(w); let n = 0;
     for (const path of ['/', '/shop', '/p/hair-oil', '/about', '/contact', '/checkout', '/account', '/policies/faqs', '/policies/testimonials']) {
@@ -63,14 +63,14 @@ await Promise.all([1440, 390].map(async (w) => {
   });
 }));
 if (ORDER === '1') await test('S6 a demo order from the bag to the thank-you page', async () => {
-  const p = await visitor(390); await go(p, '/p/haldi-chandan'); await p.getByRole('button', { name: /^Add to bag/ }).first().click(); await p.waitForTimeout(500); await go(p, '/checkout');
+  const p = await visitor(390); await go(p, '/p/haldi-chandan'); await p.locator('[data-testid=add-to-bag]:visible').first().click(); await p.waitForTimeout(500); await go(p, '/checkout'); assert.match(await p.locator('main').innerText(), /Haldi Chandan/);
   await p.getByLabel('Mobile number').fill('9000000930'); await p.getByLabel('Full name').fill('Synthetic Live Check'); await p.getByRole('textbox', { name: 'Address' }).fill('12 Synthetic Lane, Baner'); await p.getByLabel('Pincode').fill('411045');
   await p.locator('label', { hasText: 'UPI' }).click(); await shot(p, 'checkout', 390);
   await p.locator('[data-testid=pay]:visible, [data-testid=pay-bar]:visible').first().click();
   await p.waitForURL((u) => !u.pathname.startsWith('/checkout'), { timeout: 60_000 });
   const demo = p.getByRole('button', { name: /pay|succe/i }); if (!/\/order\//.test(p.url())) { await shot(p, 'demo-payment', 390); await demo.first().click(); }
   await p.waitForURL(/\/order\/[0-9a-f-]{36}/, { timeout: 60_000 }); await p.waitForTimeout(800); await shot(p, 'thank-you', 390);
-  const id = /([0-9a-f-]{36})/.exec(p.url())[1]; assert.deepEqual(p.errors, []); return `order #${id.slice(0, 8)}`;
+  const id = /([0-9a-f-]{36})/.exec(p.url())[1]; assert.match(await p.locator('main').innerText(), /1 × Haldi Chandan/); assert.equal(await p.getByTestId('pay-status').innerText(), '✓ Paid'); assert.deepEqual(p.errors, []); return `order #${id.slice(0, 8)}`;
 });
 await b.close();
 console.log(`${results.filter(Boolean).length}/${results.length} passed`);

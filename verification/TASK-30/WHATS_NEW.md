@@ -87,7 +87,7 @@ Made by `scripts/whatsnew/build.mjs`. The PDF shows the same pictures cropped, w
 
 - What changed: Choose the sizes and how many of each. It shows how much is left while you type.
 - How to use it: Batches → Pack into packets → size and number → Pack.
-- You asked on 25 Dec: how do I pack 3 kg into 50 g and 25 g?.
+- You asked on 25 Dec: how do I pack 3 kg into 50 g and 25 g?
 
 ### Find the new packets in Stock
 | Before | After |

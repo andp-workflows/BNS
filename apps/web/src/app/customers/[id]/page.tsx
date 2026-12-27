@@ -498,7 +498,7 @@ export default function CustomerProfilePage() {
       </section>
 
       <section className="rounded-xl border border-line bg-white shadow-sm">
-        <div role="tablist" className="flex gap-1 overflow-x-auto border-b border-line px-2">
+        <div role="tablist" className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line px-2">
           {tabs.map((t) => {
             const count =
               t.key === "orders"

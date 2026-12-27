@@ -34,7 +34,7 @@ const last = 'Plus many fixes behind the scenes so it works reliably.';
 const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>Bhini Naturals: what's new for you</title><style>${CSS}</style><body>
 <section class="cover"><h1>What’s new for you</h1><p>Bhini Naturals, December 2026</p><p>What you asked for on 25 December, before and after.<br>The people and numbers in the pictures are made up.</p></section>
 ${ITEMS.map(page).join('\n')}
-<section><header><h2>All of it on one page</h2></header><ul class="list">${GROUPS.map((g) => ITEMS.filter((i) => i.g === g).map((i, n) => `<li>${n ? '' : `<b>${esc(g)}</b>`}${esc(i.short)}</li>`).join('')).join('')}</ul><p style="margin-top:auto;font-weight:700">${last}</p></section></body></html>`;
+<section><header><h2>All of it on one page</h2></header><ul class="list">${GROUPS.map((g) => `<li><b>${esc(g)}</b>${ITEMS.filter((i) => i.g === g).map((i) => `<p style="margin:0 0 2.2mm">${esc(i.short)}</p>`).join('')}</li>`).join('')}</ul><p style="margin-top:auto;font-weight:700">${last}</p></section></body></html>`;
 const b = await launch(), p = await b.newPage();
 await p.setContent(html, { waitUntil: 'load' });
 await p.evaluate(() => document.fonts.ready);

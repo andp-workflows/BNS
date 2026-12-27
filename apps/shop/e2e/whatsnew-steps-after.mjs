@@ -6,7 +6,7 @@ export default async ({ p, go, step, settle }) => {
   await page('dashboard', '/');
   await page('order-new', '/orders');
   await step('orders', async () => { await go('/orders'); await at(p.getByText('Order List')); });
-  const order = async () => { await go('/orders'); await p.locator('tr', { hasText: 'Synthetic' }).getByRole('link', { name: 'View' }).or(p.locator('tr', { hasText: 'Synthetic' }).getByRole('button', { name: 'View' })).first().click(); await p.waitForURL('**/orders/*'); await settle(); };
+  const order = async () => { await go('/orders'); await p.locator('tr', { hasText: 'Synthetic' }).getByRole('link', { name: 'Open' }).or(p.locator('tr', { hasText: 'Synthetic' }).getByRole('button', { name: 'Open' })).first().click(); await p.waitForURL('**/orders/*'); await settle(); };
   await step('order-page', order);
   await page('invoices', '/invoices');
   await page('payment-record', '/payments');
